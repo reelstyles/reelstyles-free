@@ -1,6 +1,7 @@
 # Cel anime 80s: render steps
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 ## 0. Requirements (once)
 
@@ -12,9 +13,8 @@ Work in the kit folder (or a copy). Copy the template to the project root:
 
 Write `index.html` and `film.js` from `TEMPLATES.md`.
 
-Edit `film.js`: register shots with `shot(t0, t1, draw, cam)` so they tile 0..DUR; set `DUR` and `data-duration` in `index.html` to the same number.
-Helpers: `farPlate/midPlate/roadPlate(scroll)`, `signs()`, `rain()`, `ripples()`, `courierRide()`, `courierEyes()`, `fitText()`, `flash()`, `glitch()`, `sub()`.
-Edit `SIGNS` in `sets/city.js` for your sign words (generic words, short).
+Edit `film.js`: register shots with `shot(t0, t1, draw, cam)` so they tile 0..DUR; set `DUR` and `data-duration` in `index.html` to the same number. Helpers:
+`farPlate/midPlate/roadPlate(scroll)`, `signs()`, `rain()`, `ripples()`, `courierRide()`, `courierEyes()`, `fitText()`, `flash()`, `glitch()`, `sub()`. Edit `SIGNS` in `sets/city.js` for your sign words (generic words, short).
 
 ## 2. Look before you render
 

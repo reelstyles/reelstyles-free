@@ -1,6 +1,7 @@
 # Pop comic panels
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 Four process inks on aged newsprint, thick black outlines, black gutters. You draw flat shapes back to front; the engine prints the look. No gradients, 3D, photos or glows (a glow is a halftone ring).
 

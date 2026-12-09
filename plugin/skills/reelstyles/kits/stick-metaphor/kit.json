@@ -16,15 +16,15 @@
     1080
   ],
   "fps": 30,
+  "read_first": [
+    "STYLE.md"
+  ],
   "inspired_by": [
     {
       "repo": "genre: stick-figure metaphor Shorts (no channel assets)",
       "licence": "ideas only",
       "what": "motion grammar and beat structure of the genre; all characters, palette, type and code are original"
     }
-  ],
-  "read_first": [
-    "STYLE.md"
   ],
   "entry": "TEMPLATES.md"
 }

@@ -1,6 +1,7 @@
 # Cel anime 80s: style guide
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 ## Essence
 
@@ -38,8 +39,8 @@ The hero keeps one accent (coral) that pops in every lighting set. Skin gets its
 
 ## Type
 
-Archivo Black (OFL, in `fonts/`). Neon sign words: 64 px. Title: 160 px italic (skewed) with a chrome gradient (sky, white horizon line, indigo, pink, gold), dark outline and magenta glow, light sweep.
-Tape subtitles: 56 px cream with a dark outline, ~100 px above the bottom, one line at a time. **Nothing on screen is under 28 px** (`fitText()` has a hard floor and fits to its box; neon plates are sized from the measured text so a word is never clipped).
+Archivo Black (OFL, in `fonts/`). Neon sign words: 64 px. Title: 160 px italic (skewed) with a chrome gradient (sky, white horizon line, indigo, pink, gold), dark outline and magenta glow, light sweep. Tape subtitles: 56 px cream with a dark outline, ~100 px above the bottom, one line at a time.
+**Nothing on screen is under 28 px** (`fitText()` has a hard floor and fits to its box; neon plates are sized from the measured text so a word is never clipped).
 
 ## Motion grammar
 
@@ -96,19 +97,18 @@ Time of day (dusk, neon night, dawn), weather (rain, clear, fog: lower `rain()` 
 
 A vertical Short is its own film composed for 1080 x 1920, never the 16:9 film scaled or letterboxed into the middle. Start from `templates/vertical.html` + `templates/film-v.js` (same engine, set and courier; the engine takes its size from the canvas).
 
-**Safe area (same in every kit):** Shorts/Reels/TikTok cover the top 250 px, the bottom 450 px and the right 140 px with UI.
-All text, captions, numbers and faces stay inside x 90-940, y 250-1470; centred captions at most 800 px wide (x 140-940).
-Backgrounds, sets and motion still fill the full frame edge to edge. Text >= 44 px at 1080 wide, max about 4 words per line.
-`SUBBOX` (in `engine/runtime.js`) moves the tape subtitle: the sample sets x 540, y 1435, maxW 800, 56 px.
+**Safe area (same in every kit):** Shorts/Reels/TikTok cover the top 250 px, the bottom 450 px and the right 140 px with UI. All text, captions, numbers and faces stay inside x 90-940, y 250-1470; centred captions at most 800 px wide (x 140-940).
+Backgrounds, sets and motion still fill the full frame edge to edge. Text >= 44 px at 1080 wide, max about 4 words per line. `SUBBOX` (in `engine/runtime.js`) moves the tape subtitle: the sample sets x 540, y 1435, maxW 800, 56 px.
 
 **Framing (same in every kit, 2026-10-19):** the main subject (the character as seen in the shot: full body, knees-up or close-up; or the one key object) spans at least 60% of the frame height (>= 1150 px, measure it on the stills).
 Feet and lower body may run under the bottom UI band; only text and faces must stay in the safe area. One character per shot by default; a two-shot or split screen only as a short cut-in (<= 1.5 s).
 Frame 0 is mid-action: something is already moving in the first frame, never a standing establishing shot. Where a number below gives a smaller subject, move the camera closer.
 
 **Layout rules**
-- **Bands, not a letterbox.** Stack the plates: far skyline and sky on top (`farPlate` drawn at scale 1.4), shopfronts and signs in the middle (`midPlate`/`signs` at scale 1.25), wet road in the bottom third (`slide(ROAD, ...)` at scale about 2.1, blurred 5 px). The sample's `vcity()` does this; reuse it.
-- **Subject big and low-centre (2026-10-25, layout guard).** MED: the rider at scale 1.95 with the ground line at y 1790 (hero 1220 px = 63%, head top about y 570, the bike ends may run off the frame);
-  BIG: scale 2.35, ground y 2000. Camera about [540, 960, 1.0-1.05], so world = screen. Close-ups: one eye at scale 1.9 (about 720 px wide), brow and fringe above, cheek below; the tape, watch or deck as the key object (>= 384 px tall).
+- **Bands, not a letterbox.** Stack the plates: far skyline and sky on top (`farPlate` drawn at scale 1.4), shopfronts and signs in the middle (`midPlate`/`signs` at scale 1.25), wet road in the bottom third (`slide(ROAD, ...)` at scale about 2.1, blurred 5 px).
+  The sample's `vcity()` does this; reuse it.
+- **Subject big and low-centre (2026-10-25, layout guard).** MED: the rider at scale 1.95 with the ground line at y 1790 (hero 1220 px = 63%, head top about y 570, the bike ends may run off the frame); BIG: scale 2.35, ground y 2000. Camera about [540, 960, 1.0-1.05], so world = screen.
+  Close-ups: one eye at scale 1.9 (about 720 px wide), brow and fringe above, cheek below; the tape, watch or deck as the key object (>= 384 px tall).
 - **Camera uses the height.** A slow push (zoom 1.0 to 1.05) with a small tilt (cy 960 to 945) per 2 s picture; tilt from the cheek up to the eye on the close-up. Keep `cy + 960 / zoom <= 1920` and `cy - 960 / zoom >= 0` so the view never leaves the painted world (a black band appears otherwise).
 - **Fill the height with light, not empty colour.** Searchlight beams (`searchlight()`), long wobbling sign reflections and lane dashes on the road, rain with about twice the 16:9 drop count, a rain drop and a hard shadow plane on the cheek, hair ring highlights above the headset.
 - **Type.** Subtitles (`sub()`) are 72 px (`SUBBOX.size`) on a dark tape plate, placed above the rider's head by the engine (`labelY`, x 108-918): keep them at about 3 words. A title card belongs in a close-up shot with a key object, never alone (every frame needs a tracked hero or key object).
@@ -124,8 +124,8 @@ Frame 0 is mid-action: something is already moving in the first frame, never a s
 
 ## Vertical pitfalls (machine-checked, 2026-10-25)
 The defects strict editors found in Shorts from the first guarded kits (rubber-hose, papercut-red, doodle-film), prevented here the same way; `tools/vcheck.sh out.mp4` finds the rest with exact times. Run it before you deliver and fix every line it prints.
-- **Hero too small / empty bands:** `courierRide()` calls `track('hero')` (rider + ground; the bike ends may bleed off) and `track('face')`; the layout check needs the hero >= 60% of the frame (the MED/BIG numbers above).
-  Close-ups: `courierEyes()` tracks the left eye as the key object, `tape()`/`watch()` in film-v.js track theirs; any shot with neither fails ("nothing tracked").
+- **Hero too small / empty bands:** `courierRide()` calls `track('hero')` (rider + ground; the bike ends may bleed off) and `track('face')`; the layout check needs the hero >= 60% of the frame (the MED/BIG numbers above). Close-ups:
+  `courierEyes()` tracks the left eye as the key object, `tape()`/`watch()` in film-v.js track theirs; any shot with neither fails ("nothing tracked").
 - **Subtitles over faces or busy signs:** in vertical `sub()` lands above the tracked head on a dark plate, inside x 108-918 (the right edge holds the like/comment buttons), complete from its first frame. Keep the head top at y >= 520 so it has room.
 - **Same picture three seconds running (10-24, the proven rival format):** a contact sheet shows 1 frame per second; sliding plates and rain in the same framing do not count.
   Cut to a new picture at least every 2 s (film-v.js: 2 s slots, a set shot is followed by a close-up or another set; or `keys(t0, 2.0, [shotA, shotB])`). vcheck flags 3 neighbouring 1-s frames with blurred SSIM >= 0.75.

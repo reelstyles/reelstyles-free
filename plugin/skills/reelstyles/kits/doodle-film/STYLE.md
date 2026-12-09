@@ -1,6 +1,7 @@
 # Doodle film
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 One pen and markers on cream paper, lit and graded like a film: a round-headed kid, a cat, a full set in 3 depth layers, one light, a grade per mood, a moving camera.
 
@@ -25,9 +26,7 @@ Caveat bold (`fonts/`), only through `say(str, opts)`: a loose paper plate tilte
 
 ## Cast and props
 
-- `pip({ x, s, face, ph, armL, armR, look, mouth, brow, hop, lean, hold, ground })`: the kid. Hero at `s: 1.2` (about 410 px).
-  `ph: TT * 9` walks. `mouth`: `'smile'`, `'grin'`, `'o'`, `'flat'`, `'sad'`. `brow` 0-1 startle. `hold(handX, handY)` draws the carried prop.
-  Pass `ground: S.floor` from the recipe so the feet stand on its floor.
+- `pip({ x, s, face, ph, armL, armR, look, mouth, brow, hop, lean, hold, ground })`: the kid. Hero at `s: 1.2` (about 410 px). `ph: TT * 9` walks. `mouth`: `'smile'`, `'grin'`, `'o'`, `'flat'`, `'sad'`. `brow` 0-1 startle. `hold(handX, handY)` draws the carried prop. Pass `ground: S.floor` from the recipe so the feet stand on its floor.
 - `cast(name, { tint, hat, hatC, stache, legC, scarf })`: one costume per person, defined once. Hats: `cap`, `bowler`, `helmet`.
 - `dot({ x, s, face, ph, sit, look, mouth, hero, ground })`: the cat, `s: 1.0` beside a 1.2 Pip, 250+ px from his x.
 - Scene recipes (`sets/scenes.js`), one call = a full set for any place: `setRoom(o)` (back wall, window, shelf, picture, floor lamp = light, plant, rug, boards), `setStreet(o)` (sky, far skyline, houses, lamp post = light, fence, bush, pavement), `setOutdoor(o)` (sky with sun or moon, far hills, trees, fence, rock, meadow).
@@ -45,9 +44,8 @@ Caveat bold (`fonts/`), only through `say(str, opts)`: a loose paper plate tilte
 
 ## Native moves
 
-A line drawing itself on. A sheet folding into a thing (`fold` 0-1). Startle: hop, wide eyes, `'o'` mouth, a word plate pops.
-Sparkles popping around a finished thing. Rain on the window, then the sun breaking out with a rainbow drawn on stripe by stripe.
-Ripples on a puddle. The cat reacting a beat late. Grade turning from `rain` to `golden`.
+A line drawing itself on. A sheet folding into a thing (`fold` 0-1). Startle: hop, wide eyes, `'o'` mouth, a word plate pops. Sparkles popping around a finished thing. Rain on the window, then the sun breaking out with a rainbow drawn on stripe by stripe. Ripples on a puddle.
+The cat reacting a beat late. Grade turning from `rain` to `golden`.
 
 ## Pitfalls
 

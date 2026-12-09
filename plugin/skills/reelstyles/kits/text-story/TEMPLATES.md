@@ -1,7 +1,9 @@
 # Chat text story: starter files
 
 Write these files into the film folder in the user's project, from this page, before you build a film.
+
 16:9: write `index.html` and `film.js`. 9:16: write `vertical.html` as `index.html` and `film-v.js` as `film.js`.
+
 They call helper functions that `STYLE.md` describes. Write the ones you need as small plain functions with the same names and arguments.
 Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. The kind `'focus'` marks the main object of a shot.
 
@@ -237,4 +239,3 @@ const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length,
 h.writeUInt32LE(SR, 24); h.writeUInt32LE(SR * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
 mkdirSync('audio', { recursive: true }); writeFileSync('audio/sfx.wav', Buffer.concat([h, pcm])); console.log('audio/sfx.wav');
 ````
-

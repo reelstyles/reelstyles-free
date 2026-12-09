@@ -56,7 +56,8 @@ npx -y hyperframes@0.8.96 tts script.txt -o audio/voice.wav -v am_michael -s 0.9
 npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json          # word-level timestamps for cueing shots
 ```
 
-**Option B: an ElevenLabs voice.** The user makes the narration in their own ElevenLabs account (their plan's licence terms apply; free plans are non-commercial), downloads it and saves it as `audio/voice.mp3` in the film folder. Never ask for, read or store an API key: the user brings the audio file.
+**Option B: an ElevenLabs voice.** The user makes the narration in their own ElevenLabs account (their plan's licence terms apply; free plans are non-commercial), downloads it and saves it as `audio/voice.mp3` in the film folder.
+Never ask for, read or store an API key: the user brings the audio file.
 
 **Sound effects.** A kit with foley notes in `STYLE.md` makes its sound with ffmpeg only. For any other kit give each film 1 sound per visible event: a card appears, the camera moves, a title lands, a reveal.
 Make short sounds with ffmpeg (`anoisesrc`, `sine`, fades) and delay each one to its time with `adelay`. Under narration use at most 1 cue per second at volume 0.3-0.5.

@@ -1,7 +1,9 @@
 # Countdown guessing quiz: starter files
 
 Write these files into the film folder in the user's project, from this page, before you build a film.
+
 16:9: write `index.html` and `film.js`. 9:16: write `vertical.html` as `index.html` and `film-v.js` as `film.js`.
+
 They call helper functions that `STYLE.md` describes. Write the ones you need as small plain functions with the same names and arguments.
 Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. The kind `'focus'` marks the main object of a shot.
 
@@ -120,4 +122,3 @@ const DUR = Math.round(_t * 100) / 100;   // 36.8
 endCard(DUR - 2, DUR, ['Made by Claude Code', 'No video model']);
 mountFilm(DUR);
 ````
-

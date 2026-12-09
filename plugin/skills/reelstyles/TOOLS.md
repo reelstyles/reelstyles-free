@@ -1,6 +1,6 @@
 # Helper tools
 
-Write a tool to a `tools/` folder in the project only when a step asks for it. Each one needs Node.js and ffmpeg.
+Write a tool into a `tools/` folder in the project only when a step asks for it. Each one needs Node.js and ffmpeg.
 
 ### `tools/clip-measure.mjs`
 
@@ -256,4 +256,3 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   else { console.error("usage: node aroll.mjs cut <video> <transcript.json> <out-dir> | place <cut.mp4> <inserts.json> <out.mp4>"); process.exit(2); }
 }
 ````
-

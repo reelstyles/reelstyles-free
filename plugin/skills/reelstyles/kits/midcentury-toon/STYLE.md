@@ -1,6 +1,7 @@
 # Mid-century cartoon ("midcentury-toon"): style
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 1950s flat-colour limited animation: every fill printed a few px off its broken ink line, geometric people whose body is a held drawing while hands, eyes and props move, colour-plane sets, numbered medallions, starbursts and sparkles. For how-to films and any story told in steps.
 
@@ -12,7 +13,8 @@ _Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts
   - `setStreet(g, {mood, light, fy, shops, props, near: 'hedge'|'rail', air, subject})`
   - `props` = `[[name, x, s, y?]]` standing on the floor line `fy` (default 800). Use 3+ per shot.
   - `floor: (c) => ...` draws ground marks behind props and the light; `subject: (c, L) => ...` draws the main character with the scene light `L` (see Cast).
-- **Grade per mood** (`engine/look.js`, `GRADES`): `day` · `dusk` · `night` · `hearth` · `gold` · `cool`. The mood picks sky, far, ground, wall and floor colours and the frame shade. `gradeTrack([[t, mood, blend]...])` turns the shade across the film: cold or dim first, `hearth` or `gold` at the payoff.
+- **Grade per mood** (`engine/look.js`, `GRADES`): `day` · `dusk` · `night` · `hearth` · `gold` · `cool`. The mood picks sky, far, ground, wall and floor colours and the frame shade.
+  `gradeTrack([[t, mood, blend]...])` turns the shade across the film: cold or dim first, `hearth` or `gold` at the payoff.
 - **One light per scene:** `light: {kind, x, y, s, k}`, kind `sun` · `moon` · `lamp` · `fire` · `window`. The frame darkens with the mood except in stepped, printed halo rings around the source. Dark places stay dark, lit only by their source. Any extra source: `lightSrc(g, L, t)`.
 - **Depth:** recipes draw sky (parallax 0.25), far (0.45), mid (0.7), floor + subject (1) and a dark near layer at the frame edges (1.5). Your own layers: `depth(g, p, fn)`.
 - **Air:** `air: 'dust'|'snow'|'rain'|'embers'|'leaves'|'fireflies'` (one per scene; `airAt: {x, y, w, h}` aims embers).
@@ -20,8 +22,8 @@ _Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts
 
 ## Palette
 
-`PAL` in `engine/toon.js`: paper `#F3E8D0`, ink `#2B2420`, coral `#E65A38`, mustard `#EBB236`, teal `#35A59B`, sky `#9CC4D8`, olive `#8C9446`, rose `#E58F8A`, plum, kraft, denim, chrome.
-Set colours per mood live in `GRADES`. One accent hue per film; a product or story object keeps one colour throughout. Nothing neon or pure.
+`PAL` in `engine/toon.js`: paper `#F3E8D0`, ink `#2B2420`, coral `#E65A38`, mustard `#EBB236`, teal `#35A59B`, sky `#9CC4D8`, olive `#8C9446`, rose `#E58F8A`, plum, kraft, denim, chrome. Set colours per mood live in `GRADES`.
+One accent hue per film; a product or story object keeps one colour throughout. Nothing neon or pure.
 
 ## Type
 

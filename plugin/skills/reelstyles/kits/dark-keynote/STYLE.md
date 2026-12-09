@@ -1,12 +1,14 @@
 # Dark Keynote: style
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
-A launch film where software is the star. Near-black navy stage, hairline grid, raised navy surfaces with a 2 px hairline border, one mint accent, UI that snaps on the beat, a giant number. Every shot is a lit place seen through a moving camera. Not a glass render, a real-OS screencast, a scanline HUD or a chart film.
+A launch film where software is the star. Near-black navy stage, hairline grid, raised navy surfaces with a 2 px hairline border, one mint accent, UI that snaps on the beat, a giant number. Every shot is a lit place seen through a moving camera.
+Not a glass render, a real-OS screencast, a scanline HUD or a chart film.
 
 ## Look
-- Every shot is a full set from `PLACE.stage()`, `PLACE.room()` or `PLACE.hall()` (sets/places.js): back wall or horizon in the far layer, a perspective grid floor with a light pool, 3+ props on the sides, a soft near layer at the bottom corners.
-  The centre (x 300-780) stays free for the subject. Frame 0 is already the whole lit set.
+- Every shot is a full set from `PLACE.stage()`, `PLACE.room()` or `PLACE.hall()` (sets/places.js): back wall or horizon in the far layer, a perspective grid floor with a light pool, 3+ props on the sides, a soft near layer at the bottom corners. The centre (x 300-780) stays free for the subject.
+  Frame 0 is already the whole lit set.
 - One visible light per place (spot, lamp, ceiling bar, moon). It lifts the stage around it, draws a beam or halo, and `DKL.rim()` puts a rim and glow from it on the subject.
 - Grade per mood, `DKL.GRADES`: `night` (cold blue), `alarm` (coral: the problem), `focus` (neutral), `win` (mint), `gold` (warm payoff). Turn it across the film (dim or coral at the start, mint or gold at the payoff) and inside a shot with `DKL.grade(a, b, k)`.
 - Air and texture are automatic: drifting motes and floor haze in the light colour, film grain, vignette by grade.
@@ -27,8 +29,8 @@ A launch film where software is the star. Near-black navy stage, hairline grid, 
 ## Cast and props
 - The hero is the product as a character: `DK.hero(parent, {title})`, an app window with a screen face (`calm` caret, `worried`, `happy`, `surprised`, blinks), poses `idle`, `walk`, `reach`, `cheer`, `slump`, bodies `mess`, `sorted`, `check`, `blank`, a coral badge, a contact shadow.
   It tracks itself for the layout guard.
-- Generic props in the kit's surface language (sets/props.js), each standing on (x, y) with a contact shadow: `DKP.rack()` (LEDs to colour), `DKP.desk()`, `DKP.monitor()` (`._screen` for story content), `DKP.lamp()`, `DKP.plant()`, `DKP.shelf()`, `DKP.plinth()`, `DKP.truss()`, `DKP.tower()` (skylines), `DKP.post()`.
-  Build anything else from `DKP.box()` the same way, and prove it reads on one still first.
+- Generic props in the kit's surface language (sets/props.js), each standing on (x, y) with a contact shadow:
+  `DKP.rack()` (LEDs to colour), `DKP.desk()`, `DKP.monitor()` (`._screen` for story content), `DKP.lamp()`, `DKP.plant()`, `DKP.shelf()`, `DKP.plinth()`, `DKP.truss()`, `DKP.tower()` (skylines), `DKP.post()`. Build anything else from `DKP.box()` the same way, and prove it reads on one still first.
 - UI pieces: `DK.win()` window cards, `dk-pill acc` buttons, `dk-num` giant number, `dk-label` mono labels, `dk-sweep` light band, `DK.rng(seed)` for generated piles.
 
 ## Camera and motion

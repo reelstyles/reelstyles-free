@@ -1,6 +1,7 @@
 # Chat text story: style guide
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 Shared rules: `../FILM.md`, `../REVIEW.md`. Renderer: `hyperframes@0.8.96`. A frame is a pure function of film time `t` (`hash()`, `mulberry32`, never `Math.random`/`Date`).
 
@@ -18,8 +19,7 @@ night `#0B0D18` · screen `#121629` · their bubble `#323C66` · our bubble `#FF
 The set takes its colours from the grade (`wall`, `surface`, `out`, `shade`, `light`, `rim`); a prop colour goes through `LOOK.tone()` so it sits in the grade.
 
 ## Type
-Inter. Floating column: 500 at 46 px (64 px vertical), names 800 44 px (56), times 30 px white (40). Vertical captions 800 72 px (never under 64) on a dark plate.
-Phone texture: 30 px. Card: 900, fit to 80% of the width, `sub` 800 60 px. `F()` in `engine/chat.js` never goes under 28 px.
+Inter. Floating column: 500 at 46 px (64 px vertical), names 800 44 px (56), times 30 px white (40). Vertical captions 800 72 px (never under 64) on a dark plate. Phone texture: 30 px. Card: 900, fit to 80% of the width, `sub` 800 60 px. `F()` in `engine/chat.js` never goes under 28 px.
 Optional shot caption: `caption: { text, at: 'tl'|'tr'|'bl'|'br' }`, 52 px on a plate.
 
 ## Cast and props
@@ -27,9 +27,7 @@ No people, no faces: the two voices are the bubbles and a round initial. Places 
 - `SCENES.desk(o)`: lamp, books, mug with steam, plant, picture; window to the city.
 - `SCENES.bedside(o)`: bed behind (`lump: true` = something under the duvet), lamp, clock (`time: '23:48'`), glass.
 - `SCENES.kitchen(o)`: tiled wall, pendant lamp, kettle, fruit bowl, mug; window at dawn.
-Options: `flip: true` mirrors the place (use with `float: 'l'`), `view: 'city'|'dawn'|'trees'`, `win: [x, y, w, h]`, `curtain`.
-Props in `sets/props.js`: `phone`, `lamp`, `mug`, `books`, `plant`, `glass`, `clock`, `kettle`, `bowl`, `bed`, `frame`. Story pictures:
-`photo: (c, w, h, t) => {...}` draws your own in a message.
+Options: `flip: true` mirrors the place (use with `float: 'l'`), `view: 'city'|'dawn'|'trees'`, `win: [x, y, w, h]`, `curtain`. Props in `sets/props.js`: `phone`, `lamp`, `mug`, `books`, `plant`, `glass`, `clock`, `kettle`, `bowl`, `bed`, `frame`. Story pictures: `photo: (c, w, h, t) => {...}` draws your own in a message.
 
 ## Camera and motion
 - `STORY.shots = [{ t0, t1, scene, set, grade, to, cam: [[t, [x, y, zoom]], ...], float, phoneX }]`; a new shot is a cut, the same `scene` + `set` is the same place again. World: the surface top is y = 200, `[0, 0, 1]` shows x -960..960.
@@ -49,13 +47,13 @@ Typing dots that stop and restart · a long pause then a one-word reply · a rea
 - Never copy a real messenger's colours, chrome or emoji. Card `sub` at most 30 characters; root `data-duration` = `STORY.dur`; the card runs to `dur`.
 
 ## Vertical 9:16 (phone Shorts)
-`templates/vertical.html` + `templates/film-v.js` ("The tap", 35 s, actions speak louder than words): the phone is the hero (engine/safe.js tracks it every frame), whole, 30-60% of the frame height; the chat floats in 64 px bubbles. Three layouts per shot, set by `shot(t0, t1, scene, L, sx, o)` in film-v.js:
+`templates/vertical.html` + `templates/film-v.js` ("The tap", 35 s, actions speak louder than words): the phone is the hero (engine/safe.js tracks it every frame), whole, 30-60% of the frame height; the chat floats in 64 px bubbles.
+Three layouts per shot, set by `shot(t0, t1, scene, L, sx, o)` in film-v.js:
 - `T` chat on top (y 270-970), the phone standing below it (bottom at y 1650, zoom 1.32).
 - `B` a 72 px headline caption in the band y 270-500 (`caption: { text }`, placed by `labelY()`), the phone under it, the chat below (y 1190-1750).
 - `N` close beat on the phone alone (zoom 2.3, <= 60% of the height), caption above; its own screen is readable here. One or two per film.
-Five places: `desk`, `bedside`, `kitchen`, `hall` (front door, `open: 0-1` ajar, coat hooks, console table, key bowl, sconce), `sofa` (sofa behind, side table, remote, glass, floor lamp, TV flicker).
-Each shot <= 2 s and changes place, layout, side (`set: { flip: true }`) or grade. Twist cards <= 2 s each (a 4 s card is the same picture on three 1-s stills: split it in two cards, the second in another colour).
-`endCard(DUR - 2, DUR, [...])` over a last shot that keeps moving.
+Five places: `desk`, `bedside`, `kitchen`, `hall` (front door, `open: 0-1` ajar, coat hooks, console table, key bowl, sconce), `sofa` (sofa behind, side table, remote, glass, floor lamp, TV flicker). Each shot <= 2 s and changes place, layout, side (`set: { flip: true }`) or grade.
+Twist cards <= 2 s each (a 4 s card is the same picture on three 1-s stills: split it in two cards, the second in another colour). `endCard(DUR - 2, DUR, [...])` over a last shot that keeps moving.
 
 ### Vertical pitfalls
 - A tall item (a photo) used to vanish once its top scrolled past the column top and left an empty column: the fade now goes by the item's lower part; photos are 52% of the column width in 9:16.

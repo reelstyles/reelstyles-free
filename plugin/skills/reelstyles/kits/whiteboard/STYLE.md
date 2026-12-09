@@ -1,6 +1,7 @@
 # Whiteboard explainer: style
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 An explainer drawn live in marker on a dry-erase board: handwriting written stroke by stroke, floating markers, a magnet coin, a felt eraser. No hands, cursors, photos or icon packs. Every shot is a full, lit, coloured place drawn on the board, never lines on empty white.
 
@@ -27,9 +28,8 @@ An explainer drawn live in marker on a dry-erase board: handwriting written stro
 
 ## Cast and props
 
-- Max (`characters/cast.js`) is a marker-drawn man with ink outlines that boil. `hero(t0, t1, {x, y, s, dir, pose, ex, hold, reveal})`:
-  (x, y) = feet. `s` 1 = 890 px; 0.5-0.6 in 16:9. Poses: `idle`, `walk(u)`, `reach`, `cheer`, `slump`, `point`, `push`, `shrug`, `think`, `umbrella`, `blend(a, b, u0, u1)`.
-  Expressions: `happy`, `sad`, `shock`, `firm`. `hold`: `coin` / `bag` / `umbrella` / `key` / `phone`.
+- Max (`characters/cast.js`) is a marker-drawn man with ink outlines that boil. `hero(t0, t1, {x, y, s, dir, pose, ex, hold, reveal})`: (x, y) = feet. `s` 1 = 890 px; 0.5-0.6 in 16:9. Poses:
+  `idle`, `walk(u)`, `reach`, `cheer`, `slump`, `point`, `push`, `shrug`, `think`, `umbrella`, `blend(a, b, u0, u1)`. Expressions: `happy`, `sad`, `shock`, `firm`. `hold`: `coin` / `bag` / `umbrella` / `key` / `phone`.
 - **Scene recipes** (`sets/sets.js`) draw a whole place before frame 0: wall or sky (far), floor (mid), 3+ props, a near piece, the light, the air.
   - `interior(cx, floor, {mood, light: 'lamp' | 'window', lx, wallProps, props: {L, R}})`
   - `outdoor(cx, ground, {mood, light: 'sun' | 'moon'})`
@@ -63,7 +63,7 @@ A formula written term by term · a magnet as the only mover · the eraser rewin
 
 ## Files
 
-- 16:9: copy `templates/index.html` + `templates/film.js` (a board demo) to the kit root, or `templates/film-look.js` (every look tool) as `film.js`. 9:16:
-  `templates/vertical.html` as `index.html`, `templates/film-v.js` as `film.js`. The load order is `engine/wb.js` → `engine/look.js` → `engine/safe.js` → `characters/cast.js` → `sets/sets.js` → `film.js`.
+- 16:9: copy `templates/index.html` + `templates/film.js` (a board demo) to the kit root, or `templates/film-look.js` (every look tool) as `film.js`. 9:16: `templates/vertical.html` as `index.html`, `templates/film-v.js` as `film.js`.
+  The load order is `engine/wb.js` → `engine/look.js` → `engine/safe.js` → `characters/cast.js` → `sets/sets.js` → `film.js`.
 - Edit `film.js` only, and end it with `mount(DUR)`. `DUR` = `data-duration` in `index.html`.
 - Render: `bash tools/render.sh` (lint, layout check, render, checks). Sound: `node tools/foley.mjs film.js audio/foley.wav` builds the marker sounds.

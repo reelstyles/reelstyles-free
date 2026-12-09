@@ -1,6 +1,7 @@
 # Countdown guessing quiz
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 A game-show quiz filmed like a studio broadcast: one drawn item per round stands lit on a set, a 3 s ring drains, the silhouette floods with colour, the name springs in. Identity: candy band gradients, chunky rounded type, ring, colour wipe, confetti.
 
@@ -22,17 +23,18 @@ A game-show quiz filmed like a studio broadcast: one drawn item per round stands
 | hard | `#FFA63D` → `#FF3D86` | `#7A1A4A` | `#FFF0A0` |
 | impossible | `#C0143F` → `#2A0A55` | `#12041F` | `#FFD84A` |
 
-`BANDS` in `sets/stage.js`. `GRADES` (`sets/look.js`) set wall, floor, key, rim, haze, tint, vignette, LED brightness per mood:
-`show` (default plum studio), `night` (cold blue, dim), `warm` (amber), `tense` (red, the last second), `win` (bright, gold rim).
-`gradeMix(a, b, k)` blends them. A round turns: its `mood` → `tense` in the last second → `win` after zero. Confetti: accent, white, `#FF5FA2`, `#5CE1FF`, `#8DFF7A`.
+`BANDS` in `sets/stage.js`. `GRADES` (`sets/look.js`) set wall, floor, key, rim, haze, tint, vignette, LED brightness per mood: `show` (default plum studio), `night` (cold blue, dim), `warm` (amber), `tense` (red, the last second), `win` (bright, gold rim). `gradeMix(a, b, k)` blends them.
+A round turns: its `mood` → `tense` in the last second → `win` after zero. Confetti: accent, white, `#FF5FA2`, `#5CE1FF`, `#8DFF7A`.
 
 ## Type
 
-Inter 900 (`fonts/`), chunky by a same-colour round-join stroke and a soft plum shadow. Upper case, 2-4 words. Always `text()` (wraps, fits `maxW`, clamps in screen coordinates, min 30 px), never inside a translated ring. 16:9: prompt 64 px on a dark plate under the ring, answer 140 px dark on an accent plate with an accent glow where the ring was, band word 250 px.
+Inter 900 (`fonts/`), chunky by a same-colour round-join stroke and a soft plum shadow. Upper case, 2-4 words.
+Always `text()` (wraps, fits `maxW`, clamps in screen coordinates, min 30 px), never inside a translated ring. 16:9: prompt 64 px on a dark plate under the ring, answer 140 px dark on an accent plate with an accent glow where the ring was, band word 250 px.
 
 ## Cast and props
 
-No people. The items in `ITEMS` (`sets/items.js`) are the cast, drawn by `Hero(it, t, o)` (`characters/cast.js`): `o.foot` the floor y it stands on (a wide item never floats), `o.h` height (16:9 `HERO_H` 450 = 42 % of the frame), `o.w` max width, `o.rim` / `o.rimDir` rim light, `o.pose` `idle` | `walk` | `reach` | `cheer` | `slump`, `o.mood` `calm` | `tense` | `happy`, `o.in` entrance, `o.sil` silhouette tone, `o.wipe` colour reveal.
+No people. The items in `ITEMS` (`sets/items.js`) are the cast, drawn by `Hero(it, t, o)` (`characters/cast.js`):
+`o.foot` the floor y it stands on (a wide item never floats), `o.h` height (16:9 `HERO_H` 450 = 42 % of the frame), `o.w` max width, `o.rim` / `o.rimDir` rim light, `o.pose` `idle` | `walk` | `reach` | `cheer` | `slump`, `o.mood` `calm` | `tense` | `happy`, `o.in` entrance, `o.sil` silhouette tone, `o.wipe` colour reveal.
 
 - Shapes: `apple`, `banana`, `strawberry`, `pineapple`, `elephant`, `cat`, `fish`, `duck`. Flags: `japan`, `italy`, `sweden`, `switzerland`.
 - Add an item to `ITEMS`: `{ name, kind:'shapes', shapes:[{ c, ops, x? }] }`; ops `['e',x,y,rx,ry,rot]`, `['r',x,y,w,h,rad]`, `['p',[x,y,...]]`, `['l',[x,y,...],width]`; body first, details `x:1` (left out of the silhouette).
@@ -60,7 +62,8 @@ Move the round to a place that fits the item (`set: 'outdoor'` with `mood: 'nigh
 
 ## Files
 
-- 16:9: `cp templates/index.html . && cp templates/film.js .`, edit `PLAN` (`{ band, item, prompt, set, mood }`). Per band `beat(1.3, ...titleCard)` then `beat(ROUND_LEN, ...quizRound)`; end with `mountFilm(total)`. Round cfg: `{ band, item, prompt, n, score, total, set, mood, tin, len, shots, pose }`.
+- 16:9: `cp templates/index.html . && cp templates/film.js .`, edit `PLAN` (`{ band, item, prompt, set, mood }`). Per band `beat(1.3, ...titleCard)` then `beat(ROUND_LEN, ...quizRound)`; end with `mountFilm(total)`. Round cfg:
+  `{ band, item, prompt, n, score, total, set, mood, tin, len, shots, pose }`.
 - 9:16: `cp templates/vertical.html index.html && cp templates/film-v.js film.js`, edit `PLAN` (`{ band, item, prompt, pose }`).
   `quizRoundV` (`sets/stage.js`): the item is the hero (740 px, centre 540,1000), label band y 270-500 (round pill 66 px, prompt plate 72 px, answer 112 px), the ring a 440 px halo with a 200 px badge under it, one set per countdown second (`calm`, `burst`, `danger`, `win`) so a new picture lands every 1.3 s; rounds 4.6 s;
   `endCard(DUR - 2, DUR, [...])`.

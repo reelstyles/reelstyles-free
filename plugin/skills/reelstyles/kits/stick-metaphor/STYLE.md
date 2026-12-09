@@ -1,6 +1,7 @@
 # Stick metaphor Short: style guide
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 White round-head stick figures in a dark, lit world: grey-outlined props, one yellow accent on the point, one light that rims the figures, a grade per mood. A scene recipe gives any story its place. All code on one 2D canvas.
 

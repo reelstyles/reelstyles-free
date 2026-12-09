@@ -16,15 +16,15 @@
     1080
   ],
   "fps": 30,
+  "read_first": [
+    "STYLE.md"
+  ],
   "inspired_by": [
     {
       "repo": "genre: chat text-story videos",
       "licence": "n/a",
       "what": "the format only (messages arriving, typing dots, twist card); original UI, code and type"
     }
-  ],
-  "read_first": [
-    "STYLE.md"
   ],
   "entry": "TEMPLATES.md"
 }

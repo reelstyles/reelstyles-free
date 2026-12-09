@@ -168,4 +168,3 @@ html, body { margin: 0; overflow: hidden; background: transparent; }
   --card: 1;            /* 1 = card surface with shadow, 0 = type on the background only */
 }
 ````
-

@@ -1,6 +1,7 @@
 # Kinetic type
 
-_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here. Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
+_Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
+Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
 Words are the actors. Every beat is one huge word or a short stack that enters with attitude, lands and keeps moving. In 16:9 the words STAND in a lit typographic set: a floor, a sky or back wall, one light source, props built from type. No people, photos, icons, 3D extrusions or handwriting.
 

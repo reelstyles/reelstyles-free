@@ -35,7 +35,7 @@ Four process inks on aged newsprint, thick black outlines, black gutters. You dr
 
 - `hero(o)`: the courier, blue suit, red cape, yellow bolt, domino mask, about 278 units tall, origin at the feet. Options `{x, y, s, flip, t, id, pose, ex, track}`. Poses: idle, walk, run, reach, punch, cheer, slump, think, shake. Faces `ex`: smirk, happy, shock, ouch, think.
 - `robot(o)`: the brute, about 600 x 380 units. Adds `mad`, `power` (0 = off, it sags), `stomp` (raised leg), `cable`.
-- `robotHead(o)`: the head alone, 300 x 240, scanning red eye. `claw(o)`: an arm reaching in (`curl`).
+- `robotHead(o)`: the head alone, 300 x 240, scanning red eye. `claw(o)`: an arm reaching in; its finger bend (0 to 1) is set in the starter film.
 - 16:9 sets (local units): `nightSky()`, `skyline()`, `sparks()`.
 - 9:16 sets (screen units, bleeding past the edges): `setStreet()`, `setRoof()`, `setPlant()`, `setSky()`, `setPop()`, `setDawn()`, `bigSkyline()`.
 - Furniture: `balloon()` (`shout`), `caption()`, `burst()`, `speedLines()` (radial), `streaks()` (parallel), `sunburst()`.

@@ -59,7 +59,7 @@ Four process inks on aged newsprint, thick black outlines, black gutters. You dr
 
 - Dead holds: `ffmpeg -hide_banner -i out.mp4 -vf freezedetect=n=0.003:d=1.0 -an -f null - 2>&1 | grep freeze_start` must print nothing. Fix hits with drift, breathing, a staggered build, or a `grp()` boil on a static prop.
 - 9:16 hero size: ground y 1560-1640, `s` 2.3-3.0, zoom 1.0-1.26 (whole hero at 33-48% of the frame).
-- 9:16 tracking: `hero()` tracks itself. Call `kTrack()` in any other character or prop you draw; pass `'key'` for the main object of a shot without the hero.
+- 9:16 tracking: `hero()` tracks itself. Call `kTrack()` in any other character or prop you draw; give the main-object kind to the object that carries a shot without the hero (the kinds are listed in the header of `engine/safe.js`).
 - 9:16 labels: `vlabel()` in screen space after the scene, with `kBegin(0, 0, t)` on an identity transform. Band y 270-500, x 108-918, lettering at least 64 px. Kinds `cap`, `shout`, or any other for a balloon (with `tail`). Keep the hero's head top under y 520.
 - Keep bursts off faces and out of the label band. A 6-letter word needs r at least 190.
 - The robot at `s` 1.35 is 540 px wide. Keep it 65 px inside the frame after zoom, or pass `track: false` to loom off the edge. A leaning hero (`kTr(x, y, rot)`) swings his head sideways: start him further in.

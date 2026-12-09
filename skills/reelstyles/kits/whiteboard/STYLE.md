@@ -31,7 +31,7 @@ An explainer drawn live in marker on a dry-erase board: handwriting written stro
   - `outdoor(cx, ground, {mood, light: 'sun' | 'moon'})`
   - `street(cx, ground, {mood})`
   - Put Max within 250 px of `cx`.
-- `prop(name, x, y, u, {mood, layer})` draws one generic piece: table, chair, plant, lamp, shelf, window, picture, door, tree, rock, bench, streetlamp, bin, post, fence, crate, building, hill, curtain, grass. Story objects are yours: draw them with `draw()` + `wash()`, or live with `live()` + `track('key', ...)`, in this line and these colours.
+- `prop(name, x, y, u, {mood, layer})` draws one generic piece: table, chair, plant, lamp, shelf, window, picture, door, tree, rock, bench, streetlamp, bin, post, fence, crate, building, hill, curtain, grass. Story objects are yours: draw them with `draw()` + `wash()`, or live with `live()` + `track()` using the main-object kind, in this line and these colours.
 - Shapes: `line`, `curve`, `fn`, `circle`, `box`, `arrow`, `dashed`, `check`, `underline`, `axes`, `bars`. Also `highlight(x, y, w, h, t0, dur)`, `magnet({col, r, label, keys})`, `erase(t0, t1, x, y, w, h)`, `wash(rectW(...) | ellW(...), col, t0, dur, {a, grad, layer})`.
 
 ## Camera and motion

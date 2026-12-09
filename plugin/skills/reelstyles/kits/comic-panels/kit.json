@@ -1,0 +1,30 @@
+{
+  "id": "comic-panels",
+  "name": "Pop comic panels",
+  "version": "1.0.0",
+  "description": "A printed comic page come alive: four-ink flat colour with Ben-Day dots and misregistration, thick outlines, balloons that pop, star-burst sound words, camera pushing panel to panel.",
+  "family": "comic",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "genre: pop comic-book panels (no source repo)",
+      "licence": "n/a",
+      "what": "Genre conventions only: halftone dots, speech balloons, caption boxes, panel-to-panel pacing. All code, characters, palette and lettering are our own; font Bangers is SIL OFL."
+    }
+  ],
+  "read_first": [
+    "STYLE.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

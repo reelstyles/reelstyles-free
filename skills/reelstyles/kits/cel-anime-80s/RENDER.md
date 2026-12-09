@@ -21,7 +21,7 @@ npx -y hyperframes@0.8.96 lint .          # must be 0 errors
 npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,8 --no-end -o snapshots
 ```
 
-Open the PNGs and `snapshots/contact-sheet.jpg`, check against `RUBRIC.md`, and plan at least 2 rounds. ("--describe: GEMINI_API_KEY not set" is harmless.)
+Open the PNGs and `snapshots/contact-sheet.jpg`, check against `RUBRIC.md`, and plan at least 2 rounds. (A "--describe" note about a missing description service is harmless.)
 
 ## 3. Render
 

@@ -55,8 +55,8 @@
     },
     {
       "path": "RENDER.md",
-      "bytes": 4281,
-      "sha256": "0de6a8d9d088fc6f1cc1f8f9d38e01ea49283dcad957dbc3e937c49f676faf4f"
+      "bytes": 4300,
+      "sha256": "e2cf82149a1e1ecf210cb9e4f33cf09cafd86c8d414518ea0ac9558cebb2e1e9"
     },
     {
       "path": "RUBRIC.md",
@@ -65,8 +65,8 @@
     },
     {
       "path": "STYLE.md",
-      "bytes": 12292,
-      "sha256": "250d362c33328bfa1622921d4d10d24da86e62101c98b5017f26f29e7425dbb7"
+      "bytes": 12343,
+      "sha256": "d3155f96c7794bfbf5a2dabd2dc9f7cfca0def7f35e1c88824235a02c30d199e"
     },
     {
       "path": "characters/courier.js",

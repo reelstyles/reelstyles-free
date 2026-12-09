@@ -118,7 +118,7 @@ The defects strict editors found in Shorts from the first guarded kits (rubber-h
 - **Subtitles over faces or busy signs:** in vertical `sub()` lands above the tracked head on a dark plate, inside x 108-918 (the right edge holds the like/comment buttons), complete from its first frame. Keep the head top at y >= 520 so it has room.
 - **Same picture three seconds running (10-24, the proven rival format):** a contact sheet shows 1 frame per second; sliding plates and rain in the same framing do not count. Cut to a new picture at least every 2 s (film-v.js: 2 s slots, a set shot is followed by a close-up or another set; or `keys(t0, 2.0, [shotA, shotB])`). vcheck flags 3 neighbouring 1-s frames with blurred SSIM >= 0.75.
 - **End card on an empty screen or held still:** `endCard(DUR - 2, DUR)` dims the payoff shot (keep it running to DUR) and puts two centred lines over it.
-- **Edges:** key props and faces at least 65 px inside the frame; the key object (`track('key', ...)`) >= 20% of the frame height.
+- **Edges:** key props and faces at least 65 px inside the frame; the main object (tracked with the main-object kind, see the header of `engine/safe.js`) >= 20% of the frame height.
 - **Transitions seen as glitches:** a flash or tear on a whole second is what the contact sheet shows. Start `glitch()` just after the cut (t + 0.04), no `flash()` on whole seconds.
 - **Weak hook:** frame 0 must already move (vcheck compares 0 s with 0.5 s); open mid-ride, plates sliding, never on a title.
 - Kit lessons from real builds: `LESSONS.md` (newest last).

@@ -1,10 +1,8 @@
-> This is the lightweight directory version. For full-quality renders, install the full free kit: https://github.com/reelstyles/reelstyles-free (`/plugin marketplace add reelstyles/reelstyles-free` then `/plugin install reelstyles-free@reelstyles-free`).
-
 # ReelStyles Free
 
 10 video styles for Claude Code and other coding agents. You pick a style, give your agent a topic, and it animates the film in code and renders an MP4 on your own computer with HyperFrames. You do not need an AI video model, an account or an API key.
 
-The styles are dark keynote, whiteboard explainer, doodle film, kinetic type, stick-figure metaphor Short, countdown guessing quiz, pop comic panels, mid-century cartoon, chat text story and cel anime 80s. The full ReelStyles set has 153 styles, and you can watch all of them on reelstyles.com.
+The styles are dark keynote, whiteboard explainer, doodle film, kinetic type, stick-figure metaphor Short, countdown guessing quiz, pop comic panels, mid-century cartoon, chat text story and cel anime 80s.
 
 ## What is in this plugin
 
@@ -20,9 +18,16 @@ Run `/plugin marketplace add reelstyles/reelstyles-free`, then `/plugin install 
 
 Node.js 22 or newer, ffmpeg, and Chrome or Chromium. The setup skill checks them and asks before it installs anything.
 
+## What it runs and downloads
+
+- `npx -y hyperframes@0.8.96` (pinned) from npm: lint, stills, transcription of the user's own voice recording, and the MP4 render. HyperFrames downloads Chrome the first time, and its transcribe step downloads a local speech-to-text model (Parakeet) once.
+- The starter files load GSAP 3.12.5 from cdn.jsdelivr.net when Chrome renders the film.
+- In episode mode the agent searches the web for facts about the topic you give it.
+- ffmpeg and Node.js on your computer for sound and the helper tools. The setup skill installs a missing tool only with your yes.
+
 ## Privacy
 
-Your topics, scripts and films stay on your computer. Nothing is sent to ReelStyles.
+Your topics, scripts, recordings and films stay on your computer. The plugin sends nothing to ReelStyles and collects no data.
 
 ## Licence
 

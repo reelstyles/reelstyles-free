@@ -36,7 +36,7 @@ Starter files for graphics on a talking-head video (see `EDIT.md`). Write them t
     E.scene(tl, $("s4"), { kind: "stat", start: 17, dur: 5, value: 53, suffix: "%", label: "of the raw take removed", source: "this edit, cuts.json" });
     E.scene(tl, $("s5"), { kind: "quote", start: 22, dur: 6, text: "Ideas are expensive. [Choosing] is cheap.", by: "the look board" });
     E.scene(tl, $("s6"), { kind: "lower", start: 28, dur: 3, name: "Maya", role: "AI presenter" });
-    E.scene(tl, $("s7"), { kind: "end", start: 31, dur: 4, title: "Edit your own [video]", sub: "reelstyles.com" });
+    E.scene(tl, $("s7"), { kind: "end", start: 31, dur: 4, title: "Thanks for [watching]", sub: "See you next time" });
     tl.set({}, {}, 35);
     window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
   </script>

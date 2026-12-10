@@ -2,7 +2,7 @@
 
 Use this when the user gives a topic and little else ("make me a video about the 2008 crash", "an episode on why cats
 purr"). You do the rest: pick the style, research, write, voice, build, check and render. Paths are relative to the folder
-this file is in. Everything here is free: a local voice, open footage only where a kit uses footage, no paid video model.
+this file is in. Everything here is free: the user's own voice, open footage only where a kit uses footage, no video model.
 
 Order: `fit → say what's coming → facts → script → stop 1 (board) → voice → build → checks → stop 2 (draft) → render → reply`
 
@@ -39,10 +39,9 @@ user the stills and the plan and wait for their go. Times are estimates until th
 
 ## 5. Voice
 
-The free local voice from `RENDER.md` (Kokoro, Option A), at speed 1.0 or slower. Voice one paragraph first, measure the
-words a minute and adjust the words, not the speed. Then voice the whole script once and get word timings with
-`npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json`. The user's own recording or voice clone is fine when they
-say it is theirs. Never imitate a real person's voice.
+Ask the user to record `script.txt` in their own voice and save it as `audio/voice.wav` (`RENDER.md` step 4). Get word timings with
+`npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json`. If they don't want to record, make the film without narration:
+words on screen carry the script. Never imitate a real person's voice.
 
 ## 6. Build
 

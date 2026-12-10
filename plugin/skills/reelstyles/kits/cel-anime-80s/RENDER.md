@@ -46,7 +46,7 @@ Fix: give the camera a push or sway, scroll a plate, add rain or a light sweep.
 
 ## 5. Sound (optional; silent is valid)
 
-Voice with Kokoro (CPU, free): `python3 -m venv ~/.kokoro && ~/.kokoro/bin/pip install kokoro-onnx soundfile; export HYPERFRAMES_PYTHON=~/.kokoro/bin/python; npx -y hyperframes@0.8.96 tts script.txt -o audio/voice.wav -v am_michael`. Rain + hum bed with ffmpeg only:
+Voice: the user's own recording saved as `audio/voice.wav` (see the shared `RENDER.md`). Rain + hum bed with ffmpeg only:
 
 ```sh
 ffmpeg -y -f lavfi -i "anoisesrc=d=10:c=pink:a=0.25,highpass=f=1500,lowpass=f=7000" -f lavfi -i "sine=f=70:d=10,volume=0.2" -filter_complex "[0][1]amix=inputs=2,loudnorm=I=-20" audio/bed.wav

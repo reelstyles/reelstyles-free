@@ -52,7 +52,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `brand-film` | Hollow Light | Launch & product | 16:9 |
 | `risograph` | Risograph | Paper & print | 16:9, 9:16 |
 | `hologram-hud` | Hologram HUD | Code art | 16:9, 9:16 |
-| `corporate-premium` | Corporate Premium | Motion graphics | 16:9 |
+| `corporate-premium` | Corporate Premium | Motion graphics | 16:9, 9:16 |
 | `shadow-puppet` | Shadow puppet | Paper & print | 16:9, 9:16 |
 | `spy-titles` | Spy Titles | Launch & product | 16:9 |
 | `slide-explainer` | Slide Explainer | Motion graphics | 16:9 |
@@ -79,7 +79,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `size-scale` | 3D size comparison | 3D & cutaway | 16:9 |
 | `iq-quiz-reels` | IQ quiz reels | Motion graphics | 9:16, 16:9 |
 | `flat-cosmic` | Flat Cosmic Explainer | Motion graphics | 16:9, 9:16 |
-| `marble-race` | Marble race simulation | Code art | 16:9 |
+| `marble-race` | Marble race simulation | Code art | 16:9, 9:16 |
 | `legend-movie` | Animated legend movie | Painterly | 16:9, 9:16 |
 | `line-face-life` | Crude line-face life story | Cartoon | 16:9 |
 | `ranking-race` | Ranking Race | Motion graphics | 16:9, 9:16 |
@@ -94,7 +94,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `origami` | Origami fold | Craft | 16:9, 9:16 |
 | `voxel-diorama` | Voxel diorama | 3D & cutaway | 16:9 |
 | `blocky-avatar` | Blocky avatar game | 3D & cutaway | 16:9, 9:16 |
-| `globe-arcs` | Glowing globe arcs | 3D & cutaway | 16:9 |
+| `globe-arcs` | Glowing globe arcs | 3D & cutaway | 16:9, 9:16 |
 | `liminal-tape` | Liminal camcorder tape | Retro & internet | 16:9, 9:16 |
 | `neon-sign` | Neon sign night | Retro & internet | 16:9, 9:16 |
 | `paper-lantern` | Paper-cut lightbox | Paper & print | 16:9, 9:16 |
@@ -113,7 +113,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `zdog-toy` | Round pseudo-3D toy | Cartoon | 16:9 |
 | `retro-desktop` | Retro desktop story | Retro & internet | 16:9, 9:16 |
 | `microgame` | Microgame frenzy | Retro & internet | 16:9 |
-| `physics-type` | Physics typography | Code art | 16:9 |
+| `physics-type` | Physics typography | Code art | 16:9, 9:16 |
 | `art-nouveau` | Art nouveau poster | Paper & print | 16:9, 9:16 |
 | `illuminated-manuscript` | Illuminated manuscript | Paper & print | 16:9, 9:16 |
 | `demoscene` | Demoscene intro | Retro & internet | 16:9 |
@@ -163,4 +163,4 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `app-screencast` | App Screencast | Launch & product | 16:9, 9:16 |
 | `motion-showreel` | Motion Showreel | Motion graphics | 16:9, 9:16 |
 | `sand-art` | sand-art | Painterly | 16:9, 9:16 |
-| `era-shift` | Era Shift | Painterly | 16:9 |
+| `era-shift` | Era Shift | Painterly | 16:9, 9:16 |

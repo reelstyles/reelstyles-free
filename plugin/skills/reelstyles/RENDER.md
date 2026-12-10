@@ -46,18 +46,13 @@ ffmpeg -loglevel error -y -i out.mp4 -vf "fps=1/4,scale=480:-1,tile=4x3" -frames
 
 Write the narration first, render the voice, then time the shots to it.
 
-**Option A: local TTS, free (Kokoro-82M through HyperFrames).** Runs on CPU, no account:
+**The voice is the user's own recording.** The user records the narration from `script.txt` (phone or microphone) and saves it as `audio/voice.wav` or `audio/voice.mp3` in the film folder. Then get word timings:
 
 ```sh
-python3 -m venv ~/.kokoro && ~/.kokoro/bin/pip install kokoro-onnx soundfile   # once (Python ≥ 3.10)
-export HYPERFRAMES_PYTHON=~/.kokoro/bin/python                                 # HyperFrames uses this python for TTS
-npx -y hyperframes@0.8.96 tts --list                                  # voices (the model downloads on first use)
-npx -y hyperframes@0.8.96 tts script.txt -o audio/voice.wav -v am_michael -s 0.95
 npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json          # word-level timestamps for cueing shots
 ```
 
-**Option B: an ElevenLabs voice.** The user makes the narration in their own ElevenLabs account (their plan's licence terms apply; free plans are non-commercial), downloads it and saves it as `audio/voice.mp3` in the film folder.
-Never ask for, read or store an API key: the user brings the audio file.
+No voice file: make the film without narration (words on screen, music and sound effects).
 
 **Sound effects.** A kit with foley notes in `STYLE.md` makes its sound with ffmpeg only. For any other kit give each film 1 sound per visible event: a card appears, the camera moves, a title lands, a reveal.
 Make short sounds with ffmpeg (`anoisesrc`, `sine`, fades) and delay each one to its time with `adelay`. Under narration use at most 1 cue per second at volume 0.3-0.5.

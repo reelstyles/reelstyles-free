@@ -100,9 +100,8 @@ A vertical Short is its own film composed for 1080 x 1920, never the 16:9 film s
 **Safe area (same in every kit):** Shorts/Reels/TikTok cover the top 250 px, the bottom 450 px and the right 140 px with UI. All text, captions, numbers and faces stay inside x 90-940, y 250-1470; centred captions at most 800 px wide (x 140-940).
 Backgrounds, sets and motion still fill the full frame edge to edge. Text >= 44 px at 1080 wide, max about 4 words per line. `SUBBOX` (in `engine/runtime.js`) moves the tape subtitle: the sample sets x 540, y 1435, maxW 800, 56 px.
 
-**Framing (same in every kit, 2026-10-19):** the main subject (the character as seen in the shot: full body, knees-up or close-up; or the one key object) spans at least 60% of the frame height (>= 1150 px, measure it on the stills).
-Feet and lower body may run under the bottom UI band; only text and faces must stay in the safe area. One character per shot by default; a two-shot or split screen only as a short cut-in (<= 1.5 s).
-Frame 0 is mid-action: something is already moving in the first frame, never a standing establishing shot. Where a number below gives a smaller subject, move the camera closer.
+**Framing (owner 2026-12-11, replaces the 10-19 60% rule):** wide shots carry the film: the whole character at 25-45% of the frame height with the place visible around them (sky, ground, the room) on at least 70% of the film; close-ups (character over 60% of the height) are short beats, at most 20% of the film.
+Feet on visible ground, faces and text inside the safe area. Frame 0 is mid-action: something is already moving in the first frame.
 
 **Layout rules**
 - **Bands, not a letterbox.** Stack the plates: far skyline and sky on top (`farPlate` drawn at scale 1.4), shopfronts and signs in the middle (`midPlate`/`signs` at scale 1.25), wet road in the bottom third (`slide(ROAD, ...)` at scale about 2.1, blurred 5 px).
@@ -124,8 +123,8 @@ Frame 0 is mid-action: something is already moving in the first frame, never a s
 
 ## Vertical pitfalls (machine-checked, 2026-10-25)
 The defects strict editors found in Shorts from the first guarded kits (rubber-hose, papercut-red, doodle-film), prevented here the same way; `tools/vcheck.sh out.mp4` finds the rest with exact times. Run it before you deliver and fix every line it prints.
-- **Hero too small / empty bands:** `courierRide()` calls `track('hero')` (rider + ground; the bike ends may bleed off) and `track('face')`; the layout check needs the hero >= 60% of the frame (the MED/BIG numbers above). Close-ups:
-  `courierEyes()` tracks the left eye as the key object, `tape()`/`watch()` in film-v.js track theirs; any shot with neither fails ("nothing tracked").
+- **Hero too small / empty bands:** `courierRide()` calls `track('hero')` (rider + ground; the bike ends may bleed off) and `track('face')`; the layout check fails a film where the hero is over 60% of the frame on more than 20% of it (use smaller scales than the MED/BIG numbers above on the wides).
+  Close-ups: `courierEyes()` tracks the left eye as the key object, `tape()`/`watch()` in film-v.js track theirs; any shot with neither fails ("nothing tracked").
 - **Subtitles over faces or busy signs:** in vertical `sub()` lands above the tracked head on a dark plate, inside x 108-918 (the right edge holds the like/comment buttons), complete from its first frame. Keep the head top at y >= 520 so it has room.
 - **Same picture three seconds running (10-24, the proven rival format):** a contact sheet shows 1 frame per second; sliding plates and rain in the same framing do not count.
   Cut to a new picture at least every 2 s (film-v.js: 2 s slots, a set shot is followed by a close-up or another set; or `keys(t0, 2.0, [shotA, shotB])`). vcheck flags 3 neighbouring 1-s frames with blurred SSIM >= 0.75.

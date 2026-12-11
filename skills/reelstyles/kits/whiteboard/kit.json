@@ -32,13 +32,13 @@
   "files": [
     {
       "path": "EXAMPLES.md",
-      "bytes": 1208,
-      "sha256": "a00913ed02f7de6d07c692b7fa041251912127fef06386499ad210eb0ce9a4b4"
+      "bytes": 1768,
+      "sha256": "2cc0885b94084a16b24278a38ab34b60a2779bee48102d62308fd1f8ca7d6647"
     },
     {
       "path": "LESSONS.md",
-      "bytes": 828,
-      "sha256": "790a7451c46d3731f27a86c9d4e5f001ba188da5148f5ebaf0c3ebbcc95569a7"
+      "bytes": 2029,
+      "sha256": "39ec98f8cdd85605bcc78050a283daa473f5862e5e0e1fbbb8bcdcaa92a6919c"
     },
     {
       "path": "LICENSES/ASSETS.md",
@@ -56,9 +56,19 @@
       "sha256": "0e441ae9f18ad0c294cc5b6ae3974c2db1614cab220598578b1b58c4cc334485"
     },
     {
+      "path": "STORY.md",
+      "bytes": 14376,
+      "sha256": "710dc53426705a762d0cb804c551b97d94f04eba9334cce2083cc16cf132de9d"
+    },
+    {
       "path": "STYLE.md",
-      "bytes": 5777,
-      "sha256": "76fbc3976d66a759680302e52b4e855e1dfc5e03152b95083dd57f7969299ab5"
+      "bytes": 6639,
+      "sha256": "c5e38490f3290ca5f98b92816cb5c24b072a6710194c86b3478ac1e9aaa99da5"
+    },
+    {
+      "path": "characters/actors.js",
+      "bytes": 33787,
+      "sha256": "fd45250eda4bfb6d46541d88e714efc348c233f47206a401eadaf0db28c6491c"
     },
     {
       "path": "characters/cast.js",
@@ -67,8 +77,8 @@
     },
     {
       "path": "engine/look.js",
-      "bytes": 11378,
-      "sha256": "3e7b4f2b7e0c5a6912957809c1be9ba4466b60f46291a2cc3ab6b00c674760dc"
+      "bytes": 11404,
+      "sha256": "a57bd9fbbecf39500c2b45b6873eb75513b03490e04d5e6e24e0c06676aac2c5"
     },
     {
       "path": "engine/safe.js",
@@ -76,14 +86,19 @@
       "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
     },
     {
+      "path": "engine/story.js",
+      "bytes": 26042,
+      "sha256": "cd85f74b90296d40c5124d026ee52f6b9aeae4e13fe6262bf334a55d05e035dd"
+    },
+    {
       "path": "engine/wb.js",
-      "bytes": 37953,
-      "sha256": "712b97c6e696cea440164fa5e966c5ca423001ce8f75f27ae7d92bdf0115a8be"
+      "bytes": 38787,
+      "sha256": "892c6314efb23f72a0cc021b9e021857fe213d75fa18a13680856e368f1e8695"
     },
     {
       "path": "film.js",
-      "bytes": 14262,
-      "sha256": "4254b2a05b437d9aec8f8e4e3d8cd2eaf65bfd4277d837d7691f5a37f5a1adbc"
+      "bytes": 13997,
+      "sha256": "57091acd31f33baf32fd3f7e7e35f810f3845331a4e8ad5ad2ebdd08e915a27e"
     },
     {
       "path": "fonts/ArchitectsDaughter-Regular.ttf",
@@ -97,13 +112,18 @@
     },
     {
       "path": "index.html",
-      "bytes": 1328,
-      "sha256": "91059ae53f5bbd476a8cb0f8315503aefac38cfd50b7e1c529f217af17089174"
+      "bytes": 2108,
+      "sha256": "90b536f31a068251e539cf33291ba9c91dce11cdbe4a7422319136428cd34398"
     },
     {
       "path": "samples/whiteboard-example.mp4",
       "bytes": 12148959,
       "sha256": "3c8b09e77d8565bcf8ca339c9160332a04fb942de897f0ec8f0e880aaac9a255"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 20028,
+      "sha256": "f419b9e165a571ea1098475b01c254b207b89bde05722519ecf9ade9c28ed511"
     },
     {
       "path": "sets/sets.js",
@@ -117,8 +137,8 @@
     },
     {
       "path": "templates/film-v.js",
-      "bytes": 14262,
-      "sha256": "4254b2a05b437d9aec8f8e4e3d8cd2eaf65bfd4277d837d7691f5a37f5a1adbc"
+      "bytes": 14298,
+      "sha256": "fdff38121bf38498cc9100180d860351fe8aca216834dab6b93c0897b568575f"
     },
     {
       "path": "templates/film.js",
@@ -129,6 +149,16 @@
       "path": "templates/index.html",
       "bytes": 1258,
       "sha256": "d09042400c4937ae8229d13ac4904ed213cf7c9cd6b1a23c24e423dc638bbcb7"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 13997,
+      "sha256": "57091acd31f33baf32fd3f7e7e35f810f3845331a4e8ad5ad2ebdd08e915a27e"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2108,
+      "sha256": "90b536f31a068251e539cf33291ba9c91dce11cdbe4a7422319136428cd34398"
     },
     {
       "path": "templates/vertical.html",
@@ -142,8 +172,8 @@
     },
     {
       "path": "tools/layout-check.mjs",
-      "bytes": 9193,
-      "sha256": "cd69e026e262dcb39ba4b2d75718ac2fbff12b25da4ed95fea957e998dd3b84b"
+      "bytes": 9449,
+      "sha256": "8b383549b364fe06ed5dd317abf2811aeb24166cb8b1b2736a4d0ab1991895b9"
     },
     {
       "path": "tools/render.sh",

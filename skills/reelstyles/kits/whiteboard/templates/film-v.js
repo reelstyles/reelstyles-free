@@ -1,7 +1,7 @@
 // =====================================================================
 //  templates/film-v.js: the 32 s VERTICAL (1080x1920) whiteboard Short, VS proverb format: "Save first, spend the rest".
 //  Copy it to the project root as film.js next to templates/vertical.html (as index.html). The 16:9 sample stays templates/film.js.
-//  One hero (Max, characters/cast.js, s 1 = ~890 px, 46-52% of the frame) and six board sets drawn in marker around him:
+//  One hero (Max, characters/cast.js, s 0.82 = ~700 px, 35-40% of the frame: owner 12-11, wide not zoomed) and six board sets drawn in marker around him:
 //  payday desk · shop · jar shelf · rain street · chart · house. Every picture is 2 s in its own spot on the board
 //  (PIC_X apart, so no picture sees another), a hard cut with a 0.3 s slide-in (shot()), a new pose, and one label above his head.
 //    0-4 payday · 4-8 shop · 8-12 jar · 12-16 rain · 16-20 chart · 20-24 house · 24-28 payday + shop again · 28-32 house (end card 30)
@@ -77,7 +77,7 @@ function pic(k, set, side, o) {
   const T = k * 2, B = O(k), t1 = o.t1 ?? T + 2, hx = side === 'R' ? 380 : 700;
   room(B, T, 3 + k * 7); set(B, T, side);
   if (o.act) o.act(B, T, (v) => sx(side, v));
-  hero(T, t1, { x: B[0] + hx, y: FLOOR, s: 1, dir: side === 'R' ? 1 : -1, pose: o.pose, ex: o.ex, hold: o.hold });
+  hero(T, t1, { x: B[0] + hx, y: FLOOR, s: 0.82, dir: side === 'R' ? 1 : -1, pose: o.pose, ex: o.ex, hold: o.hold });
   label(o.label, T + (k === 0 ? -0.2 : 0.05), Math.min(t1, DUR - 2), { col: o.col || 'ink' });
   const z = o.z ?? (k % 2 ? 1.04 : 0.98);
   SH.push([T, B[0] + 540 + (o.dx || 0), 1000, z, k % 2 ? 0.01 : -0.01, side === 'R' ? 170 : -170, z * 1.045]);   // slides in from the side away from Max

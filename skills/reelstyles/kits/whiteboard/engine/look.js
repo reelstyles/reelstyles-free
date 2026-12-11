@@ -68,7 +68,7 @@ function paintWash(g, s, k) {
   g.beginPath(); s.poly.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath();
   if (s.grad) { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, s.col); gr.addColorStop(1, s.grad); g.fillStyle = gr; } else g.fillStyle = s.col;
   g.globalAlpha = s.a; g.fill();
-  g.clip(); g.globalAlpha = 0.16; g.globalCompositeOperation = 'destination-out'; g.fillStyle = STREAK; g.fillRect(x0, y0, x1 - x0, y1 - y0);   // marker streaks
+  g.clip(); g.globalAlpha = globalThis.WASH_STREAK ?? 0.16; g.globalCompositeOperation = 'destination-out'; g.fillStyle = STREAK; g.fillRect(x0, y0, x1 - x0, y1 - y0);   // marker streaks
   g.restore();
 }
 // ---- bold type on the board

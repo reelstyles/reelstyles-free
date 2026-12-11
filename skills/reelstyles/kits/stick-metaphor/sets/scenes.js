@@ -152,14 +152,19 @@ SCENE.room = (L, o = {}, subject) => {
 };
 
 // a hand lantern (the accent: the light the story is about). (x, y) = the hand; on 0..1. Registers a light when on.
-function lantern(x, y, on = 1, o = {}) {
-  ctx.save(); pstyle(5); ctx.beginPath(); ctx.arc(x, y + 12, 12, Math.PI, TAU); ctx.stroke();                     // handle
-  ctx.fillStyle = mixHex(PAL.accentDeep, PAL.accent, on * (0.85 + 0.15 * Math.sin(TT * 9)));
-  rrect(x - 17, y + 24, 34, 40, 5); ctx.fill();                                                                 // glass with the flame light
-  ctx.strokeStyle = PAL.accent; ctx.lineWidth = 5; ctx.strokeRect(x - 17, y + 24, 34, 40);
-  ctx.beginPath(); ctx.moveTo(x, y + 24); ctx.lineTo(x, y + 64); ctx.stroke();                                   // frame bar
-  ctx.fillStyle = PAL.accent; rrect(x - 21, y + 16, 42, 10, 4); ctx.fill();   // cap
-  rrect(x - 22, y + 62, 44, 9, 3); ctx.fill(); ctx.restore();                                                   // base
+function lantern(x, y, on = 1, o = {}) {   // a hurricane lantern: grey wire bail, cap, glass globe with a flame + guard wires, fuel base (fix round 12-11: the flat yellow box read as a shopping bag)
+  const fl = on * (0.88 + 0.12 * Math.sin(TT * 9) * Math.sin(TT * 5.3 + 1));
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = PAL.g1; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 16, y + 24); ctx.quadraticCurveTo(x - 18, y - 4, x, y - 2); ctx.quadraticCurveTo(x + 18, y - 4, x + 16, y + 24); ctx.stroke();   // wire bail the hand holds
+  if (on > 0.05) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gr = ctx.createRadialGradient(x, y + 48, 4, x, y + 48, 62); gr.addColorStop(0, rgba(PAL.accent, 0.55 * fl)); gr.addColorStop(1, rgba(PAL.accent, 0)); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y + 48, 62, 0, TAU); ctx.fill(); ctx.restore(); }   // halo
+  const glass = ctx.createRadialGradient(x, y + 50, 2, x, y + 48, 22); glass.addColorStop(0, mixHex(PAL.accentDeep, '#FFF6C8', fl)); glass.addColorStop(1, mixHex('#1a1a1a', PAL.accent, fl * 0.85));
+  ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(x, y + 48, 18, 21, 0, 0, TAU); ctx.fill();                                   // glass globe
+  if (on > 0.05) { ctx.fillStyle = mixHex(PAL.accent, '#FFFFFF', 0.6); ctx.beginPath(); ctx.moveTo(x, y + 36 - 3 * Math.sin(TT * 11)); ctx.quadraticCurveTo(x + 7, y + 52, x, y + 56); ctx.quadraticCurveTo(x - 7, y + 52, x, y + 36 - 3 * Math.sin(TT * 11)); ctx.fill(); }   // flame
+  ctx.strokeStyle = PAL.g1; ctx.lineWidth = 3.5; for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(x + k * 9, y + 29); ctx.quadraticCurveTo(x + k * 24, y + 48, x + k * 9, y + 68); ctx.stroke(); }   // guard wires
+  ctx.fillStyle = PAL.g2; ctx.strokeStyle = PAL.g1; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x - 20, y + 30); ctx.lineTo(x - 11, y + 19); ctx.lineTo(x + 11, y + 19); ctx.lineTo(x + 20, y + 30); ctx.closePath(); ctx.fill(); ctx.stroke();   // cap
+  rrect(x - 5, y + 13, 10, 7, 2); ctx.fill();                                                                                        // vent knob
+  rrect(x - 22, y + 66, 44, 13, 4); ctx.fill(); ctx.stroke(); ctx.restore();                                                          // fuel base
   if (on > 0.05 && o.light !== false) lightAt(x, y + 44, { r: o.r ?? 340, a: on, color: o.color || '#ffc65a' });
 }
 // Pip holding a lantern: measures the pose first so the lantern light exists before the figure is drawn (rim + shadow).

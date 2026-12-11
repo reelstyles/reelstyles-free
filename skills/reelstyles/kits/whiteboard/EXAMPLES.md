@@ -6,3 +6,5 @@
 
 Vertical: every prompt also works as a 9:16 Short (about 30-45 s). Max (the hero) acts each idea in its own picture, a new one every 2 s; see `STYLE.md` "Vertical pitfalls".
 
+
+Story (9:16, 30-60 s, `STORY.md`): **"The second kite" (35 s, family).** Lily's kite snaps loose into a tree (smash cut, shake), she walks home in silence holding her mum's hand (dip, truck), stomps at Grandpa (anger), he answers over her shoulder and draws a new kite live with the floating marker, they build it under the porch light (rack focus), a NEXT MORNING card, the wind wins, Grandpa falls and laughs, it flies (whip, tilt up), a hug, and Grandpa will not let go of the string. This is `templates/story-v.js`; swap the shot list for your own story.

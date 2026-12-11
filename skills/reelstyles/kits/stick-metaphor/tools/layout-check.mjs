@@ -1,7 +1,7 @@
 // tools/layout-check.mjs: vertical layout QA (same file in every kit with engine/safe.js). Loads index.html in headless Chrome,
 // steps the film every 0.25 s and prints the engine's layout violations (labels over faces/bodies, labels outside x 108-918,
 // hero under 25% of the frame or its panel, hero/face/key object at the edges) as time ranges, then the film-wide framing rules
-// (too zoomed: subject > 70% of the height on > 40% of the film, or <= 55% on < 50%; subject touching an edge on > 50%), and,
+// (too zoomed: subject > 60% of the height on > 20% of the film, or <= 45% on < 70%; subject touching an edge on > 50%), and,
 // when tools/lock.json sits next to this file, the kit's LOCKED look on every sampled frame (lockCheck). Exit 1 on any.
 //   usage: node tools/layout-check.mjs [dir with index.html]
 // Needs puppeteer-core + a Chrome; both arrive with HyperFrames (npx hyperframes once). Override: PUPPETEER_CORE=<dir> CHROME=<binary>.
@@ -15,9 +15,11 @@ import { createRequire } from 'node:module';
 export function framing(stats, dur) {
   const v = Object.entries(stats).filter(([t]) => +t < dur - 0.01).map(([, s]) => s), n = v.length, out = [];
   if (n < 4) return out;
-  const pc = (f) => Math.round((100 * v.filter(f).length) / n), close = pc((s) => s.h > 0.7), wide = pc((s) => s.h <= 0.55), edge = pc((s) => s.edge);
-  if (close > 40) out.push(`framing: the main subject is over 70% of the frame height on ${close}% of the film (max 40%): too zoomed, pull the camera back to wide/medium-wide shots (whole figure, ground under the feet); keep close-ups as short beats`);
-  else if (wide < 50) out.push(`framing: the main subject is 55% of the frame height or less on only ${wide}% of the film (need >= 50%): wide/medium-wide shots must carry the film`);
+  // 12-11 owner ("on 9:16 the character is always zoomed too much; it can be smaller and the scene shows more"): tightened from
+  // close > 70% on <= 40% and <= 55% on >= 50%. Wides carry 70% of the film with the character at most 45% of the height.
+  const pc = (f) => Math.round((100 * v.filter(f).length) / n), close = pc((s) => s.h > 0.6), wide = pc((s) => s.h <= 0.45), edge = pc((s) => s.edge);
+  if (close > 20) out.push(`framing: the main subject is over 60% of the frame height on ${close}% of the film (max 20%): too zoomed, pull the camera back so the place shows around the character; close-ups are short beats only`);
+  if (wide < 70) out.push(`framing: the main subject is 45% of the frame height or less on only ${wide}% of the film (need >= 70%): wide shots with the whole character small in the scene must carry the film`);
   if (edge > 50) { const side = ['left', 'right', 'top', 'bottom'].map((e) => [e, pc((s) => s.edge === e)]).sort((a, b) => b[1] - a[1])[0][0];
     out.push(`framing: the main subject touches the frame edge on ${edge}% of the film (max 50%, mostly ${side}): pull back so the whole figure sits inside the frame`); }
   return out;

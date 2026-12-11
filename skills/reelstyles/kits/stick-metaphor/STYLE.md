@@ -2,12 +2,14 @@
 
 White round-head stick figures in a dark, lit world: grey-outlined props, one yellow accent on the point, one light that rims the figures, a grade per mood. A scene recipe gives any story its place. All code on one 2D canvas.
 
+**Story films (30-60 s, a cast that acts, 7 places, camera moves, cuts, word subtitles, sound): read [STORY.md](STORY.md)** and start from `templates/story.html` + `templates/story-v.js`.
+
 ## Look
 
 - Identity (never change): white round-head figures with thick round lines, grey-outlined props with dark fill, ONE accent colour, a dark stage. No outfits, brands, textures on the figures, 3D or a second figure colour.
 - Every shot is a full, lit picture from its first frame: back layer, floor, 3+ props, one light, moving air. No black void.
 - Stage: 1000 x 1000 logical units scaled to the frame (16:9 shows about x -410..1410, y -15..1015 at zoom 1). Floor at y 780-810.
-- Default framing: wide or medium-wide, the figure whole at 30-55% of the frame height (`heroSc(0.42)`), nothing cut by an edge.
+- Default framing (owner 12-11): wide shots carry the film. The figure whole at 25-45% of the frame height with the place around it on at least 70% of the film (`heroSc(0.38)`); over 60% on at most 20% (short face beats); nothing cut by an edge. `tools/layout-check.mjs` fails a film that breaks it. Story films get these as their shot-size defaults (`SIZES` in `engine/story.js`, sized on the standing height: close 44%, ecu 50% at most), and set decor never crosses the caption band (`bandY()` in `sets/places.js`).
 - Shots of 2 s. The payoff is last, in the warmest grade.
 
 ## Palette
@@ -30,7 +32,7 @@ White round-head stick figures in a dark, lit world: grey-outlined props, one ye
 Pip, `characters/stick.js`.
 
 - `figure(x, ground, pose, o)`: the lowest foot lands on `ground`. Options `dir sc sq air ph seed a far lw ex extra rim shadow`. Every figure gets a cast shadow and a rim from the scene light.
-- `ex`: `calm happy sad shock firm`. `POSES`: `idle reach cheer slump crouch recoil push`. `poseKeys(list, L)`, `mixPose(a, b, u)`, `walk(phase, o)`, `P(p)`. Effects `sweat`, `puff`.
+- `ex`: `calm happy sad shock firm`, plus `cry angry surprised scared laugh` and talking mouths (`mouth`), used by the story cast (`characters/cast.js`: child, woman, man, elder, Pip). `POSES`: `idle reach cheer slump crouch recoil push`. `poseKeys(list, L)`, `mixPose(a, b, u)`, `walk(phase, o)`, `P(p)`. Effects `sweat`, `puff`.
 - Scene recipes (`sets/scenes.js`), each a whole place in three depth layers with one light:
   - `SCENE.land(L, o, subject)`: sky with sun/moon (`o.sun`), peaks, hills with trees, path, tree, rocks, fences, grass in front.
   - `SCENE.street(L, o, subject)`: skyline with windows (`o.lit` 0..1), houses, pavement, kerb, lamps (`o.lamps: [{ x, on }]`, `on` may be a function of L), bench, bin, hedge in front.
@@ -64,7 +66,7 @@ Pip, `characters/stick.js`.
 - One accent kind per shot. Many lit lamps glow in the grade's light colour; only the story's light is yellow.
 - Over 2 strong lights blow out: extra lights `r` 160-220.
 - `data-duration` = sum of the beats = `mountFilm()` argument.
-- 9:16: `sc` at least 1.85 at zoom 2.2; draw the hero through `frameV()`.
+- 9:16 metaphor films: draw the hero through `frameV()` with the camera pulled back (`WIDE = 0.56` in `templates/film-v.js`: Pip at ~38% of the frame).
 - Loop films: the last beat replays beat 1 and its camera ends where beat 1's starts.
 
 ## Files
@@ -73,4 +75,5 @@ Pip, `characters/stick.js`.
 - Load order: `engine/runtime.js`, `engine/look.js`, `engine/safe.js`, `characters/stick.js`, `sets/props.js`, `sets/scenes.js`, `sets/metaphors.js` (+ `sets/metaphors-v.js`), `film.js`.
 - `bash tools/render.sh` runs the layout check (edges, framing) before the render and `tools/vcheck.sh` after it on 9:16.
 - Sound optional: ffmpeg `sine` pad 110/165/220 Hz, `tremolo`, `lowpass=f=700`, -20 LUFS.
+- Story films: `templates/story.html` as `index.html`, `templates/story-v.js` as `film.js`; load order adds `characters/cast.js`, `sets/places.js`, `engine/story.js` (STORY.md). `tools/story-cues.mjs` writes the sound cues, `tools/words.mjs` turns Whisper / ElevenLabs word timings into `WORDS`.
 - Lessons: `LESSONS.md`.

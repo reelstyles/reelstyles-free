@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>whiteboard film (vertical 9:16)</title>
+  <title>whiteboard STORY film (vertical 9:16)</title>
   <style>
     @font-face { font-family: "Architects Daughter"; font-weight: 400; font-display: block; src: url("fonts/ArchitectsDaughter-Regular.ttf") format("truetype"); }
     html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #f7f6f1; }
@@ -13,14 +13,21 @@
 </head>
 <body>
   <!-- data-duration must equal DUR in film.js -->
-  <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920">
+  <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920">
     <canvas id="c" width="1080" height="1920"></canvas>
-    <!-- sound: add an <audio> clip here, see RENDER.md -->
+    <!-- SOUND (STORY.md "Sound"): put audio/voice.wav, audio/music.mp3, audio/sfx.wav here as audio clips, class "clip",
+         data-start 0, data-duration = DUR, data-track-index 0 / 1 / 2, data-volume 1 / 0.14 / 0.6 (copy the lines in STORY.md "Sound") -->
   </div>
   <script src="fonts/ems-tech.js"></script>
   <script src="engine/wb.js"></script>
+  <script src="engine/look.js"></script>
   <script src="engine/safe.js"></script>   <!-- vertical layout guard: label placement, end card, layout QA (tools/layout-check.mjs) -->
   <script src="characters/cast.js"></script>   <!-- Max, the marker-drawn hero -->
+  <script src="characters/actors.js"></script>   <!-- the story cast: lily, nora, max, gus (acting + faces) -->
+  <script src="sets/sets.js"></script>   <!-- scene recipes + generic props -->
+  <script src="sets/places.js"></script>   <!-- the story places: home street park school night shop bus -->
+  <!-- <script src="audio/words.js"></script>   word timings for the subtitles: window.WORDS = [{word, start, end}, ...] -->
+  <script src="engine/story.js"></script>   <!-- shot list → places, cast, camera, cuts, subtitles -->
   <script src="film.js"></script>
 </body>
 </html>

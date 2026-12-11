@@ -3,6 +3,9 @@
 _Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
 Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
+**Story films** (people acting, places, camera moves, cuts, word subtitles, sound slots): read `STORY.md` and start from `templates/story-v.js`.
+The story engine keeps the board in every frame (shine, tray with markers + eraser, magnet-pinned notes, words written live by the marker, marks the eraser wipes): never turn these off, they are what makes it this style and not a generic flat cartoon.
+
 An explainer drawn live in marker on a dry-erase board: handwriting written stroke by stroke, floating markers, a magnet coin, a felt eraser. No hands, cursors, photos or icon packs. Every shot is a full, lit, coloured place drawn on the board, never lines on empty white.
 
 ## Look
@@ -41,8 +44,9 @@ An explainer drawn live in marker on a dry-erase board: handwriting written stro
 
 ## Camera and motion
 
-- **Default: cuts.** `shot([[t, cx, cy, zoom, roll, whip, zoomEnd, panX, panY]...])` gives one key per picture, a new picture every ≤ 2.2 s, a push (`zoomEnd`) plus a pan (`panX`) so the depth layers slide.
-  Wide or medium-wide: zoom 0.95-1.3 with Max at `s` 0.55 puts him at 35-60% of the height, feet visible. A close-up on the key object (zoom 1.4+) is a short beat without Max.
+- **Default: cuts.** `shot([[t, cx, cy, zoom, roll, whip, zoomEnd, panX, panY]...])` gives one key per picture, a new picture every ≤ 2.2 s, a push (`zoomEnd`) plus a pan (`panX`) so the depth layers slide. Framing (owner 12-11): wides carry the film.
+  The whole character is 25-45% of the frame height, with the place around him, on at least 70% of the film. Close-ups (over 60%) take at most 20%. `tools/layout-check.mjs` fails a film that is zoomed in too long. In 16:9, zoom 0.95-1.2 with Max at `s` 0.5.
+  A close-up on the key object (zoom 1.4+) is a short beat without Max.
 - Each scene gets its own board region, 5000 px apart; two shots may share one from different framings.
 - Free board travel: `cam([[t, cx, cy, zoom, roll]...])` for whips and pull-backs across one big diagram.
 
@@ -56,14 +60,15 @@ A formula written term by term · a magnet as the only mover · the eraser rewin
 - Big story objects stand beside Max as a callout, linked to his hand, never floating alone.
 - Keep wall props off a board you draw on (`wallProps: []`). Props and text stay 65 px inside the frame. Only walls, floor, sky and the near layer bleed.
 - **9:16** (`templates/film-v.js` is the model, `bash tools/vcheck.sh out.mp4`):
-  - Max in every picture, feet on y 1540, `s` 1, zoom 0.98-1.1; each picture in its own spot (`PIC_X` 1700).
+  - Max in every picture, feet on y 1540, `s` 0.82 (35-40% of the height, never more than 45% on wides), zoom 0.98-1.1; each picture in its own spot (`PIC_X` 1700).
   - One `label(text, t0, t1, {col})` per picture, above his head, at most 12 capitals. No `caption()`.
   - Hook: frame 0 mid-action. `endCard(t0, t1, lines)` only when the user asks for one.
 - Lessons from real builds: `LESSONS.md`.
 
 ## Files
 
-- 16:9: copy `templates/index.html` + `templates/film.js` (a board demo) to the kit root, or `templates/film-look.js` (every look tool) as `film.js`. 9:16: `templates/vertical.html` as `index.html`, `templates/film-v.js` as `film.js`.
+- 16:9: copy `templates/index.html` + `templates/film.js` (a board demo) to the kit root, or `templates/film-look.js` (every look tool) as `film.js`. 9:16 explainer: `templates/vertical.html` as `index.html`, `templates/film-v.js` as `film.js`. 9:16 story:
+  `templates/story.html` as `index.html`, `templates/story-v.js` as `film.js` (`STORY.md`: cast `characters/actors.js`, places `sets/places.js`, camera + cuts + subtitles `engine/story.js`).
   The load order is `engine/wb.js` → `engine/look.js` → `engine/safe.js` → `characters/cast.js` → `sets/sets.js` → `film.js`.
 - Edit `film.js` only, and end it with `mount(DUR)`. `DUR` = `data-duration` in `index.html`.
 - Render: `bash tools/render.sh` (lint, layout check, render, checks). Sound: `node tools/foley.mjs film.js audio/foley.wav` builds the marker sounds.

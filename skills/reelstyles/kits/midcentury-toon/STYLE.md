@@ -53,7 +53,7 @@ Iris through the step's numbered medallion (`transition(tc, 'iris', {at, label})
 - `lit()` and `lightSrc()` read the shot camera: call them inside `subject` or after the recipe, never before it.
 - An iris draws the outgoing shot under it: keep shots valid a little past their end.
 - Deterministic: `hash()` / `rng()`, never `Math.random` or `Date`. Prefix your own helpers; never redefine kit globals (`label`, `fire`, `prop`, `depth`, `air`).
-- 9:16: text and faces inside x 90-940, y 250-1470; the hero at least 60% of the frame height; `vSay()` labels; `tools/vcheck.sh` must pass. Lessons from real builds: `LESSONS.md`.
+- 9:16: text and faces inside x 90-940, y 250-1470; wide shots carry the film (owner 12-11): the whole hero at 25-45% of the frame height with the place visible around them on at least 70% of the film, close-ups (over 60%) at most 20%; `vSay()` labels; `tools/vcheck.sh` must pass. Lessons from real builds: `LESSONS.md`.
 
 ## Files
 

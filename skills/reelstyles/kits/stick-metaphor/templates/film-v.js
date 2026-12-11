@@ -8,7 +8,7 @@
 //    24-34 summit (payoff, end card from 32)
 // =====================================================================
 const DUR = 34;
-const SC = 1.95, WIDE = 0.72;   // WIDE: every camera pulled back x0.72, Pip whole at ~45% with the metaphor set around him (owner 11-02: wide, not a crop)
+const SC = 1.95, WIDE = 0.56;   // WIDE: every camera pulled back x0.56, Pip whole at ~38% (owner 12-11: wides <= 45%) with the metaphor set around him (owner 11-02: wide, not a crop)
 // one beat: pics = [{ set, label, pose(L) → hero options, z0, z1 }]; set = MV name (picture-local L, side 'A'/'B')
 function vbeat(pics) {
   const n = pics.length;

@@ -51,7 +51,7 @@ const PEN = { ink: PAL.ink, sig: PAL.sig, hot: PAL.hot };
 
 // ---- schedule
 const STROKES = [], ERASES = [], MAGNETS = [], CAMKEYS = [], CAPS = [], GHOSTS = [], LIVE = [], LABELS = [], SHOTS = [];
-let ctx = null, sctx = null, ictx = null, hctx = null, SC = null, IC = null, HC = null, WC = null, NC = null, wctx = null, nctx = null, DUR_ = 10, seedN = 1;
+let FC = null, ctx = null, sctx = null, ictx = null, hctx = null, SC = null, IC = null, HC = null, WC = null, NC = null, wctx = null, nctx = null, DUR_ = 10, seedN = 1;
 const colOf = (c) => PEN[c] || c || PAL.ink;
 
 function resample(pts, step, w, rnd, kind) {
@@ -227,7 +227,9 @@ function shotAt(t) {   // key [t, cx, cy, zoom, roll, whip, zoomEnd]: zoom eases
   const a = K[i], t1 = K[i + 1] ? K[i + 1][0] : a[0] + 2, z = lerp(a[3], a[6] ?? a[3] * 1.04, EZ.io(seg(t, a[0], t1)));
   const wp = a[5] * (1 - EZ.o3(seg(t, a[0], a[0] + 0.3))) / z;   // slides in from a[5] screen px (sign = side)
   const pu = EZ.io(seg(t, a[0], t1)), dr = drift(t, z);   // [7], [8] = world px the camera pans over the shot (parallax shows)
-  return [a[1] - wp + (a[7] || 0) * pu + dr[0], a[2] + (a[8] || 0) * pu + dr[1], z, a[4] * (1 - seg(t, a[0], a[0] + 0.4))];
+  const r = [a[1] - wp + (a[7] || 0) * pu + dr[0], a[2] + (a[8] || 0) * pu + dr[1], z, a[4] * (1 - seg(t, a[0], a[0] + 0.4))];
+  if (typeof CAM_FX === 'function') { const f = CAM_FX(t); r[2] *= f[2]; r[0] += f[0] / r[2]; r[1] += f[1] / r[2]; r[3] += f[3]; }   // engine/story.js: shake, smash kick
+  return r;
 }
 function camAt(t) {
   if (SHOTS.length) return shotAt(t);
@@ -405,6 +407,10 @@ function paintScene(t) {
   paintInk(ictx, hctx, t, c);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.drawImage(WC, 0, 0); g.globalCompositeOperation = 'multiply';
   g.globalAlpha = 0.55; g.drawImage(HC, 0, 0); g.globalAlpha = 0.94; g.drawImage(IC, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (typeof FOCUS_AT === 'function') { const bl = FOCUS_AT(t); if (bl > 0.3) {   // engine/story.js: focus blur on the set, the characters stay sharp
+    if (!FC) { FC = document.createElement('canvas'); FC.width = W; FC.height = H; }
+    const f = FC.getContext('2d'); f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, W, H); f.drawImage(SC, 0, 0);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = `blur(${bl.toFixed(1)}px)`; g.drawImage(FC, 0, 0); g.restore(); } }
   for (const L of LIVE) if (t >= L.t0 && t < L.t1) { g.save(); applyCam(g, c); L.fn(g, t, c); g.restore(); }   // characters (they track themselves)
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'blur(2.5px)'; g.drawImage(NC, 0, 0); g.restore();   // near layer: in front of Max, a touch soft
   for (const M of MAGNETS) drawMagnet(g, c, M, t);
@@ -459,12 +465,13 @@ function paintLabels(g, t) {
 function renderFrame(t) {
   TT = t;
   const c0 = camAt(t - 1 / FPS), c1 = camAt(t), sp = Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) * c1[2] + Math.abs(c1[2] - c0[2]) * 900;
-  const n = sp > 14 && sp < 500 ? Math.min(4, Math.ceil(sp / 14)) : 1;   // a jump over 500 px is a cut: no blur across it   // shutter blur only when the camera really moves (sub-frames ≤ ~14 px apart)
+  const n = (globalThis.SHUTTER ?? true) && sp > 14 && sp < 500 ? Math.min(4, Math.ceil(sp / 14)) : 1;   // a jump over 500 px is a cut: no blur across it   // shutter blur only when the camera really moves (sub-frames ≤ ~14 px apart)
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   if (n === 1) { paintScene(t); ctx.drawImage(SC, 0, 0); } else {
     for (let i = 0; i < n; i++) { paintScene(t + (i / (n - 1) - 0.5) * 0.5 / FPS); ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(SC, 0, 0); }
     ctx.globalAlpha = 1;
   }
+  if (typeof paintOverlay === 'function') paintOverlay(ctx, t);   // engine/story.js: flash / dip, time card, word subtitles
   paintCaption(ctx, t);
   paintLabels(ctx, t);
   if (typeof LAYOUT !== 'undefined') { drawEnd(); qaFrame(); }   // engine/safe.js: end card + layout QA

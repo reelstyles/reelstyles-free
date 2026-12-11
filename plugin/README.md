@@ -1,12 +1,14 @@
 # ReelStyles Free
 
-10 video styles for Claude Code and other coding agents. You pick a style, give your agent a topic, and it animates the film in code and renders an MP4 on your own computer with HyperFrames. You do not need an AI video model, an account or an API key.
+ReelStyles Free gives Claude Code and other coding agents ready-made video styles for faceless Shorts. You pick a style, give your agent a topic, and it animates the film in code and renders an MP4 on your own computer with HyperFrames. You do not need an AI video model, an account or an API key.
 
-The styles are dark keynote, whiteboard explainer, doodle film, kinetic type, stick-figure metaphor Short, countdown guessing quiz, pop comic panels, mid-century cartoon, chat text story and cel anime 80s.
+Each style is a set of plain files: a style guide, a rubric the agent checks its own frames against, scene examples and starter files. The agent re-reads the style guide for every scene, so the look stays the same from the first shot to the last.
+
+Free styles include dark keynote, whiteboard explainer, doodle film, kinetic type, stick-figure metaphor, countdown guessing quiz, pop comic panels, mid-century cartoon, chat text story and cel anime 80s.
 
 ## What is in this plugin
 
-Each style has a style guide, a rubric the agent checks its own frames against, scene examples and starter files. The starter files are Markdown pages that hold the code in fenced blocks. The skill tells your agent to write them out into your project folder before it builds a film.
+The starter files are Markdown pages that hold the code in fenced blocks. The skill tells your agent to write them out into your project folder before it builds a film.
 
 This plugin edition holds only text, JSON and image files. The helper engine code of each kit and the fonts are not included. The style guides name every helper function, so your agent writes the few it needs as small plain functions.
 

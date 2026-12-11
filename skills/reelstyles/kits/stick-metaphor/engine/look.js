@@ -23,6 +23,7 @@ const GRADES = {
   dusk:  { sky: ['#07050d', '#2b1426', '#8a4430'], far: '#3a1d2a', back: '#22111c', floor: ['#22141a', '#070405'], light: '#ffc58a', glow: '#ff7a3a', tint: 'rgba(170,70,40,0.14)', vig: 0.6, grain: 0.08 },
   ember: { sky: ['#0a0604', '#1e130b', '#2e1d10'], far: '#2a1a0e', back: '#1f140b', floor: ['#2a1a0e', '#080403'], light: '#ffd28a', glow: '#ff9a3a', tint: 'rgba(190,100,30,0.14)', vig: 0.7, grain: 0.09 },
   dawn:  { sky: ['#0d1022', '#463656', '#f0a058'], far: '#5a3c52', back: '#33243a', floor: ['#2e2030', '#0b080c'], light: '#fff0c8', glow: '#ffb24a', tint: 'rgba(230,140,60,0.14)', vig: 0.5, grain: 0.07 },
+  day:   { sky: ['#0e1c2a', '#2b4862', '#6b8ba0'], far: '#2a4154', back: '#1b2d3d', floor: ['#1d2a35', '#070b0f'], light: '#fff4dc', glow: '#ffd88a', tint: 'rgba(120,160,200,0.10)', vig: 0.5, grain: 0.07 },   // daylight that keeps the dark stage (story films)
   gold:  { sky: ['#1a1208', '#6a4416', '#f2b450'], far: '#7a5024', back: '#4a3016', floor: ['#3a2610', '#0f0904'], light: '#fff3c8', glow: '#ffc65a', tint: 'rgba(240,170,60,0.16)', vig: 0.44, grain: 0.07 },
 };
 const LOOK = { name: 'night', g: GRADES.night, lights: [], on: true };
@@ -37,6 +38,7 @@ function layer(f, fn) {
   ctx.save();
   const z = CAMR.pop * (1 + (CAMR.z - 1) * f), cx = 500 + (CAMR.x - 500) * f, cy = 500 + (CAMR.y - 500) * f, k = S * z;
   ctx.setTransform(k, 0, 0, k, CX - cx * k + CAMR.sx * S * f, CY - cy * k + CAMR.sy * S * f);
+  const bl = LOOK.blur ? LOOK.blur(f) : 0; if (bl > 0.4) ctx.filter = `blur(${bl.toFixed(1)}px)`;   // focus blur (engine/story.js sets LOOK.blur per shot)
   try { fn(); } finally { ctx.restore(); }
 }
 // logical bounds of what layer f shows (for skies and floors that must cover the frame)

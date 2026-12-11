@@ -2,7 +2,7 @@
   "id": "stick-metaphor",
   "name": "Stick-figure metaphor Short",
   "version": "1.0.0",
-  "description": "Vertical-first silent motivational Short: white round-head stick figures on pure black, grey props, one yellow accent for the point, six separate 4 s metaphors and a looping reversal question.",
+  "description": "Vertical-first silent motivational Short: white round-head stick figures on pure black, grey props, one yellow accent for the point, six separate 4 s metaphors and a looping reversal question. Story pack: a 5-character cast that acts (walk, run, sit, fall, hug, hold hands, cry, laugh), 7 places with parallax, shot sizes, camera moves and cuts, word subtitles and sound cues, driven by one shot list (STORY.md).",
   "family": "stick",
   "dim": "2d",
   "status": "ready",

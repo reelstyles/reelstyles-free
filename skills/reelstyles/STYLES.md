@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (143)
+## Not in this tier (144)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -35,7 +35,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `papercut-red` | Red paper-cut | Paper & print | 16:9 |
 | `urban-sketch` | Urban sketch, pen and wash | Painterly | 16:9, 9:16 |
 | `impasto` | Impasto palette knife | Painterly | 16:9, 9:16 |
-| `dataviz` | Data storytelling | Motion graphics | 16:9 |
+| `dataviz` | Data storytelling | Motion graphics | 16:9, 9:16 |
 | `watercolor` | Watercolour brush | Painterly | 16:9, 9:16 |
 | `stained-glass` | Stained glass | Paper & print | 16:9 |
 | `art-deco` | Gilt | Paper & print | 16:9, 9:16 |
@@ -73,10 +73,10 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `particle-type` | Particle type | Code art | 16:9, 9:16 |
 | `pictogram-motion` | Pictogram Motion | Motion graphics | 16:9, 9:16 |
 | `motion-cards` | Motion Cards | Motion graphics | 16:9 |
-| `arch-diagram` | Arch diagram | Motion graphics | 16:9 |
+| `arch-diagram` | Arch diagram | Motion graphics | 16:9, 9:16 |
 | `lowpoly-island` | Low-poly island | 3D & cutaway | 16:9, 9:16 |
 | `hd-2d` | HD-2D | Code art | 16:9 |
-| `size-scale` | 3D size comparison | 3D & cutaway | 16:9 |
+| `size-scale` | 3D size comparison | 3D & cutaway | 16:9, 9:16 |
 | `iq-quiz-reels` | IQ quiz reels | Motion graphics | 9:16, 16:9 |
 | `flat-cosmic` | Flat Cosmic Explainer | Motion graphics | 16:9, 9:16 |
 | `marble-race` | Marble race simulation | Code art | 16:9, 9:16 |
@@ -112,7 +112,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `memphis-flat` | Flat big-limb illustration | Cartoon | 16:9 |
 | `zdog-toy` | Round pseudo-3D toy | Cartoon | 16:9 |
 | `retro-desktop` | Retro desktop story | Retro & internet | 16:9, 9:16 |
-| `microgame` | Microgame frenzy | Retro & internet | 16:9 |
+| `microgame` | Microgame frenzy | Retro & internet | 16:9, 9:16 |
 | `physics-type` | Physics typography | Code art | 16:9, 9:16 |
 | `art-nouveau` | Art nouveau poster | Paper & print | 16:9, 9:16 |
 | `illuminated-manuscript` | Illuminated manuscript | Paper & print | 16:9, 9:16 |
@@ -138,8 +138,8 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `ball-ring` | Ball ring | Satisfying | 9:16 |
 | `voxel-duo` | Voxel Duo | 3D & cutaway | 9:16 |
 | `puppet-stage` | Puppet stage | Cartoon | 16:9, 9:16 |
-| `chalkboard` | Chalkboard | Motion graphics | 16:9 |
-| `domino-run` | Domino run | Code art | 16:9 |
+| `chalkboard` | Chalkboard | Motion graphics | 16:9, 9:16 |
+| `domino-run` | Domino run | Code art | 16:9, 9:16 |
 | `crime-city` | Crime City | Retro & internet | 9:16 |
 | `ink-caricature` | Ink Caricature | Cartoon | 16:9, 9:16 |
 | `kawaii-pastel` | kawaii-pastel | Cartoon | 16:9, 9:16 |
@@ -164,3 +164,4 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `motion-showreel` | Motion Showreel | Motion graphics | 16:9, 9:16 |
 | `sand-art` | sand-art | Painterly | 16:9, 9:16 |
 | `era-shift` | Era Shift | Painterly | 16:9, 9:16 |
+| `ps2-lowpoly` | PS2 low-poly | Retro & internet | 16:9, 9:16 |

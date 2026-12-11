@@ -5,10 +5,11 @@
 //  The vertical layout (1080x1920) every Short follows, in screen px:
 //    LABEL band   y 270-500, x 108-918 (10%-85% of the width: the right edge holds the like/comment buttons)
 //    head top     y >= 520 (under the label band), faces inside x 65-940, y 250-1470
-//    FRAMING (owner 11-02: "too zoomed, like a crop of a large video"): wide and medium-wide shots carry the film, the whole
-//    scene readable: the hero WHOLE (head to feet, feet on visible ground with floor below them, y <= 1780) at 30-55% of the
-//    frame height (575-1050 px; of its panel in a stacked top/bottom film), the set around him. Close-ups (> 70%) are short
-//    deliberate beats, at most 40% of the film; never under 25%. The hero box stays clear of all four edges on most frames.
+//    FRAMING (owner 11-02 "too zoomed, like a crop of a large video"; 12-11 "the character can be smaller, the scene should show
+//    more"): wide shots carry the film, the whole place readable: the hero WHOLE (head to feet, feet on visible ground with floor
+//    below them, y <= 1780) at 15-45% of the frame height (290-865 px; of its panel in a stacked top/bottom film) on >= 70% of the
+//    film, the set around him (winning animated Shorts keep the hero at 16-40%). Close-ups (> 60%) are short deliberate beats, at
+//    most 20% of the film; never under 15%. The hero box stays clear of all four edges on most frames.
 //    key object   >= 12% of the frame height (230 px) and >= 65 px inside every edge
 //
 //    figure(kind, fn, name)       draw a whole thing inside fn: the engine MEASURES every mark drawn in it and stores the real
@@ -30,7 +31,7 @@
 //  QA: every frame the runtime calls qaFrame(); tools/layout-check.mjs reads window.__qa and fails the film on any rule above.
 // =====================================================================
 const LAYOUT = [], QAV = (window.__qa = window.__qa || {}), QAS = (window.__qs = window.__qs || {});   // __qs[t] = { h, edge } of the main subject; tools/layout-check.mjs sums it over the film
-const VSAFE = { lx0: 108, lx1: 918, ly0: 270, ly1: 500, headTop: 520, fx0: 65, fx1: 940, fy0: 250, fy1: 1470, edge: 65, hero: 0.25, wide: 0.55, close: 0.7, key: 0.12 };
+const VSAFE = { lx0: 108, lx1: 918, ly0: 270, ly1: 500, headTop: 520, fx0: 65, fx1: 940, fy0: 250, fy1: 1470, edge: 65, hero: 0.15, wide: 0.45, close: 0.6, key: 0.12 };
 let END = null;
 
 const WHOLE = ['hero', 'extra', 'prop', 'key'], FIGS = [];   // FIGS: figures being drawn right now (nested: a prop in a hand grows both)
@@ -113,7 +114,7 @@ function qaFrame() {
   for (const h of heroes) {
     const pan = panels.find((p) => h.y0 >= p.y0 - 40 && h.y0 < p.y1), ref = pan ? pan.y1 - pan.y0 : H;
     const vis = Math.min(h.y1, pan ? pan.y1 : H) - Math.max(h.y0, pan ? pan.y0 : 0);
-    if (vis < VSAFE.hero * ref) out.push(`hero ${Math.round(vis)} px tall = ${Math.round(100 * vis / ref)}% of the ${pan ? 'panel' : 'frame'} (need >= 25%): move the camera in a little`);
+    if (vis < VSAFE.hero * ref) out.push(`hero ${Math.round(vis)} px tall = ${Math.round(100 * vis / ref)}% of the ${pan ? 'panel' : 'frame'} (need >= 15%): move the camera in a little`);
     if (h.x0 < 0 || h.x1 > W) out.push(`hero cut by the ${h.x0 < 0 ? 'left' : 'right'} edge (box x ${Math.round(h.x0)}-${Math.round(h.x1)}): centre him or pull the camera back`);
     if (h.y0 < 0) out.push(`hero cut by the top edge (box y ${Math.round(h.y0)}): pull the camera back or lower him`);
     if (h.y0 < VSAFE.fy0 - 135) out.push(`hero top at y ${Math.round(h.y0)} (head in the top UI band): lower him so the head top is at y >= ${VSAFE.headTop}`);

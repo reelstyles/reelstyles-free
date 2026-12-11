@@ -97,8 +97,8 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13769,
-      "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
+      "bytes": 13895,
+      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
     },
     {
       "path": "engine/toon.js",
@@ -162,8 +162,8 @@
     },
     {
       "path": "tools/layout-check.mjs",
-      "bytes": 9193,
-      "sha256": "cd69e026e262dcb39ba4b2d75718ac2fbff12b25da4ed95fea957e998dd3b84b"
+      "bytes": 9693,
+      "sha256": "1eb589b6c570ee336c6fd5be4ec553db7accb616b8f608c8a59145d075879328"
     },
     {
       "path": "tools/render.sh",

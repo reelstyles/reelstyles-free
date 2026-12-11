@@ -47,7 +47,7 @@ export function lockCheck(L, f) {
 if (process.argv[2] === '--selftest') {   // node tools/layout-check.mjs --selftest
   const mk = (h, edge = '') => Object.fromEntries([...Array(20)].map((_, i) => [i / 4, { h, edge }]));
   const ok = framing(mk(0.45), 9).length === 0, tight = framing(mk(0.8, 'bottom'), 9), midT = framing(mk(0.62), 9);
-  if (!ok || tight.length !== 2 || !/70%/.test(tight[0]) || !/bottom/.test(tight[1]) || midT.length !== 1) { console.log('selftest FAIL', tight, midT); process.exit(1); }
+  if (!ok || tight.length !== 3 || !/60%/.test(tight[0]) || !/bottom/.test(tight[2]) || midT.length !== 2) { console.log('selftest FAIL', tight, midT); process.exit(1); }   // 12-11 rule: close and wide both report
   const L = { ink: '#000', lw: 7, soft: 9, vignette: 'v', grain: 9, grades: { a: { light: '1', filter: 'none' } }, caption: { cx: 500, band: [1380, 1460], size: [44, 84] } };
   const st = { ink: '#000', lw: 7, soft: 9, vignette: 'v', grain: 9, grade: 'a', light: '1', filter: 'none' }, lab = { name: 'X', x0: 460, x1: 540, y0: 1374, y1: 1466 };
   const good = lockCheck(L, { style: st, labels: [lab], faces: [{ x0: 400, x1: 600, y0: 900, y1: 1300 }] });
@@ -99,8 +99,9 @@ try {
   }
   const lines = [...runs.values()].flat().sort((x, y) => x[0] - y[0]).map(([a, b, msg]) => `${a.toFixed(2)}-${(b + 0.25).toFixed(2)} s: ${msg}`);
   const fr = framing(await page.evaluate('window.__qs || {}'), dur);
-  // FRAMING_WARN=1 (the runner sets it for kits listed in kits/framing-pending.txt): framing is a warning in framing-warn.txt, not a fail
-  if (process.env.FRAMING_WARN === '1') { if (fr.length) writeFileSync(join(dir, 'framing-warn.txt'), fr.join('\n') + '\n'); } else lines.push(...fr);
+  // FRAMING_WARN=1 (the runner sets it for kits listed in kits/framing-pending.txt), or tools/framing-pending in the kit (12-11: its own
+  // 9:16 film fails the stricter rule and waits for a rebuild; a buyer's render must not be refused for it): framing is a warning in framing-warn.txt
+  if (process.env.FRAMING_WARN === '1' || existsSync(join(dir, 'tools/framing-pending'))) { if (fr.length) writeFileSync(join(dir, 'framing-warn.txt'), fr.join('\n') + '\n'); } else lines.push(...fr);
   for (const l of lines) console.log(l);
   process.exitCode = lines.length ? 1 : 0;
 } finally { await browser.close(); }

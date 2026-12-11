@@ -32,49 +32,19 @@
   ],
   "files": [
     {
-      "path": "EXAMPLES.md",
-      "bytes": 1070,
-      "sha256": "63d0237959e0d060f75b7ce23d3457e3fe1e3849c710e0ecaef49a065f50f174"
-    },
-    {
-      "path": "LESSONS.md",
-      "bytes": 536,
-      "sha256": "eb1266265d79567decfc17c780703b173054773fc87d32f13422c790d52f8363"
-    },
-    {
-      "path": "LICENSES/ASSETS.md",
-      "bytes": 1090,
-      "sha256": "c3b912682dbdef178f2afab273981e484da7807df77f188588bc49900aa550cc"
-    },
-    {
-      "path": "LICENSES/ArchivoBlack-OFL.txt",
-      "bytes": 4398,
-      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
-    },
-    {
-      "path": "LICENSES/Inter-OFL.txt",
-      "bytes": 4477,
-      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
-    },
-    {
-      "path": "LICENSES/NOTICE.txt",
-      "bytes": 151,
-      "sha256": "0511ec7b352c92c970ce6b5689d3ac4f355512c70b7abaf566f18d3164d3b6fd"
-    },
-    {
-      "path": "LICENSES/motion-skills-MIT.txt",
-      "bytes": 1064,
-      "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668"
-    },
-    {
-      "path": "STYLE.md",
-      "bytes": 6060,
-      "sha256": "bddd07e3a428ffd9e7648add3f2d91c449b5784e0f52fc65ef139bac78f92ea8"
+      "path": "audio/cues.json",
+      "bytes": 973,
+      "sha256": "d932c6ceeca9a26251d5af119b9f3c1f54dba0dd8627a19ff653d6b4e5af6508"
     },
     {
       "path": "characters/cast.js",
       "bytes": 5730,
       "sha256": "7147bb41dd387b7d7ac9b4c470bb91c32b2c13e036ba449e2424148f88e89088"
+    },
+    {
+      "path": "characters/people.js",
+      "bytes": 35337,
+      "sha256": "51a4841b973da2e9e522568ac55e98a3e1fb86bca36fa5a7f738411ac5ee7566"
     },
     {
       "path": "engine/kinetic.js",
@@ -97,9 +67,19 @@
       "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
     },
     {
+      "path": "engine/story.js",
+      "bytes": 15459,
+      "sha256": "1e6a24d7b606bc6c90cfc5ab8b426984016a82a88fd97e8ff5858c373b03e36b"
+    },
+    {
+      "path": "EXAMPLES.md",
+      "bytes": 1070,
+      "sha256": "63d0237959e0d060f75b7ce23d3457e3fe1e3849c710e0ecaef49a065f50f174"
+    },
+    {
       "path": "film.js",
-      "bytes": 7040,
-      "sha256": "0536ddedbfa7b6f2aa8b3f144eafd3342b762463dc7bdfed7530c7d137d26583"
+      "bytes": 8511,
+      "sha256": "cf0a9c6ed3527370fee08e42b7c9bec406d0a4869c9a783f5d91cb4e3df89a95"
     },
     {
       "path": "fonts/ArchivoBlack-Regular.ttf",
@@ -117,19 +97,49 @@
       "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
     },
     {
-      "path": "fonts/OFL.txt",
-      "bytes": 4398,
-      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
-    },
-    {
       "path": "fonts/inter-LICENSE.txt",
       "bytes": 4477,
       "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
     },
     {
+      "path": "fonts/OFL.txt",
+      "bytes": 4398,
+      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
+    },
+    {
       "path": "index.html",
-      "bytes": 1656,
-      "sha256": "3d3b6ffa3f2aa5b8e5a3451dde73c88bbae7e1e48bb5b9af1c87426d909c52f7"
+      "bytes": 2463,
+      "sha256": "f136839268f84a79077fa9adf809eb438e82eb6a3d6af95375ea82dbcb873111"
+    },
+    {
+      "path": "LESSONS.md",
+      "bytes": 1777,
+      "sha256": "787ef98d79d320b0a314632293c8f7b719ac0a52f259ea2907cf33f44be23c1d"
+    },
+    {
+      "path": "LICENSES/ArchivoBlack-OFL.txt",
+      "bytes": 4398,
+      "sha256": "4cafdbbd100af37a23805af09b7068e4daafb4516dc3d6d52436f4a9d7b4c0d3"
+    },
+    {
+      "path": "LICENSES/ASSETS.md",
+      "bytes": 1090,
+      "sha256": "c3b912682dbdef178f2afab273981e484da7807df77f188588bc49900aa550cc"
+    },
+    {
+      "path": "LICENSES/Inter-OFL.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "LICENSES/motion-skills-MIT.txt",
+      "bytes": 1064,
+      "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668"
+    },
+    {
+      "path": "LICENSES/NOTICE.txt",
+      "bytes": 151,
+      "sha256": "0511ec7b352c92c970ce6b5689d3ac4f355512c70b7abaf566f18d3164d3b6fd"
     },
     {
       "path": "samples/kinetic-type-example.mp4",
@@ -137,9 +147,24 @@
       "sha256": "763e1828d9fbbcd64e8748e71a008fe26b5ce8b1c1a6f60992fb21d8e5dbb5ff"
     },
     {
+      "path": "sets/places.js",
+      "bytes": 26320,
+      "sha256": "a1d33ebc471c3081476b0815449b31b4bc81c2ff32e4cd59178a808f00d46128"
+    },
+    {
       "path": "sets/recipes.js",
-      "bytes": 17702,
-      "sha256": "a808e4fa98e20da8b456031b25cdcadec9182088f46f0c477c93bbd639615a11"
+      "bytes": 17819,
+      "sha256": "58887e0d2f042b0d453f37ab37b80c1ff5587520ffe30e90ef5020c97c104ad3"
+    },
+    {
+      "path": "STORY.md",
+      "bytes": 10024,
+      "sha256": "d32eacad88a38aea2418f0d5c3884df7c900ccd92a60792c36711d70fc78dbc1"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 6155,
+      "sha256": "a651dbb0301281e4aa7525547a7aeffbebb4e70404242113718d4acb04f0862b"
     },
     {
       "path": "templates/film-look.js",
@@ -162,9 +187,29 @@
       "sha256": "a5103e63f03c009f84de3df8ea9a7c42d1a6a00a8db3a4571a0359559f4b8cf5"
     },
     {
+      "path": "templates/story-v.js",
+      "bytes": 8511,
+      "sha256": "cf0a9c6ed3527370fee08e42b7c9bec406d0a4869c9a783f5d91cb4e3df89a95"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2463,
+      "sha256": "f136839268f84a79077fa9adf809eb438e82eb6a3d6af95375ea82dbcb873111"
+    },
+    {
+      "path": "templates/timings.js",
+      "bytes": 364,
+      "sha256": "5eeaaf0ed8e45f9a6f511e0120cabac0e1a3369f3a01ac3cd417a9b63eae697c"
+    },
+    {
       "path": "templates/vertical.html",
       "bytes": 1656,
       "sha256": "3d3b6ffa3f2aa5b8e5a3451dde73c88bbae7e1e48bb5b9af1c87426d909c52f7"
+    },
+    {
+      "path": "timings.js",
+      "bytes": 364,
+      "sha256": "5eeaaf0ed8e45f9a6f511e0120cabac0e1a3369f3a01ac3cd417a9b63eae697c"
     },
     {
       "path": "tools/dead-holds.mjs",
@@ -173,13 +218,18 @@
     },
     {
       "path": "tools/layout-check.mjs",
-      "bytes": 9193,
-      "sha256": "cd69e026e262dcb39ba4b2d75718ac2fbff12b25da4ed95fea957e998dd3b84b"
+      "bytes": 9449,
+      "sha256": "8b383549b364fe06ed5dd317abf2811aeb24166cb8b1b2736a4d0ab1991895b9"
     },
     {
       "path": "tools/render.sh",
       "bytes": 2961,
       "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/timings.mjs",
+      "bytes": 1327,
+      "sha256": "8901fc72d8713fab2fee666f5e9f80b6e2003f5bbf89f32e46af7b0472497d21"
     },
     {
       "path": "tools/vcheck.sh",

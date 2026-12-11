@@ -1,7 +1,7 @@
 // tools/layout-check.mjs: vertical layout QA (same file in every kit with engine/safe.js). Loads index.html in headless Chrome,
 // steps the film every 0.25 s and prints the engine's layout violations (labels over faces/bodies, labels outside x 108-918,
 // hero under 25% of the frame or its panel, hero/face/key object at the edges) as time ranges, then the film-wide framing rules
-// (too zoomed: subject > 70% of the height on > 40% of the film, or <= 55% on < 50%; subject touching an edge on > 50%), and,
+// (too zoomed: subject > 60% of the height on > 20% of the film, or <= 45% on < 70%; subject touching an edge on > 50%), and,
 // when tools/lock.json sits next to this file, the kit's LOCKED look on every sampled frame (lockCheck). Exit 1 on any.
 //   usage: node tools/layout-check.mjs [dir with index.html]
 // Needs puppeteer-core + a Chrome; both arrive with HyperFrames (npx hyperframes once). Override: PUPPETEER_CORE=<dir> CHROME=<binary>.
@@ -15,9 +15,11 @@ import { createRequire } from 'node:module';
 export function framing(stats, dur) {
   const v = Object.entries(stats).filter(([t]) => +t < dur - 0.01).map(([, s]) => s), n = v.length, out = [];
   if (n < 4) return out;
-  const pc = (f) => Math.round((100 * v.filter(f).length) / n), close = pc((s) => s.h > 0.7), wide = pc((s) => s.h <= 0.55), edge = pc((s) => s.edge);
-  if (close > 40) out.push(`framing: the main subject is over 70% of the frame height on ${close}% of the film (max 40%): too zoomed, pull the camera back to wide/medium-wide shots (whole figure, ground under the feet); keep close-ups as short beats`);
-  else if (wide < 50) out.push(`framing: the main subject is 55% of the frame height or less on only ${wide}% of the film (need >= 50%): wide/medium-wide shots must carry the film`);
+  // 12-11 owner ("on 9:16 the character is always zoomed too much; it can be smaller and the scene shows more"): tightened from
+  // close > 70% on <= 40% and <= 55% on >= 50%. Wides carry 70% of the film with the character at most 45% of the height.
+  const pc = (f) => Math.round((100 * v.filter(f).length) / n), close = pc((s) => s.h > 0.6), wide = pc((s) => s.h <= 0.45), edge = pc((s) => s.edge);
+  if (close > 20) out.push(`framing: the main subject is over 60% of the frame height on ${close}% of the film (max 20%): too zoomed, pull the camera back so the place shows around the character; close-ups are short beats only`);
+  if (wide < 70) out.push(`framing: the main subject is 45% of the frame height or less on only ${wide}% of the film (need >= 70%): wide shots with the whole character small in the scene must carry the film`);
   if (edge > 50) { const side = ['left', 'right', 'top', 'bottom'].map((e) => [e, pc((s) => s.edge === e)]).sort((a, b) => b[1] - a[1])[0][0];
     out.push(`framing: the main subject touches the frame edge on ${edge}% of the film (max 50%, mostly ${side}): pull back so the whole figure sits inside the frame`); }
   return out;
@@ -45,7 +47,7 @@ export function lockCheck(L, f) {
 if (process.argv[2] === '--selftest') {   // node tools/layout-check.mjs --selftest
   const mk = (h, edge = '') => Object.fromEntries([...Array(20)].map((_, i) => [i / 4, { h, edge }]));
   const ok = framing(mk(0.45), 9).length === 0, tight = framing(mk(0.8, 'bottom'), 9), midT = framing(mk(0.62), 9);
-  if (!ok || tight.length !== 2 || !/70%/.test(tight[0]) || !/bottom/.test(tight[1]) || midT.length !== 1) { console.log('selftest FAIL', tight, midT); process.exit(1); }
+  if (!ok || tight.length !== 3 || !/60%/.test(tight[0]) || !/bottom/.test(tight[2]) || midT.length !== 2) { console.log('selftest FAIL', tight, midT); process.exit(1); }   // 12-11 rule: close and wide both report
   const L = { ink: '#000', lw: 7, soft: 9, vignette: 'v', grain: 9, grades: { a: { light: '1', filter: 'none' } }, caption: { cx: 500, band: [1380, 1460], size: [44, 84] } };
   const st = { ink: '#000', lw: 7, soft: 9, vignette: 'v', grain: 9, grade: 'a', light: '1', filter: 'none' }, lab = { name: 'X', x0: 460, x1: 540, y0: 1374, y1: 1466 };
   const good = lockCheck(L, { style: st, labels: [lab], faces: [{ x0: 400, x1: 600, y0: 900, y1: 1300 }] });
@@ -97,8 +99,9 @@ try {
   }
   const lines = [...runs.values()].flat().sort((x, y) => x[0] - y[0]).map(([a, b, msg]) => `${a.toFixed(2)}-${(b + 0.25).toFixed(2)} s: ${msg}`);
   const fr = framing(await page.evaluate('window.__qs || {}'), dur);
-  // FRAMING_WARN=1 (the runner sets it for kits listed in kits/framing-pending.txt): framing is a warning in framing-warn.txt, not a fail
-  if (process.env.FRAMING_WARN === '1') { if (fr.length) writeFileSync(join(dir, 'framing-warn.txt'), fr.join('\n') + '\n'); } else lines.push(...fr);
+  // FRAMING_WARN=1 (the runner sets it for kits listed in kits/framing-pending.txt), or tools/framing-pending in the kit (12-11: its own
+  // 9:16 film fails the stricter rule and waits for a rebuild; a buyer's render must not be refused for it): framing is a warning in framing-warn.txt
+  if (process.env.FRAMING_WARN === '1' || existsSync(join(dir, 'tools/framing-pending'))) { if (fr.length) writeFileSync(join(dir, 'framing-warn.txt'), fr.join('\n') + '\n'); } else lines.push(...fr);
   for (const l of lines) console.log(l);
   process.exitCode = lines.length ? 1 : 0;
 } finally { await browser.close(); }

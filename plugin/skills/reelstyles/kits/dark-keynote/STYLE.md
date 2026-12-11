@@ -34,7 +34,7 @@ Not a glass render, a real-OS screencast, a scanline HUD or a chart film.
 - UI pieces: `DK.win()` window cards, `dk-pill acc` buttons, `dk-num` giant number, `dk-label` mono labels, `dk-sweep` light band, `DK.rng(seed)` for generated piles.
 
 ## Camera and motion
-- Default: wide or medium-wide. Subject feet at screen y 1560 with `DKL.aimY(feetY, s)`, hero scale 0.66-0.8 at zoom 0.86-1.0, so the hero is 30-55% of the frame, the floor under it and the set plus label band above. Close-ups are short beats.
+- Default: wide or medium-wide. Subject feet at screen y 1560 with `DKL.aimY(feetY, s)`, hero scale 0.66-0.8 at zoom 0.86-1.0, so the hero is 15-45% of the frame, the floor under it and the set plus label band above. Close-ups are short beats.
 - Every picture moves: `DKL.move(kind, x, y, s)` gives `push`, `pull`, `pan`, `panL`, `crane`, `drift`. `DKL.frame(t, {cam, grade, place})` drives the camera and the parallax (far 0.5x, near 1.4x), light, air and grain every frame.
 - A new picture every 2 s (`keys(0, 2.0, list)`): neighbouring pictures change place, zoom or angle, and pose.
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>kinetic type film (9:16)</title>
+  <title>kinetic type story film (9:16)</title>
   <style>
     @font-face { font-family: "Archivo Black"; font-weight: 400 900; font-display: block; src: url("fonts/ArchivoBlack-Regular.ttf") format("truetype"); }
     @font-face { font-family: "Inter"; font-weight: 800; font-display: block; src: url("fonts/Inter-800.woff2") format("woff2"); }
@@ -14,16 +14,24 @@
   <script>window.__timelines = window.__timelines || {};</script>
 </head>
 <body>
-  <!-- 9:16 (1080x1920). data-duration must equal DUR in film.js; copy this file to index.html and film-v.js to film.js -->
-  <div id="root" data-composition-id="main" data-start="0" data-duration="34" data-width="1080" data-height="1920">
+  <!-- 9:16 story film (STORY.md). data-duration must equal DUR in film.js. Copy: this file → index.html, templates/story-v.js → film.js,
+       templates/timings.js → timings.js (paste your word timings there). -->
+  <div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1080" data-height="1920">
     <canvas id="c" width="1080" height="1920"></canvas>
-    <!-- sound: add an <audio> clip here, see RENDER.md -->
+    <!-- sound (RENDER.md step 4 + STORY.md "Sound"): one mixed clip, e.g.
+    <audio id="mix" class="clip" data-start="0" data-duration="36" data-track-index="0" src="audio/mix.wav" data-volume="1"></audio> -->
   </div>
   <script>window.FRAME_W = 1080; window.FRAME_H = 1920;</script>
   <script src="engine/runtime.js"></script>
-  <script src="engine/safe.js"></script>   <!-- vertical layout guard: label band, end card, layout QA (tools/layout-check.mjs) -->
+  <script src="engine/safe.js"></script>        <!-- vertical layout guard (tools/layout-check.mjs) -->
   <script src="engine/kinetic.js"></script>
-  <script src="characters/cast.js"></script>   <!-- the hero: the word block (Hero) -->
+  <script src="engine/look.js"></script>        <!-- grades, lights, litWord, air, grain -->
+  <script src="characters/cast.js"></script>    <!-- the word hero (POSES) -->
+  <script src="sets/recipes.js"></script>       <!-- 16:9 recipes + props reused by the places -->
+  <script src="characters/people.js"></script>  <!-- the story cast: pip, maya, dan, gran + acting -->
+  <script src="sets/places.js"></script>        <!-- six places with depth layers -->
+  <script src="engine/story.js"></script>       <!-- shot sizes, moves, cuts, subtitles, storyFilm() -->
+  <script src="timings.js"></script>            <!-- const TIMINGS = [{word, start, end}] or null -->
   <script src="film.js"></script>
 </body>
 </html>

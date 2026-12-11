@@ -56,19 +56,9 @@
       "sha256": "0e441ae9f18ad0c294cc5b6ae3974c2db1614cab220598578b1b58c4cc334485"
     },
     {
-      "path": "STORY.md",
-      "bytes": 14376,
-      "sha256": "710dc53426705a762d0cb804c551b97d94f04eba9334cce2083cc16cf132de9d"
-    },
-    {
       "path": "STYLE.md",
       "bytes": 6639,
       "sha256": "c5e38490f3290ca5f98b92816cb5c24b072a6710194c86b3478ac1e9aaa99da5"
-    },
-    {
-      "path": "characters/actors.js",
-      "bytes": 33787,
-      "sha256": "fd45250eda4bfb6d46541d88e714efc348c233f47206a401eadaf0db28c6491c"
     },
     {
       "path": "characters/cast.js",
@@ -82,13 +72,8 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13769,
-      "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
-    },
-    {
-      "path": "engine/story.js",
-      "bytes": 26042,
-      "sha256": "cd85f74b90296d40c5124d026ee52f6b9aeae4e13fe6262bf334a55d05e035dd"
+      "bytes": 13895,
+      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
     },
     {
       "path": "engine/wb.js",
@@ -121,11 +106,6 @@
       "sha256": "3c8b09e77d8565bcf8ca339c9160332a04fb942de897f0ec8f0e880aaac9a255"
     },
     {
-      "path": "sets/places.js",
-      "bytes": 20028,
-      "sha256": "f419b9e165a571ea1098475b01c254b207b89bde05722519ecf9ade9c28ed511"
-    },
-    {
       "path": "sets/sets.js",
       "bytes": 14217,
       "sha256": "f33a528fc4e28c519e081f87df08e316d273a929c8a9a8e17adb3b4afd1d2dd5"
@@ -151,16 +131,6 @@
       "sha256": "d09042400c4937ae8229d13ac4904ed213cf7c9cd6b1a23c24e423dc638bbcb7"
     },
     {
-      "path": "templates/story-v.js",
-      "bytes": 13997,
-      "sha256": "57091acd31f33baf32fd3f7e7e35f810f3845331a4e8ad5ad2ebdd08e915a27e"
-    },
-    {
-      "path": "templates/story.html",
-      "bytes": 2108,
-      "sha256": "90b536f31a068251e539cf33291ba9c91dce11cdbe4a7422319136428cd34398"
-    },
-    {
       "path": "templates/vertical.html",
       "bytes": 1460,
       "sha256": "f57aaf13d54c1906bad86fd16152d44cd460bf8482b4f365854b13bf26914c03"
@@ -172,8 +142,8 @@
     },
     {
       "path": "tools/layout-check.mjs",
-      "bytes": 9449,
-      "sha256": "8b383549b364fe06ed5dd317abf2811aeb24166cb8b1b2736a4d0ab1991895b9"
+      "bytes": 9693,
+      "sha256": "1eb589b6c570ee336c6fd5be4ec553db7accb616b8f608c8a59145d075879328"
     },
     {
       "path": "tools/render.sh",
@@ -184,6 +154,16 @@
       "path": "tools/vcheck.sh",
       "bytes": 3432,
       "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 13997,
+      "sha256": "57091acd31f33baf32fd3f7e7e35f810f3845331a4e8ad5ad2ebdd08e915a27e"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2108,
+      "sha256": "90b536f31a068251e539cf33291ba9c91dce11cdbe4a7422319136428cd34398"
     }
   ],
   "example_video": "samples/whiteboard-example.mp4"

@@ -2,6 +2,8 @@
 
 Words are the actors. Every beat is one huge word or a short stack that enters with attitude, lands and keeps moving. In 16:9 the words STAND in a lit typographic set: a floor, a sky or back wall, one light source, props built from type. No people, photos, icons, 3D extrusions or handwriting.
 
+**Story films (30-60 s: type people, places, camera, cuts, subtitles): `STORY.md`.**
+
 ## Look
 
 - **Start every 16:9 shot from a scene recipe** (`sets/recipes.js`); the full lit set exists at frame 0:
@@ -23,7 +25,7 @@ The subject word is the brightest, most saturated thing in the frame: cream, amb
 ## Type
 
 - Display: Archivo Black, `cond` 0.82-0.9 for stacks, full width for titles. Small text: Inter 800 caps, tracked.
-- A subject word is 300-520 px (one line) or two lines 220 + 300 px: 30-55% of the frame height.
+- A subject word is 300-520 px (one line) or two lines 220 + 300 px. 9:16 (owner 12-11): 25-45% of the frame height on 70%+ of the film, over 60% on at most 20%.
 - Captions (`o.caption`, `small()`): 44 px or more, top band, 4 words max.
 - Never draw text with raw `ctx.fillText` in a film.
 
@@ -69,5 +71,6 @@ Tools also usable alone: `word()`, `echo()`, `stack()`, `small()`, `brackets()`,
 - Load order: `engine/runtime.js` → `engine/kinetic.js` → `engine/look.js` → `characters/cast.js` → `sets/recipes.js` → `film.js`.
 - 9:16: `cp templates/vertical.html index.html && cp templates/film-v.js film.js`. It loads `engine/safe.js` (layout guard) and the `Hero` block; render checks run `tools/vcheck.sh`.
 - Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`. Render: `bash tools/render.sh out.mp4` in the foreground (lint, layout check, render, checks). Then `node tools/dead-holds.mjs out.mp4` must print `OK`.
-- Sound (optional, ffmpeg only): slam = 60 Hz sine 0.25 s; wipe = pink noise 0.4 s highpassed; logo dot = 1760 Hz 0.3 s. One `<audio>` clip in `#root`.
+- Sound: RENDER.md step 4. One `<audio>` clip in `#root`.
+- 9:16 story film: follow `STORY.md`.
 - Kit lessons from real builds: `LESSONS.md`.

@@ -63,12 +63,12 @@ function _ktSkyline(G, t, hy, words) {
   const list = (words && words.length ? words : ['CITY', 'NIGHT', 'TOWN']);
   let n = 0;
   while (x < W + 500) {
-    const wd = list[n % list.length], fs = 34 + r() * 18, wTower = fs * 1.5 + 40 + r() * 50, h = Math.min(wd.length, 7) * fs * 1.15 + 80 + r() * 260;
+    const wd = list[n % list.length], fs = 74 + r() * 26, wTower = fs * 1.35 + 30 + r() * 30, h = Math.min(wd.length, 3) * fs * 1.05 + 50 + r() * 70;   // letter windows big enough to read on a phone; 3 letters max keeps the towers under the caption band
     ctx.fillStyle = _mixHex(G.wall, G.fog, 0.25 + r() * 0.3); ctx.fillRect(x, y0 - h, wTower, h + 4);
     ctx.fillStyle = _rgba(G.hz, 0.35); ctx.fillRect(x, y0 - h, wTower, 4);
     ctx.font = `${Math.round(fs)}px ${DISPLAY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    [...wd].slice(0, 7).forEach((ch, i) => { const on = Math.sin(t * 0.8 + n * 3 + i * 1.9) > -0.6;
-      ctx.fillStyle = on ? _rgba(LIGHTS.window.col, 0.75) : _rgba(G.fog, 0.7); ctx.fillText(ch, x + wTower / 2, y0 - h + 50 + i * fs * 1.15); });
+    [...wd].slice(0, 3).forEach((ch, i) => { const on = Math.sin(t * 0.8 + n * 3 + i * 1.9) > -0.6;
+      ctx.fillStyle = on ? _rgba(LIGHTS.window.col, 0.92) : _rgba(G.fog, 0.8); ctx.fillText(ch, x + wTower / 2, y0 - h + 30 + fs * 0.55 + i * fs * 1.05); });
     x += wTower + 18 + r() * 60; n++;
   }
   const hz = ctx.createLinearGradient(0, y0 - 260, 0, y0 + 10);   // haze swallows the tower feet: depth

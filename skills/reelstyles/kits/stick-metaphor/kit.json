@@ -2,7 +2,7 @@
   "id": "stick-metaphor",
   "name": "Stick-figure metaphor Short",
   "version": "1.0.0",
-  "description": "Vertical-first silent motivational Short: white round-head stick figures on pure black, grey props, one yellow accent for the point, six separate 4 s metaphors and a looping reversal question. Story pack: a 5-character cast that acts (walk, run, sit, fall, hug, hold hands, cry, laugh), 7 places with parallax, shot sizes, camera moves and cuts, word subtitles and sound cues, driven by one shot list (STORY.md).",
+  "description": "Vertical-first silent motivational Short: white round-head stick figures on pure black, grey props, one yellow accent for the point, six separate 4 s metaphors and a looping reversal question.",
   "family": "stick",
   "dim": "2d",
   "tier": "pro",
@@ -42,11 +42,6 @@
       "sha256": "2154b1518de79894e5b332115f9a614a46c2bd3113c2ebe1240bc1838505651c"
     },
     {
-      "path": "LICENSES.md",
-      "bytes": 708,
-      "sha256": "f81431826bb4afed84752d3bad4a8e1afe1f2d19ba5eb8897d60e1f1647c2d9b"
-    },
-    {
       "path": "LICENSES/ASSETS.md",
       "bytes": 425,
       "sha256": "14194a1cb9cda5dc37c10f6f3f578a5483e967e888283c13852762dcacbd25b8"
@@ -57,19 +52,14 @@
       "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
     },
     {
-      "path": "STORY.md",
-      "bytes": 12980,
-      "sha256": "174937f68f19448151663a899b45c5509afd8f9eeee2da4ab45bb56e1655bb9f"
+      "path": "LICENSES.md",
+      "bytes": 708,
+      "sha256": "f81431826bb4afed84752d3bad4a8e1afe1f2d19ba5eb8897d60e1f1647c2d9b"
     },
     {
       "path": "STYLE.md",
       "bytes": 7162,
       "sha256": "0ae9345564847685ec4db992b8f687ceee4cfc47087f397e8e1cc66166ce6eb6"
-    },
-    {
-      "path": "characters/cast.js",
-      "bytes": 19498,
-      "sha256": "fe5eb822ec4cabe1e6e4e7c1fdfd04ed99e3b46c8236922df3d2374ef6677a78"
     },
     {
       "path": "characters/stick.js",
@@ -88,13 +78,8 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13769,
-      "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
-    },
-    {
-      "path": "engine/story.js",
-      "bytes": 21899,
-      "sha256": "1f8ad5e14b71677876f5ff4f50e409262ca0381a3e9b1d3fd42c5b6a7d89a7b3"
+      "bytes": 13895,
+      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
     },
     {
       "path": "fonts/Inter-500.woff2",
@@ -127,11 +112,6 @@
       "sha256": "0c0029c22e2161a21acc3fcad1de6631245dbf762c941f85aa04bb64145552e3"
     },
     {
-      "path": "sets/places.js",
-      "bytes": 26663,
-      "sha256": "5e7e13286f198d73f9e23d374e7fe1737a7f758643297aabd15dd031c75842f4"
-    },
-    {
       "path": "sets/props.js",
       "bytes": 6109,
       "sha256": "0ab6ac10cf744739136ba44d2ebf0458500dcc852e8e50dc92f56243266d194e"
@@ -157,6 +137,26 @@
       "sha256": "55eaf6e68123562946c5763b53e4014f566292ee311d2412dea1119b3ffca453"
     },
     {
+      "path": "templates/vertical.html",
+      "bytes": 1608,
+      "sha256": "7f0d5b25f565edf0c775dbdd6e14d8104dd7d163ac7d778adc5e95380a10e35e"
+    },
+    {
+      "path": "tools/layout-check.mjs",
+      "bytes": 9693,
+      "sha256": "1eb589b6c570ee336c6fd5be4ec553db7accb616b8f608c8a59145d075879328"
+    },
+    {
+      "path": "tools/render.sh",
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
       "path": "templates/story-v.js",
       "bytes": 8698,
       "sha256": "6544eeae5b6901c465aa36abd37f60efd931b5a3438dfe64efef6b4dd598cdff"
@@ -165,36 +165,6 @@
       "path": "templates/story.html",
       "bytes": 1961,
       "sha256": "194cec502ea75cd9cfe0f35897e0d8692ee36717afac75fd0d5f9f258e4ed869"
-    },
-    {
-      "path": "templates/vertical.html",
-      "bytes": 1608,
-      "sha256": "7f0d5b25f565edf0c775dbdd6e14d8104dd7d163ac7d778adc5e95380a10e35e"
-    },
-    {
-      "path": "tools/layout-check.mjs",
-      "bytes": 9449,
-      "sha256": "8b383549b364fe06ed5dd317abf2811aeb24166cb8b1b2736a4d0ab1991895b9"
-    },
-    {
-      "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
-    },
-    {
-      "path": "tools/story-cues.mjs",
-      "bytes": 2112,
-      "sha256": "1cc51a5b67b23a73b72922417912bffc750a6c1826a9437934aac9356934cd03"
-    },
-    {
-      "path": "tools/vcheck.sh",
-      "bytes": 3432,
-      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
-    },
-    {
-      "path": "tools/words.mjs",
-      "bytes": 1688,
-      "sha256": "0084e5fa26de85c8d1819a7d721954a84607b7f930a6c4db6efc81eff1ad591f"
     }
   ]
 }

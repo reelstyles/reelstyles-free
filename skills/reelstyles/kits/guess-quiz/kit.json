@@ -28,7 +28,8 @@
   ],
   "example_video": "samples/guess-quiz-example.mp4",
   "read_first": [
-    "STYLE.md"
+    "STYLE.md",
+    "STORY.md"
   ],
   "files": [
     {
@@ -38,8 +39,8 @@
     },
     {
       "path": "LESSONS.md",
-      "bytes": 524,
-      "sha256": "d9e2d7d786310b7465d6a3e4cff7ed2cd85acf0cffaf84b43a2fd74e8eb44c88"
+      "bytes": 1442,
+      "sha256": "3dd0c10f95ad57baa8900debd0aa06ca71eaff4946e7d5e37a39e2a47641ebfb"
     },
     {
       "path": "LICENSES/ASSETS.md",
@@ -52,9 +53,14 @@
       "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
     },
     {
+      "path": "STORY.md",
+      "bytes": 13804,
+      "sha256": "1f8eb7a61d7137e1d7397f1d9a79e2e817727a8cbd05cbcb4e199c3d54e1ed27"
+    },
+    {
       "path": "STYLE.md",
-      "bytes": 6142,
-      "sha256": "6ed466bca0009e6047831360018e6496fae62d3ad6ee91b3a2ccdf27111f8600"
+      "bytes": 7749,
+      "sha256": "cd53497999fcbfe125f02aca5a45b503eca9a8109e335eee0688f23f3c343f8e"
     },
     {
       "path": "characters/README.md",
@@ -67,6 +73,11 @@
       "sha256": "e0766fc5ac5387c83c7d6ccb33ab50e38a50fe49bc41d378cc5947691125c128"
     },
     {
+      "path": "characters/people.js",
+      "bytes": 26165,
+      "sha256": "4839091eb3f7386f165a77c52a8808b47fe64fefb68fb4a4914976cca9980f3d"
+    },
+    {
       "path": "engine/runtime.js",
       "bytes": 6833,
       "sha256": "98d073cb83d7916aa652b27b4fb18f06094b8ed8580afc098fdc80b5cde56241"
@@ -77,9 +88,14 @@
       "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
     },
     {
+      "path": "engine/story.js",
+      "bytes": 16312,
+      "sha256": "fcd45db66ea2e55b0cc402e53e7cc5437a75bde5c22b35d502ee52b3214e3eb5"
+    },
+    {
       "path": "film.js",
-      "bytes": 1909,
-      "sha256": "09a20345b23b7bf9f4f5cfc63e77ab3fdf886d0866d9d22a7d5c3defbb67be59"
+      "bytes": 7772,
+      "sha256": "494828a90e9de62ddc9bf3f121ee89d0136c389aa61ee10e42475d4485f3ff95"
     },
     {
       "path": "fonts/Inter-800.woff2",
@@ -103,8 +119,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1381,
-      "sha256": "07ea6d7dcc03a86cc155ce4c1f10804816273497651a60bab5878f5d429fabcb"
+      "bytes": 2032,
+      "sha256": "249e157097fdf58bea6135b75e059dd7e4193ba7d65b4d58e2b02eebe9b9af91"
     },
     {
       "path": "sets/items.js",
@@ -115,6 +131,11 @@
       "path": "sets/look.js",
       "bytes": 8393,
       "sha256": "e26f6d72fafe7a9d47ca93d2d83a85d5244d3cfcaac03101bc0d11a6922945cc"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 29671,
+      "sha256": "8b04120af6c0acfb86fa67bc291ec0fa446587fec226c003cc67ee0630054f5d"
     },
     {
       "path": "sets/scenes.js",
@@ -142,14 +163,29 @@
       "sha256": "096aa87af96d2200db82c7cb4bec7e05124157482e8e54fc5b6fd936eb2881cb"
     },
     {
+      "path": "templates/story-v.js",
+      "bytes": 7772,
+      "sha256": "494828a90e9de62ddc9bf3f121ee89d0136c389aa61ee10e42475d4485f3ff95"
+    },
+    {
+      "path": "templates/story-words.js",
+      "bytes": 3251,
+      "sha256": "8ada0a4859ff9695674d2f343fb4dc3b8262ddcdc41333e6e77a599aecaeb50e"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2032,
+      "sha256": "249e157097fdf58bea6135b75e059dd7e4193ba7d65b4d58e2b02eebe9b9af91"
+    },
+    {
       "path": "templates/vertical.html",
       "bytes": 1381,
       "sha256": "07ea6d7dcc03a86cc155ce4c1f10804816273497651a60bab5878f5d429fabcb"
     },
     {
       "path": "tools/layout-check.mjs",
-      "bytes": 9193,
-      "sha256": "cd69e026e262dcb39ba4b2d75718ac2fbff12b25da4ed95fea957e998dd3b84b"
+      "bytes": 9449,
+      "sha256": "8b383549b364fe06ed5dd317abf2811aeb24166cb8b1b2736a4d0ab1991895b9"
     },
     {
       "path": "tools/render.sh",
@@ -160,6 +196,16 @@
       "path": "tools/vcheck.sh",
       "bytes": 3432,
       "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "tools/words.mjs",
+      "bytes": 1896,
+      "sha256": "d4905514066e92a6699cd79fdccdf21ccff76f9efb2a78625fa3b48360d846ad"
+    },
+    {
+      "path": "words.js",
+      "bytes": 3251,
+      "sha256": "8ada0a4859ff9695674d2f343fb4dc3b8262ddcdc41333e6e77a599aecaeb50e"
     }
   ]
 }

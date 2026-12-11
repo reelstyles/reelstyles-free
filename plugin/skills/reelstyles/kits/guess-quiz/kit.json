@@ -24,7 +24,8 @@
     }
   ],
   "read_first": [
-    "STYLE.md"
+    "STYLE.md",
+    "STORY.md"
   ],
   "entry": "TEMPLATES.md"
 }

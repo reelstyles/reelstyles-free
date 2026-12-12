@@ -3,6 +3,8 @@
 _Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
 Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
+**Story films (cast, places, camera, cuts, subtitles, sound): read `STORY.md`.**
+
 Four process inks on aged newsprint, thick black outlines, black gutters. You draw flat shapes back to front; the engine prints the look. No gradients, 3D, photos or glows (a glow is a halftone ring).
 
 ## Look
@@ -39,7 +41,8 @@ Four process inks on aged newsprint, thick black outlines, black gutters. You dr
 - 16:9 sets (local units): `nightSky()`, `skyline()`, `sparks()`.
 - 9:16 sets (screen units, bleeding past the edges): `setStreet()`, `setRoof()`, `setPlant()`, `setSky()`, `setPop()`, `setDawn()`, `bigSkyline()`.
 - Furniture: `balloon()` (`shout`), `caption()`, `burst()`, `speedLines()` (radial), `streaks()` (parallel), `sunburst()`.
-- No other people exist. Build new ones with `shape()`, `poly()`, `blob()`, `ell()`, `rect()`, `rrect()` inside `grp()`.
+- Story cast in `characters/cast.js` (inked figures, big heads, emanata; story lettering = yellow caption boxes + speech balloons at 82 px, `say`/`shout`; impact frames `hit`): `person({ who: 'kid' | 'woman' | 'man' | 'elder', act, emo, ... })`, posable, with acting and faces (`STORY.md`).
+  Story places in `sets/places.js` (home, street, park, school, night, bus; parallax layers, time of day).
 
 ## Camera and motion
 
@@ -61,7 +64,8 @@ Four process inks on aged newsprint, thick black outlines, black gutters. You dr
 ## Pitfalls
 
 - Dead holds: `ffmpeg -hide_banner -i out.mp4 -vf freezedetect=n=0.003:d=1.0 -an -f null - 2>&1 | grep freeze_start` must print nothing. Fix hits with drift, breathing, a staggered build, or a `grp()` boil on a static prop.
-- 9:16 hero size: ground y 1560-1640, `s` 2.3-3.0, zoom 1.0-1.26 (whole hero at 33-48% of the frame).
+- 9:16 framing (owner 12-11: "the character is always zoomed too much"): wide shots carry the film, the whole character at 25-45% of the frame height with the place around it on at least 70% of the film; close-ups (over 60%) at most 20%, as short beats.
+  `tools/layout-check.mjs` fails a film that breaks this. `engine/story.js` shot sizes default to it (`wide` 33%, `mws` 39%, `close` 43%; a mid-shot beat reframes every shot so neighbouring stills differ). Panel films: ground y 1560-1640, `s` 2.2-2.6, zoom 1.0-1.1.
 - 9:16 tracking: `hero()` tracks itself. Call `kTrack()` in any other character or prop you draw; give the main-object kind to the object that carries a shot without the hero (the kinds are listed in the header of `engine/safe.js`).
 - 9:16 labels: `vlabel()` in screen space after the scene, with `kBegin(0, 0, t)` on an identity transform. Band y 270-500, x 108-918, lettering at least 64 px. Kinds `cap`, `shout`, or any other for a balloon (with `tail`). Keep the hero's head top under y 520.
 - Keep bursts off faces and out of the label band. A 6-letter word needs r at least 190.

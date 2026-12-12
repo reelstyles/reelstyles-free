@@ -1,168 +1,105 @@
 // =====================================================================
-//  templates/film-v.js: 34 s VERTICAL 9:16 sample (1080x1920), "Brains beat brawn". Seventeen 2-second panels, each its own full-frame
-//  picture (a new set, side, pose or framing every 2 s), six sets (street, roof, sky, pop, plant, dawn). Copy to film.js next to vertical.html (as index.html).
-//  Scenes draw in SCREEN units (the set bleeds BL px past every edge); each panel's cam(lt) -> [cx, cy, zoom] pushes in a little (zoom 1.0-1.25).
-//  HOUSE NUMBERS (they pass tools/vcheck.sh): ground g 1560-1640, hero s 2.3-3.0 = the whole hero at 33-48% of the frame (owner 11-02: wide, never a crop),
-//    hero x 220-820 so the face stays inside x 65-940; the robot s 1.2-1.5 (it is the brute: bigger than him), tracked as the 'key' object when it is whole.
-//  Labels: vlabel() in screen space after the scene, y 400 (the label band 270-500), lettering 76 px; bursts (sound effects) are art, keep them off faces.
-//  HOOK: frame 0 is mid-stomp with the fact label on it ("Never punch a steel robot"), never a title. Hard cuts with a small panel slam, no wipes.
-//  1 HOOK (0-4) the brute lands, the hero shrugs   2 TRY (4-12) run, leap, CLANK, OUCH   3 LOW (12-16) it laughs, he slumps
-//  4 IDEA (16-26) the cable, the plant, the plug, YANK   5 PAYOFF (26-34) it powers down, he cheers, end card over the running payoff
+//  templates/story-v.js: a 35 s VERTICAL 9:16 STORY film, "The Runaway Kite", driven by one SHOT LIST (engine/story.js reads it).
+//  Copy to film.js next to templates/story.html (as index.html). To make your own film, keep the engine and REWRITE ONLY SHOTS
+//  (STORY.md: write the shot list first, every shot names a place, an action, an emotion, a size and a move).
+//  Arc: HOOK (0-4) the kite snaps loose · BUILD (4-12) the chase, the fall, tears, a hug · TURN (12-21) hand in hand, "we build a
+//  new one", that night, dad brings paper · LOW (21-25) it rips, she's angry, grandpa laughs · PAYOFF (25-35) patched kite flies at
+//  sunset, the family holds hands, grandpa and Mia hug under it (end card over the last 2 s).
+//  Framing (owner 12-11): wides carry the film: 'wide' / 'mws' / 'ots' on >= 70% of it, 'close' only as 2 s beats.
 // =====================================================================
-const DUR = 34;
-const PANELS = [];   // { t0, t1, draw(t, lt), cam(lt) }
-const panel = (t0, draw, cam = () => [540, 960, 1]) => PANELS.push({ t0, t1: t0 + 2, draw, cam });
-const push = (cx, cy, z0, z1, dx = 0, dy = 0) => (lt) => { const u = EZ.io(lt / 2); return [cx + dx * u, cy + dy * u, lerp(z0, z1, u)]; };
-const SHAKES = [{ t: 0.25, amp: 18, dur: 0.4 }, { t: 8.3, amp: 22, dur: 0.45 }, { t: 24.35, amp: 14, dur: 0.35 }];
-function shakeAt(t) {
-  let x = 0, y = 0; const f = Math.floor(t * 12 + 1e-6);
-  for (const s of SHAKES) if (t >= s.t && t < s.t + s.dur) { const k = (1 - (t - s.t) / s.dur) ** 2; x += (hash(f * 1.7) - 0.5) * 2 * s.amp * k; y += (hash(f * 2.9) - 0.5) * 2 * s.amp * k; }
-  return [x, y];
-}
-// props
-function bulb(x, y, lt) {   // idea bulb pops above the head
-  const p = spring(lt / 0.4, 8, 0.4); if (lt < 0) return;
-  kPush(); kTr(x, y, Math.sin(K.t * 6) * 3, p); grp(310);
-  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + 0.2; shape(limb(Math.cos(a) * 110, Math.sin(a) * 110, Math.cos(a) * (150 + 10 * Math.sin(K.t * 12 + i)), Math.sin(a) * (150 + 10 * Math.sin(K.t * 12 + i)), 9), L.yellow, 5); }
-  shape(ell(0, -10, 86, 92), L.yellow, 9); shape(ell(-30, -40, 18, 26), L.white, 0);
-  shape(rrect(-42, 72, 84, 52, 10), L.steel, 8); shape(poly([[-42, 92], [42, 92]], false), [], 5, { fill: false });
+// ---------- props (world units): the kite, its string, a roll of paper and sticks
+function kite(x, y, rot, sc, o = {}) {
+  kPush(); kTr(x, y, rot, sc); grp(400);
+  const sw = Math.sin(K.t * 6) * 14, tail = [];
+  for (let i = 0; i < 5; i++) tail.push([Math.sin(K.t * 5 + i * 0.9) * (10 + i * 5) + sw * i * 0.2, 110 + i * 46]);
+  shape((p) => { p.moveTo(0, 100); for (const [tx, ty] of tail) p.lineTo(tx, ty); }, [], 4, { fill: false });
+  for (const [tx, ty] of tail.slice(1)) shape(poly([[tx - 18, ty - 10], [tx, ty], [tx - 18, ty + 10]]), L.yellow, 4), shape(poly([[tx + 18, ty - 10], [tx, ty], [tx + 18, ty + 10]]), L.yellow, 4);
+  shape(poly([[0, -110], [0, 0], [-80, -10]]), L.red, 0); shape(poly([[0, -110], [80, -10], [0, 0]]), L.yellow, 0);
+  shape(poly([[-80, -10], [0, 0], [0, 100]]), L.yellow, 0); shape(poly([[80, -10], [0, 100], [0, 0]]), L.red, 0);
+  if (o.torn) shape(poly([[10, -60], [50, -20], [30, 10], [60, 40], [20, 30]]), [], 0, { fill: true });   // the rip: bare paper
+  shape(poly([[0, -110], [80, -10], [0, 100], [-80, -10]]), [], 8, { fill: false });
+  shape(poly([[0, -110], [0, 100]], false), [], 5, { fill: false }); shape(poly([[-80, -10], [80, -10]], false), [], 5, { fill: false });
+  if (o.patch) { shape(rect(20, -40, 46, 46), L.white, 5); shape(poly([[26, -34], [60, 0]], false), [], 3, { fill: false }); shape(poly([[60, -34], [26, 0]], false), [], 3, { fill: false }); }
+  if (o.face) { shape(ell(-28, -30, 9), L.black, 0); shape(ell(28, -30, 9), L.black, 0); shape((p) => { p.moveTo(-30, 10); p.quadraticCurveTo(0, 40, 30, 10); }, [], 5, { fill: false }); }
   kPop();
 }
-function plug(x, y, rot, s = 1, cable = null) {   // side view: body, two brass prongs pointing +x; cable out of the back to [x, y] local
-  kPush(); kTr(x, y, rot, s); grp(320);
-  if (cable) shape((p) => { p.moveTo(-70, 0); p.bezierCurveTo(-200, 10, cable[0] * 0.4, cable[1], cable[0], cable[1]); }, [], 30, { fill: false });
-  shape(rect(40, -40, 70, 22), L.yellow, 6); shape(rect(40, 18, 70, 22), L.yellow, 6);
-  shape(rrect(-80, -66, 130, 132, 24), L.navy, 9); shape(rect(-58, -48, 22, 96), L.blue, 0);
-  kPop();
-}
-function zzz(x, y, t) {
-  for (let i = 0; i < 3; i++) { const u = (t * 0.5 + i / 3) % 1; txt(fitText('Z', 200, 70 + 30 * u), x + u * 90, y - u * 220, { fill: INK.c, stroke: INK.k, sw: 10 }); }
-}
+function kiteString(x0, y0, x1, y1, sag = 60) { grp(401); shape((p) => { p.moveTo(x0, y0); p.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + sag, x1, y1); }, [], 4, { fill: false }); }
+// where an actor's front hand is, roughly (world): for strings and props in fx
+const handOf = (p, up) => { const sk = p.s * DESIGNS[p.a.who].k, f = p.a.face || 1; return up ? [p.x + f * 34 * sk, p.y - 262 * sk] : [p.x + f * 60 * sk, p.y - 150 * sk]; };
+const paperRoll = () => { shape(rrect(-30, -150, 60, 190, 10), L.red, 6); shape(rect(-70, -40, 140, 14), WOOD, 4); shape(rect(-60, -70, 120, 12), WOOD, 4); };
 
-// 1. HOOK: the brute lands mid-stomp on frame 0
-panel(0, (t, lt) => {
-  setStreet(1600, { lampX: 130 });
-  robot({ x: 700, y: 1600, s: 1.35, t, stomp: 1 - EZ.i2(lt / 0.25), mad: 1 });
-  hero({ x: 260, y: 1600, s: 2.3, t, pose: 'idle', ex: 'shock' });
-  burst({ s: 'STOMP!', x: 820, y: 1700, r: 200, n: 14, seed: 3, t0: 0.2, lt, size: 100, rot: 6 });
-}, push(540, 1080, 1.0, 1.07, 0, -20));
-panel(2, (t, lt) => {
-  setRoof(1560, { towerX: 210, moonX: 300 });
-  hero({ x: 660, y: 1560, s: 2.7, t, pose: 'idle', ex: 'smirk', flip: true });
-}, push(640, 1160, 1.02, 1.1, -20, 0));
-// 2. TRY: run, leap, CLANK, OUCH
-panel(4, (t, lt) => {
-  setStreet(1600, { lampX: 980, seed: 12 });
-  const x = lerp(220, 560, lt / 2);
-  streaks({ x: x - 520, y: 1000, w: 420, h: 520, dir: 1, n: 12, seed: 4 });
-  hero({ x, y: 1600, s: 2.4, t, pose: 'run', ex: 'smirk' });
-}, (lt) => [lerp(440, 600, lt / 2), 1080, 1.05]);
-panel(6, (t, lt) => {
-  setSky();
-  const u = EZ.o2(lt / 2), x = lerp(440, 680, u), y = lerp(1560, 1380, u);
-  streaks({ x: x - 640, y: y - 640, w: 520, h: 600, dir: 1, n: 14, seed: 6, paper: false });
-  kPush(); kTr(x, y, -14); hero({ x: 0, y: 0, s: 2.6, t, pose: 'punch', ex: 'smirk' }); kPop();
-  burst({ s: 'HI-YAH!', x: 330, y: 720, r: 210, n: 12, seed: 2, t0: 0.15, lt, size: 92, rot: -8 });
-}, push(540, 1100, 1.0, 1.06));
-panel(8, (t, lt) => {
-  setStreet(1600, { lampX: 1000, seed: 17 });
-  const hit = 0.3, post = lt - hit, back = post > 0 ? EZ.o3(post / 0.4) * 70 : 0;
-  robot({ x: 720, y: 1600, s: 1.35, t, mad: 1 });
-  hero({ x: lerp(250, 340, EZ.o2(lt / hit)) - back, y: 1600, s: 2.4, t, pose: 'punch', ex: post > 0 ? 'shock' : 'smirk' });
-  if (post > 0.0 && post < 0.07) { grp(330); shape(rect(-BL, -BL, W + 2 * BL, H + 2 * BL), L.yellow, 0); }   // impact frame
-  burst({ s: 'CLANK!', x: 700, y: 1060, r: 210, n: 15, seed: 5, t0: hit, lt, size: 100, rot: -7 });
-  sparks({ x: 640, y: 1150, n: 9, r: 260, lt: post, seed: 2 });
-}, push(580, 1080, 1.0, 1.05, 0, 10));
-panel(10, (t, lt) => {
-  setPop(760, 1150, { layers: L.pink, rays: [['y', 1]] });
-  hero({ x: 520, y: 1640, s: 3.0, t, pose: 'shake', ex: 'ouch' });
-  burst({ s: 'OUCH!', x: 250, y: 720, r: 190, n: 13, seed: 8, t0: 0.1, lt, size: 100, rot: -10 });
-}, push(540, 1120, 1.0, 1.06));
-// 3. LOW: it laughs, he slumps
-panel(12, (t, lt) => {
-  setRoof(1600, { towerX: 930, moonX: 180, seed: 4 });
-  kPush(); kTr(540, 1600, Math.sin(t * 18) * 1.5); robot({ x: 0, y: 0, s: 1.5, t, mad: 0.6 }); kPop();
-}, push(540, 1100, 1.0, 1.06, 0, -10));
-panel(14, (t, lt) => {
-  setStreet(1600, { lampX: 140, seed: 21 });
-  robot({ x: 980, y: 1600, s: 1.7, t, mad: 1, track: false, flip: true });
-  hero({ x: 400, y: 1600, s: 2.5, t, pose: 'slump' });
-}, push(500, 1100, 1.02, 1.08, 20, 0));
-// 4. IDEA: the cable, the plant, the plug, YANK
-panel(16, (t, lt) => {
-  setPop(470, 640, { layers: L.sky, rays: [['y', 1]] });
-  hero({ x: 470, y: 1640, s: 3.0, t, pose: 'think', ex: 'think' });
-  bulb(470, 640, lt - 0.5);
-}, push(500, 1120, 1.0, 1.05));
-panel(18, (t, lt) => {
-  setStreet(1600, { lampX: 640, seed: 25 });
-  robot({ x: 360, y: 1600, s: 1.2, t, mad: 1, cable: [740, -4] });
-  hero({ x: 800, y: 1600, s: 2.3, t, pose: lt < 0.6 ? 'idle' : 'reach', ex: 'happy', flip: true });
-}, push(520, 1100, 1.0, 1.06, 0, -10));
-const PLUG_CABLE = (g) => { grp(340); shape((p) => { p.moveTo(-BL, g - 14); p.lineTo(820, g - 14); p.quadraticCurveTo(840, g - 14, 840, g - 60); p.lineTo(840, 1090); }, [], 30, { fill: false }); };
-panel(20, (t, lt) => {
-  setPlant(1640, { sockX: 820, sockY: 960 });
-  PLUG_CABLE(1640);
-  grp(341); shape(rrect(745, 880, 170, 190, 30), L.navy, 10); shape(rect(770, 900, 24, 150), L.blue, 0);
-  kTrack('key', 690, 630, 950, 1110, 'socket');
-  hero({ x: lerp(230, 420, lt / 2), y: 1640, s: 2.5, t, pose: 'walk', ex: 'smirk' });
-}, (lt) => [lerp(520, 600, lt / 2), 1120, 1.02]);
-panel(22, (t, lt) => {
-  setPlant(1640, { sockX: 820, sockY: 960 });
-  PLUG_CABLE(1640);
-  grp(341); shape(rrect(745, 880, 170, 190, 30), L.navy, 10); shape(rect(770, 900, 24, 150), L.blue, 0);
-  hero({ x: 560, y: 1640, s: 2.5, t, pose: 'reach', ex: 'shock' });
-}, push(690, 1220, 1.2, 1.26, 0, -10));
-panel(24, (t, lt) => {
-  setPop(700, 900, { layers: L.red, rays: [['y', 1]] });
-  const yank = EZ.back(lt / 0.35), x = 400 - 40 * yank;
-  kPush(); kTr(x, 1640, -10 * yank); hero({ x: 0, y: 0, s: 2.7, t, pose: 'reach', ex: 'happy' }); kPop();
-  plug(x + 300, 1150 - 30 * yank, -20 * yank, 1.3, [700, 600]);
-  sparks({ x: x + 460, y: 1100, n: 10, r: 280, lt: lt - 0.3, seed: 4 });
-  burst({ s: 'YANK!', x: 760, y: 700, r: 200, n: 14, seed: 11, t0: 0.3, lt, size: 104, rot: 8 });
-}, push(540, 1100, 1.0, 1.05));
-// 5. PAYOFF: it powers down, he cheers
-panel(26, (t, lt) => {
-  setStreet(1600, { lampX: 960, seed: 30 });
-  robot({ x: 540, y: 1600, s: 1.45, t, mad: 0.4, power: 1 - EZ.io(seg(lt, 0.2, 1.4)) });
-  burst({ s: 'WHIRRR...', x: 250, y: 620, r: 190, n: 16, seed: 13, t0: 0.6, lt, size: 80, rot: -6 });
-}, push(540, 1080, 1.0, 1.06, 0, 10));
-const DAWN = (t, lt, x, s, ex) => {
-  setDawn(1600, { sunX: 700 });
-  robot({ x: 820, y: 1600, s: 1.05, t, power: 0, track: false });
-  zzz(860, 860, t);
-  hero({ x, y: 1600, s, t, pose: 'cheer', ex });
-};
-panel(28, (t, lt) => DAWN(t, lt, 360, 2.6, 'happy'), push(520, 1100, 1.0, 1.06, 10, 0));
-panel(30, (t, lt) => {
-  setPop(560, 1100, { layers: L.cyan, rays: [['y', 1]] });
-  hero({ x: 560, y: 1640, s: 3.0, t, pose: 'cheer', ex: 'happy' });
-  burst({ s: 'WIN!', x: 840, y: 760, r: 170, n: 12, seed: 15, t0: 0.15, lt, size: 100, rot: 10 });
-}, push(560, 1120, 1.0, 1.05));
-panel(32, (t, lt) => DAWN(t, lt, 420, 2.4, 'happy'), push(560, 1060, 1.0, 1.04));
-endCard(DUR - 2, DUR, ['Made by Claude Code', 'No video model']);
-
-// labels (screen space, the label band): the fact on frame 0, two beats, the proverb at the payoff
-const LABELS = [
-  { s: 'Never punch a steel robot.', t0: 0, t1: 2 },
-  { s: 'Watch this!', t0: 2, t1: 4, kind: 'say', tail: [560, 760] },
-  { s: 'Puny hero!', t0: 12.2, t1: 14, kind: 'shout' },
-  { s: 'Steel 1. Fist 0.', t0: 14.1, t1: 16 },
-  { s: 'Then he saw the cable.', t0: 16, t1: 20 },
-  { s: 'Brains beat brawn.', t0: 28, t1: 32 },
+const SHOTS = [
+  // 1 HOOK: mid-run, the string snaps (frame 0 = running with the kite)
+  { d: 2, place: 'park', tod: 'day', size: 'wide', move: 'truck', cut: 'hard', hit: 1.1, sub: "Grandpa's kite broke free!",
+    cast: [{ who: 'kid', x: [420, 640], ease: 'lin', acts: [[0, 'run'], [1.1, 'reach']], emos: [[0, 'happy'], [1.1, 'surprised']], s: 2.7 },
+           { who: 'elder', x: [250, 380], ease: 'lin', acts: [[0, 'walk'], [1.15, 'point']], up: true, emos: [[0, 'happy'], [1.2, 'surprised']] }],
+    fx: (t, lt, A) => { const k = A[0], h = handOf(k, lt > 1.1), u = Math.max(0, lt - 1.1), kx = k.x + 200 + u * 220, ky = k.y - 1000 - u * 260;
+      if (lt < 1.1) kiteString(h[0], h[1], kx, ky + 90, 30); else kiteString(kx - 20 - u * 60, ky + 300, kx, ky + 90, -20);
+      kite(kx, ky, 8 + Math.sin(K.t * 3) * 6 + u * 20, 1.05);
+      burst({ s: 'SNAP!', x: k.x + 60, y: k.y - 840, r: 160, n: 12, seed: 3, t0: 1.1, lt, size: 84, rot: -8 }); } },
+  // 2 the kite sails off over the trees; she reaches, too late
+  { d: 2, place: 'park', tod: 'day', size: 'wide', s: 3, move: 'tiltup', tilt: 120, cut: 'hard', sub: 'Up, up and away.',
+    cast: [{ who: 'kid', x: 360, acts: [[0, 'reach']], emo: 'surprised' }],
+    fx: (t, lt, A) => kite(680 + lt * 60, A[0].y - 1040 - lt * 60, 20 + lt * 10, 1.05 - lt * 0.12) },
+  // 3 whip-pan: the chase down the shop street
+  { d: 2, place: 'street', tod: 'day', set: { lampX: 1100 }, size: 'wide', s: 3, move: 'truck', cut: 'whip', sub: 'Mia ran after it.',
+    cast: [{ who: 'kid', x: [360, 680], ease: 'lin', act: 'run', emo: 'scared' }],
+    fx: (t, lt, A) => { kite(860 + lt * 30, A[0].y - 1230, 24, 0.75); streaks({ x: A[0].x - 520, y: A[0].y - 520, w: 380, h: 420, dir: 1, n: 10, seed: 7 }); } },
+  // 4 smash cut: she trips
+  { d: 2, place: 'street', tod: 'day', set: { lampX: 120, hydrantX: 1180 }, size: 'wide', s: 3, move: 'shake+push', feet: 1500, beat: { dx: 120, feet: 1380, roll: 2.5 }, cut: 'smash', hit: 0.4, sub: 'Then... THUD.',
+    cast: [{ who: 'kid', x: [460, 600], ease: 'o3', span: [0, 0.6], acts: [[0, 'run'], [0.15, 'fall']], emos: [[0, 'scared'], [0.5, 'sad']] }],
+    fx: (t, lt, A) => burst({ s: 'THUD!', x: A[0].x + 230, y: A[0].y - 620, r: 170, n: 13, seed: 5, t0: 0.4, lt, size: 92, rot: 7 }) },
+  // 5 close beat: tears
+  { d: 2, place: 'street', tod: 'day', set: { lampX: 900 }, size: 'close', s: 3, feet: 1560, move: 'push', cut: 'hard', sub: 'It was gone.',
+    cast: [{ who: 'kid', x: 520, act: 'kneel', emo: 'sad', face: -1 }] },
+  // 6 grandpa arrives and hugs her
+  { d: 2, place: 'street', tod: 'day', set: { lampX: 1150 }, size: 'mws', feet: 1580, beat: { feet: 1540 }, move: 'pull', cut: 'hard', sub: "Grandpa didn't scold her.",
+    cast: [{ who: 'elder', x: [320, 450], span: [0, 0.8], acts: [[0, 'walk'], [0.8, 'hug']], emos: [[0, 'sad'], [1.0, 'happy']] },
+           { who: 'kid', x: 600, face: -1, acts: [[0, 'kneel'], [0.7, 'getup'], [1.3, 'hug']], emos: [[0, 'sad'], [1.5, 'happy']], z: 1 }] },
+  // 7 dip to magenta: hand in hand at dusk
+  { d: 2, place: 'street', tod: 'dusk', set: { lampX: 980 }, size: 'wide', move: 'truck', cut: 'dip', dip: 'm', sub: 'He took her hand.',
+    cast: [{ who: 'elder', x: [220, 470], ease: 'lin', act: 'walk', emo: 'happy', hold: 1 },
+           { who: 'kid', x: [360, 610], ease: 'lin', act: 'walk', emo: 'neutral', hold: 0, arm: 'back' }] },
+  // 8 on the bus home: the plan
+  { d: 2, place: 'bus', tod: 'dusk', size: 'mws', move: 'pan', pan: 70, cut: 'hard', say: 0, sub: "We'll build a new one.",
+    cast: [{ who: 'elder', x: 400, act: 'talk', emo: 'happy' }, { who: 'kid', x: 640, face: -1, act: 'idle', emos: [[0, 'surprised'], [1.0, 'happy']] }] },
+  // 9 time-jump card
+  { d: 1, cut: 'card', card: 'That night...', sub: '' },
+  // 10 dad walks home under the lamp with paper and sticks, mum waves from the door
+  { d: 2, place: 'night', set: { houseX: 680, lampX: 120 }, tod: 'night', size: 'wide', move: 'push', cut: 'hard', sub: 'Dad brought paper and sticks.',
+    cast: [{ who: 'man', x: [260, 470], ease: 'lin', act: 'walk', emo: 'happy', prop: paperRoll }, { who: 'woman', x: 770, face: -1, act: 'wave', emo: 'happy' }] },
+  // 11 match cut: dad lands in the living room, everyone builds
+  { d: 2, place: 'home', tod: 'night', set: { table: 560 }, size: 'mws', beat: { size: 'medium', dx: -80 }, move: 'pan', pan: 60, cut: 'match', sub: 'Everyone helped.',
+    cast: [{ who: 'man', x: 300, act: 'think', emo: 'neutral' }, { who: 'kid', x: 560, act: 'carry', emo: 'happy' }, { who: 'elder', x: 760, face: -1, act: 'point', emo: 'happy' }],
+    fx: (t, lt, A) => kite(560, 1580 - 330, 0, 0.9, { face: true }) },
+  // 12 handheld: RIP! she's furious
+  { d: 2, place: 'home', tod: 'night', set: { table: 580 }, size: 'mws', move: 'hand', cut: 'hard', hit: 0.3, say: 1, shout: true, sub: 'Oh no! It ripped!',
+    cast: [{ who: 'woman', x: 330, act: 'scared', emo: 'surprised' }, { who: 'kid', x: 620, face: -1, acts: [[0, 'carry'], [0.4, 'angry']], emos: [[0, 'surprised'], [0.4, 'angry']] }],
+    fx: (t, lt, A) => { kite(580, 1580 - 330, -6, 0.9, { torn: lt > 0.3 }); burst({ s: 'RIP!', x: 760, y: 900, r: 150, n: 12, seed: 9, t0: 0.3, lt, size: 92, rot: -6 }); } },
+  // 13 over her shoulder, background soft: grandpa laughs, mum laughs, so does she
+  { d: 2, place: 'home', tod: 'night', set: { table: 900 }, size: 'ots', cx: 690, move: 'focus+push', blur: 6, cut: 'hard', sub: 'Grandpa laughed. So did she.',
+    cast: [{ who: 'elder', x: 540, face: -1, act: 'laugh', emo: 'laughing' }, { who: 'woman', x: 700, face: -1, act: 'laugh', emo: 'laughing' },
+           { who: 'kid', near: true, nearX: 0.27, nearH: 0.42, act: 'laugh' }] },
+  // 14 close beat: patched, with a face
+  { d: 2, place: 'home', tod: 'night', set: { table: 2000 }, size: 'close', s: 3, move: 'push', cut: 'hard', sub: 'Patched. Better than new.',
+    cast: [{ who: 'kid', x: 460, act: 'carry', emo: 'happy' }],
+    fx: (t, lt, A) => kite(A[0].x + 150, A[0].y - 330, -8, 1.15, { patch: true, face: true }) },
+  // 15 flash cut: sunset, the family runs, the kite goes up
+  { d: 2, place: 'park', tod: 'dusk', size: 'wide', move: 'truck', lead: 1, cut: 'flash', sub: 'At sunset they ran.',
+    cast: [{ who: 'man', x: [150, 380], ease: 'lin', act: 'run', emo: 'happy' }, { who: 'kid', x: [340, 590], ease: 'lin', act: 'run', emo: 'laughing' }],
+    fx: (t, lt, A) => { const h = handOf(A[1], false), kx = A[1].x + 160, ky = A[1].y - 700 - lt * 160; kiteString(h[0], h[1], kx, ky + 90, 30); kite(kx, ky, 10 + Math.sin(K.t * 4) * 8, 1.0, { patch: true, face: true }); } },
+  // 16 pull out: four in a row holding hands, the kite high
+  { d: 2, place: 'park', tod: 'dusk', size: 'wide', feet: 1580, beat: { feet: 1560 }, move: 'pull', cut: 'hard', say: 1, sub: 'Look, Grandpa! It flies!',
+    cast: [{ who: 'elder', x: 280, act: 'idle', emo: 'happy', hold: 1 }, { who: 'kid', x: 440, acts: [[0, 'reach']], emo: 'laughing', hold: 0, arm: 'back' },
+           { who: 'woman', x: 600, act: 'cheer', emo: 'happy' }, { who: 'man', x: 750, face: -1, act: 'wave', emo: 'happy' }],
+    fx: (t, lt, A) => { const h = handOf(A[1], true); kiteString(h[0], h[1], 640, 1580 - 1060, 40); kite(640, 1580 - 1150, 6 + Math.sin(K.t * 3) * 8, 1.0, { patch: true, face: true }); } },
+  // 17 payoff: grandpa and Mia hug under the kite
+  { d: 2, place: 'park', tod: 'dusk', size: 'wide', move: 'push', cut: 'hard', say: 0, sub: 'Some things you fix together.',
+    cast: [{ who: 'elder', x: 430, act: 'hug', emo: 'laughing' }, { who: 'kid', x: 570, face: -1, act: 'hug', emo: 'happy', z: 1 }],
+    fx: (t, lt, A) => { kiteString(620, 1580 - 190, 680, 1580 - 840, 50); kite(680, 1580 - 930, Math.sin(K.t * 3) * 10, 0.95, { patch: true, face: true }); } },
+  // 18 ending beat: the whole family cheers under the kite, the camera pulls back (end card over these 2 s)
+  { d: 2, place: 'park', tod: 'dusk', set: { lampX: 120 }, size: 'wide', move: 'pull', cut: 'hard', sub: '',
+    cast: [{ who: 'man', x: 300, act: 'cheer', emo: 'laughing' }, { who: 'elder', x: 470, act: 'wave', emo: 'happy' }, { who: 'kid', x: 610, act: 'cheer', emo: 'laughing' }, { who: 'woman', x: 770, face: -1, act: 'cheer', emo: 'happy' }],
+    fx: (t, lt, A) => { const h = handOf(A[2], true); kiteString(h[0], h[1], 560, 1580 - 1010, 40); kite(560, 1580 - 1100, Math.sin(K.t * 3) * 10, 0.95, { patch: true, face: true }); } },
 ];
-
-function frame(t) {
-  const c = G; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
-  c.fillStyle = '#0d0a08'; c.fillRect(0, 0, W, H);
-  const P = PANELS.find((p) => t >= p.t0 && t < p.t1) || PANELS[PANELS.length - 1], lt = t - P.t0;
-  const [cx, cy, z] = P.cam(lt), [sx, sy] = shakeAt(t), slam = 1 + 0.035 * Math.max(0, 1 - lt / 0.12);   // each new panel lands with a small slam
-  c.save(); c.translate(W / 2 + sx, H / 2 + sy); c.scale(z * slam, z * slam); c.translate(-cx, -cy);
-  kBegin(0, 0, t); K.safe = null; P.draw(t, lt); flush(c, t);
-  c.restore();
-  c.setTransform(1, 0, 0, 1, 0, 0);
-  kBegin(0, 0, t); for (const [i, l] of LABELS.entries()) vlabel({ ...l, t, y: l.y ?? 400, id: i }); flush(c, t);
-  c.lineWidth = 26; c.strokeStyle = INK.k; c.strokeRect(13, 13, W - 26, H - 26);   // the panel border
-  paperPost(c, t);
-}
-mountFilm(DUR, frame);
+mountStory(SHOTS, { end: ['The End'] });

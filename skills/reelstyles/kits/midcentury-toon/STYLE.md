@@ -58,6 +58,17 @@ Iris through the step's numbered medallion (`transition(tc, 'iris', {at, label})
 ## Files
 
 - 16:9: copy `templates/index.html` to `index.html` and `templates/film-look.js` (every look tool, start here) or `templates/film.js` (classic how-to) as `film.js`. 9:16: `templates/vertical.html` + `templates/film-v.js`. `data-duration` = `DUR`; end with `mountFilm(DUR)`.
-- Load order: gsap → `engine/runtime.js` → `engine/toon.js` → `engine/manual.js` → `engine/look.js` → `characters/icons.js` → `characters/presenter.js` → `sets/sets.js` → `sets/recipes.js` → `film.js`.
+- Load order: gsap → `engine/runtime.js` → (`engine/safe.js` in 9:16) → `engine/toon.js` → `engine/manual.js` → `engine/look.js` → `characters/icons.js` → `characters/presenter.js` → `characters/poses.js` → `sets/sets.js` → `sets/recipes.js` → `sets/vertical.js` → `film.js`.
+- 9:16 building blocks: `sets/vertical.js` (`vRoom`, `vLand`, `vHero`, `vCard`, `vSteam`, `vFinish`, framing numbers in `VF`) and `characters/poses.js` (`POSE.idle/walk/point/pointUp/reach/pour/sip/cheer/slump/shrug/wave`, used through `act(name, u)`).
 - Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`. Render: `bash tools/render.sh out.mp4` (lint, render, checks), foreground.
+- Check: `bash tools/vcheck.sh out.mp4` must print `vcheck: pass`; contact sheet `ffmpeg -i out.mp4 -vf fps=1,scale=180:320,tile=9x4 -frames:v 1 sheet.jpg`.
 - Sound (optional): cool jazz, foley, one `<audio>` clip in `#root`.
+
+## Vertical pitfalls (machine-checked, 2026-12-11)
+The old 9:16 demo failed the 12-11 framing rule (hero over 60% on 27% of the film, wide on only 44%): its close-ups were a bare prop on a sunburst (s 2.5 presenter, 660 px icons). The kit now builds every 9:16 shot from `sets/vertical.js`; keep its numbers.
+- **Hero size:** `vHero(g, L, pose)` stands June/Walt whole at `VF.s` 1.3 (~38-41% of the height with a 1.0-1.055 push), feet on `VF.fy` 1580, lit by the scene light (rim, shade, cast shadow) and tracked (hero + face). A medium beat uses `s: VF.sMed` (~52%), at most 3 two-second beats; never larger (over 60% counts as a close-up).
+- **No bare prop close-ups:** the key object stands in the wide shot beside the hero: `vCard(g, x, y, w, h, draw)` = a light board on a counter/table/floor with legs and a contact shadow, one big symbol or number, >= 240 px tall, tracked as `key`, 65 px inside every edge.
+- **Sets fill the frame:** `vRoom` (wall paper, wainscot, window, wall art, counter, rug, props) and `vLand` (stepped sky, clouds, sun, hills/peaks/city, trees, path) cover the band above the head; `vFinish` adds corner silhouettes + one air layer. 3 depth planes, background paler.
+- **Pace:** one picture per 2 s (`keys(t0, 2.0, [...])` per set, a different camera move each: `push`, `pull`, `pan`, `mv`), mirror the layout (hero left/right) when a set repeats, a visible change inside each picture (count rolls, gauge fills, lid flies).
+- **Labels:** `vSay()` (84 px, min 64) lands above the head; heads stay below y 520. Hard cuts, no iris in Shorts.
+- **Do not redefine** `prop` (sets/recipes.js), `track`, `keys`, `labelY`, `endCard` (engine/safe.js) in film.js.

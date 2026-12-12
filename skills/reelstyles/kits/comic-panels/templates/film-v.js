@@ -2,7 +2,7 @@
 //  templates/film-v.js: 34 s VERTICAL 9:16 sample (1080x1920), "Brains beat brawn". Seventeen 2-second panels, each its own full-frame
 //  picture (a new set, side, pose or framing every 2 s), six sets (street, roof, sky, pop, plant, dawn). Copy to film.js next to vertical.html (as index.html).
 //  Scenes draw in SCREEN units (the set bleeds BL px past every edge); each panel's cam(lt) -> [cx, cy, zoom] pushes in a little (zoom 1.0-1.25).
-//  HOUSE NUMBERS (they pass tools/vcheck.sh): ground g 1560-1640, hero s 2.3-3.0 = the whole hero at 33-48% of the frame (owner 11-02: wide, never a crop),
+//  HOUSE NUMBERS (they pass tools/vcheck.sh): ground g 1560-1640, hero s 2.2-2.6 = the whole hero at 25-45% of the frame on >= 70% of the film (owner 12-11: smaller, the place shows),
 //    hero x 220-820 so the face stays inside x 65-940; the robot s 1.2-1.5 (it is the brute: bigger than him), tracked as the 'key' object when it is whole.
 //  Labels: vlabel() in screen space after the scene, y 400 (the label band 270-500), lettering 76 px; bursts (sound effects) are art, keep them off faces.
 //  HOOK: frame 0 is mid-stomp with the fact label on it ("Never punch a steel robot"), never a title. Hard cuts with a small panel slam, no wipes.

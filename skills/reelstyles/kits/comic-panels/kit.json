@@ -2,7 +2,7 @@
   "id": "comic-panels",
   "name": "Pop comic panels",
   "version": "1.0.0",
-  "description": "A printed comic page come alive: four-ink flat colour with Ben-Day dots and misregistration, thick outlines, balloons that pop, star-burst sound words, camera pushing panel to panel.",
+  "description": "A printed comic page come alive: four-ink flat colour with Ben-Day dots and misregistration, thick outlines, balloons that pop, star-burst sound words, camera pushing panel to panel. Story pack: 4 posable characters with acting and faces, 6 parallax places with time-of-day light, shot sizes, camera moves and cuts in the engine, a 9:16 story template driven by one shot list with word-level subtitles (STORY.md).",
   "family": "comic",
   "dim": "2d",
   "tier": "pro",
@@ -28,13 +28,14 @@
   ],
   "example_video": "samples/comic-panels-example.mp4",
   "read_first": [
-    "STYLE.md"
+    "STYLE.md",
+    "STORY.md"
   ],
   "files": [
     {
       "path": "EXAMPLES.md",
-      "bytes": 757,
-      "sha256": "ef4c2398b66bcde78d477e76c2984082d34dc17e18b4380fc6d700fc28b517a1"
+      "bytes": 1178,
+      "sha256": "890d2d755e6b034228bdf5f1be787828c8fec8705b3ac2cbe4efa172ad57e02b"
     },
     {
       "path": "LESSONS.md",
@@ -52,9 +53,29 @@
       "sha256": "c36ad22ae5daf9bb19fa6decb3d9ec51cb9dc5b89c04c630aebe34ef26fb962e"
     },
     {
+      "path": "STORY.md",
+      "bytes": 11747,
+      "sha256": "20ce7804c8b5d16f2629b82dc8d0f12a76635db17533deacbf4347ed7a32a403"
+    },
+    {
       "path": "STYLE.md",
-      "bytes": 5879,
-      "sha256": "c16679103d750c989d2298abf6104d1570a67684678faac8619cdb43afef3a7c"
+      "bytes": 6652,
+      "sha256": "83a2e56e4670ada534a84076a011920c45ab0e40d946f6b95251f3901c1bf508"
+    },
+    {
+      "path": "audio/cues.json",
+      "bytes": 780,
+      "sha256": "4cb8654b9f182577a00474de5c12bf3d4604e710f273d2f4b04f0327d5ee650e"
+    },
+    {
+      "path": "audio/timings.js",
+      "bytes": 141,
+      "sha256": "14d023778ef1c85661050cf5407b68a5bbeef924fe452a19e6d5aae4665bb77f"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 24863,
+      "sha256": "aee20e7fd784886771a974e61be8242004c91ac6ff7a0020d8a14372618e996c"
     },
     {
       "path": "characters/hero.js",
@@ -82,9 +103,14 @@
       "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
     },
     {
+      "path": "engine/story.js",
+      "bytes": 18493,
+      "sha256": "1962d86f6628b0cd472572f7b539471f48f79b8c630854069504a0f08d91bd29"
+    },
+    {
       "path": "film.js",
-      "bytes": 10595,
-      "sha256": "259bc9729a66499c59d553b2aea44a6de44da78e075c8a24a60d8b86d2fa825c"
+      "bytes": 11633,
+      "sha256": "be3252a53161356b0a64f8d2363bde46f14a188012c8431e31081c9c38074480"
     },
     {
       "path": "fonts/Bangers-Regular.ttf",
@@ -98,8 +124,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 1366,
-      "sha256": "f874d16d9e92fff3c9af15fba058924d77c5db4bddd28fc6b87edc7131b4284c"
+      "bytes": 1610,
+      "sha256": "5efe8b4f1a322bb97e1035126fe9403ad99053c0b7403e44fdbe10800f7a13b9"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 17240,
+      "sha256": "bea13d13eb3754f1bc8d2c71f87fa55e62b9d35d781455757e3d00ece80b3961"
     },
     {
       "path": "sets/sets.js",
@@ -108,8 +139,8 @@
     },
     {
       "path": "templates/film-v.js",
-      "bytes": 10595,
-      "sha256": "259bc9729a66499c59d553b2aea44a6de44da78e075c8a24a60d8b86d2fa825c"
+      "bytes": 10623,
+      "sha256": "dd695ebdf130971bc20e1b9ef98cda751612b0e8a09807e7cbbc1b6d5f1605a9"
     },
     {
       "path": "templates/film.js",
@@ -120,6 +151,16 @@
       "path": "templates/index.html",
       "bytes": 1210,
       "sha256": "8277338c5722e18e3a679dc05a95f4de128456e9cb5ca94a3b0ca342d9c756a4"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 11633,
+      "sha256": "be3252a53161356b0a64f8d2363bde46f14a188012c8431e31081c9c38074480"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 1616,
+      "sha256": "b73e1ed2d09172c98fe029a34e81d36a78e38b7cc647bed8d2031a675914ccbc"
     },
     {
       "path": "templates/vertical.html",
@@ -135,6 +176,11 @@
       "path": "tools/render.sh",
       "bytes": 2961,
       "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/timings.mjs",
+      "bytes": 1695,
+      "sha256": "5044335622fa909279f984442ca596650cca0e058455bb3765ba60541295f1f1"
     },
     {
       "path": "tools/vcheck.sh",

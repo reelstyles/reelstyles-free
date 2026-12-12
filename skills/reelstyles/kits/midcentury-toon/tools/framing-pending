@@ -1,1 +1,0 @@
-12-11: templates/film-v.js fails the 9:16 framing rule (catalog/vgate.json); framing only warns until the kit is rebuilt. kit-vertical deletes this file.

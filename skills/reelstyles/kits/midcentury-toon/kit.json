@@ -37,8 +37,8 @@
     },
     {
       "path": "LESSONS.md",
-      "bytes": 572,
-      "sha256": "d87e8f3f487c83f985145f4172cd6a7d86453b171d0831e2ccd16d155f3b7e74"
+      "bytes": 792,
+      "sha256": "7681143ae8ee56f8658240eccdf9d723c5f951e31cb547f6447c55a40acfb88d"
     },
     {
       "path": "LICENSES/ASSETS.md",
@@ -67,8 +67,8 @@
     },
     {
       "path": "STYLE.md",
-      "bytes": 6508,
-      "sha256": "a2c2d5e3ecfe409ef792a302f5de1947ffd22f140e5af4bef9530569fc31e874"
+      "bytes": 8683,
+      "sha256": "5305c5a4d356709d1c6b4b32223d1d1e13a4f4dcec5bab6d296444722a7d4ac7"
     },
     {
       "path": "characters/icons.js",
@@ -142,8 +142,8 @@
     },
     {
       "path": "templates/film-v.js",
-      "bytes": 11244,
-      "sha256": "eaf66fb3e0474ce0e1ca6c9435dff155fc1dc1284323efe4df1d9033a6cc4578"
+      "bytes": 15545,
+      "sha256": "ea72b2ee8354f66499ca2fb0165942ab84f608e98224f8ca4a0fc497d48c63f1"
     },
     {
       "path": "templates/film.js",
@@ -157,8 +157,8 @@
     },
     {
       "path": "templates/vertical.html",
-      "bytes": 2023,
-      "sha256": "6072c12d45e770c57d09084bcfe3fa672a76a63bc7d413867ea422557702c993"
+      "bytes": 2272,
+      "sha256": "8e0fc6facb6c5df8bec0ea172dcffdd4954fda1c4d007ea5a3224a3503c5b676"
     },
     {
       "path": "tools/layout-check.mjs",

@@ -44,6 +44,7 @@ Node.js 22 or newer, ffmpeg, and Chrome or Chromium (HyperFrames uses it to rend
 - Rendering runs HyperFrames through npx, pinned to `hyperframes@0.8.96`. npm downloads it once, and HyperFrames downloads its own headless Chrome.
 - The film pages load the GSAP animation library from jsDelivr (`gsap@3.12.5`).
 - Free narration uses Kokoro through HyperFrames, and its voice model downloads the first time you use it.
+- Once per session the agent reads `https://reelstyles.com/release.json` (the current version number) to tell you when new styles are out.
 - Your topics, scripts and films stay on your computer. Nothing is sent to ReelStyles, and the kits need no account or API key.
 
 ## Licence

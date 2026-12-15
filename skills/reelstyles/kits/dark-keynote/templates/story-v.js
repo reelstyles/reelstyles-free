@@ -14,7 +14,7 @@
     room: function () { return PLACE.room({ monitor: 1.1 }); },
     home: function () { return PLACE.home({ tod: 'night' }); },
     house: function () { return PLACE.house({ tod: 'night' }); },
-    street: function () { return PLACE.street({ tod: 'day' }); },
+    street: function () { return PLACE.street({ tod: 'day', signs: ['CAFE', 'BOOKS', '24/7', 'FIX', 'FLOWERS'] }); },
     hall: function () { return PLACE.hall({ kind: 'racks' }); },
     stage: function () { return PLACE.stage({}); },
     seats: function () { return PLACE.school({ kind: 'audience' }); },

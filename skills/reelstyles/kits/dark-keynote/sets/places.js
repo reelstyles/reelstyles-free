@@ -101,7 +101,9 @@
      line for the cast (y), P.seat = {x, y} a seat top for act 'sit' where the place has one, P.front = a layer in front of the
      cast (seat rows, counters), P.tick(t) for moving set pieces.
        PLACE.home({tod})                  living room: window + sky, sofa (P.seat), floor lamp, pictures, rug, plant
-       PLACE.street({tod})                shopfronts with signs + awnings, skyline, lamp posts, bench (P.seat), kerb
+       PLACE.street({tod, signs})         shopfronts + awnings, skyline, lamp posts, bench (P.seat), kerb. signs = up to 5 words for the
+                                          shop signs, from the story's own place and era (default: blank signs; 12-14 the old fixed
+                                          'CAFE BOOKS 24/7 FIX' neon read as random sci-fi in a 1968 story to the blind judge, twice)
        PLACE.park({tod})                  hills, trees, bench (P.seat), lamp post, bushes, path
        PLACE.school({tod, kind, board})   kind 'class' (board with o.board text, desks), 'office' (glass wall, desks + monitors),
                                           'audience' (seat rows in front of the cast, a crowd: P.crowdK = 0 calm .. 1 cheering)
@@ -173,12 +175,12 @@
     o = o || {}; var hz = o.hz || 1250, tod = o.tod || 'day', P = DKL.place(o.name || 'street'); P.tod = tod; P.feet = hz + 330;
     sky(P.far, -700, -900, 2480, hz + 960, tod, 7, [800, 160]);
     towers(P.far, hz - 380, [[-250, 700], [-20, 900], [240, 620], [520, 980], [780, 700], [1040, 860], [1300, 640]], 6);
-    var SH = [['CAFE', '#FFB454'], ['BOOKS', '#B58CFF'], ['24/7', '#7CF5C8'], ['FIX', '#7CA8FF'], ['FLOWERS', '#5ED6A8']];
+    var SH = ['#FFB454', '#B58CFF', '#7CF5C8', '#7CA8FF', '#5ED6A8'].map(function (c, i) { return [(o.signs || [])[i] || '', c]; });
     SH.forEach(function (sh, i) {
       var x = -300 + i * 340, f = DKP.box(P.far, x, hz - 640, 320, 660, { borderRadius: '18px 18px 0 0' });
       DK.el(f, '', null, { position: 'absolute', left: '30px', top: '250px', width: '260px', height: '300px', borderRadius: '12px', background: lit(tod), opacity: tod === 'day' ? '.55' : '.85', boxShadow: '0 0 60px ' + sh[1] + '55' });
       DK.el(f, '', null, { position: 'absolute', left: '10px', top: '170px', width: '300px', height: '60px', borderRadius: '10px', background: 'repeating-linear-gradient(90deg,' + sh[1] + ' 0 40px,#1C2334 40px 80px)', opacity: '.85' });
-      DK.el(f, '', sh[0], { position: 'absolute', left: '0', top: '50px', width: '320px', textAlign: 'center', font: '500 56px/1 "JetBrains Mono",monospace', letterSpacing: '.14em', color: sh[1], textShadow: '0 0 18px ' + sh[1] });
+      if (sh[0]) DK.el(f, '', sh[0], { position: 'absolute', left: '0', top: '50px', width: '320px', textAlign: 'center', font: '500 56px/1 "JetBrains Mono",monospace', letterSpacing: '.14em', color: sh[1], textShadow: '0 0 18px ' + sh[1] });
     });
     floor(P, hz, 540, ['#222839', '#151A28']);
     DK.el(P.mid, 'dkl-edge', null, { left: '-600px', top: px(hz + 40), width: '2280px', opacity: '.35' });

@@ -4,6 +4,8 @@ Make a 30-60 s vertical story film with acting characters, real places, camera m
 
 The look stays the kit's own: near-black navy, hairline grid floors, raised navy surfaces with a 2 px hairline, one mint accent, light from one visible source per place. The people are made of the same surfaces: navy clothes, light heads and hands, and a dark glass visor face whose eyes and mouth are drawn in light, like the app hero in `characters/cast.js`.
 
+What it fits: the people have light metal heads and glowing eyes, so viewers read them as robots or avatars, and every place is a navy-and-neon set. Use it for stories about software, products, a launch, a company or the future. A story about real people in a past era or a far place (a 1968 lab, a village, a war) gets another style: in a blind test the Dark Keynote cast read as "glowing robots in a neon city" in a 1968-1980 story, twice (12-14).
+
 ## Steps
 
 1. **Copy the story page:** `cp templates/story.html index.html && cp templates/story-v.js film.js`.
@@ -88,7 +90,7 @@ Every place has three parallax layers (far, mid, near), one visible light (`P.li
 | Call | Place |
 |---|---|
 | `PLACE.home({ tod })` | Living room: window with sky and skyline, curtains, sofa (`P.seat`), floor lamp, pictures, rug, plant |
-| `PLACE.street({ tod })` | Shopfronts with signs and awnings, skyline, lamp posts, bench (`P.seat`), kerb |
+| `PLACE.street({ tod, signs })` | Shopfronts with awnings, skyline, lamp posts, bench (`P.seat`), kerb. `signs`: up to 5 shop-sign words from the story's own place and era (default blank) |
 | `PLACE.park({ tod })` | Hills, trees, bench (`P.seat`), lamp post, bushes |
 | `PLACE.school({ kind: 'class', board })` | Classroom: board with your text, clock, desks |
 | `PLACE.school({ kind: 'office', tod })` | Office: glass wall with city, desks with monitors |

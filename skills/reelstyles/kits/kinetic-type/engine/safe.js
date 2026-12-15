@@ -59,12 +59,84 @@ let UNM = 0;
 function unmeasured(fn) { const open = FIGS.splice(0); UNM++; try { fn(); } finally { UNM--; FIGS.push(...open); } }
 function figure(kind, fn, name = '') {
   const f = { kind, name, x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+  const unm = UNM, n0 = LAYOUT.length; UNM = 0;   // a figure inside unmeasured() (a set that bleeds, with a prop in it) still measures its own marks
   FIGS.push(f);
-  try { fn(); } finally { FIGS.splice(FIGS.lastIndexOf(f), 1); }
-  if (f.x1 > f.x0) LAYOUT.push(f);
-  else if (measuring()) QA_NOTES.push(`${kind} ${name || ''} drew no measured marks: draw it with the kit's ink/shape/fillLoose so the check can see it`);
+  try { fn(); } finally { FIGS.splice(FIGS.lastIndexOf(f), 1); UNM = unm; }
+  // a box the author typed with track() inside the figure names the thing itself (a soft shadow or glow around it is painted
+  // too): in kits without MEASURES that typed box stands and the painted one is dropped (12-14 sweep: logo-reveal-light plinth)
+  if (!measuring() && LAYOUT.slice(n0).some((b) => b.kind === kind)) return f;
+  if (f.x1 > f.x0) { if ((kind !== 'prop' && kind !== 'extra') || (f.x1 > 0 && f.x0 < W && f.y1 > 0 && f.y0 < H)) LAYOUT.push(f); }   // a prop or extra wholly off the frame (flying in) is not on screen yet; a hero or key object off the frame still fails
+  else if (measuring() || canvasKit()) QA_NOTES.push(`${kind} ${name || ''} drew no measured marks: draw it on the film's canvas inside the figure so the check can see it`);
   return f;
 }
+// 12-14: figure() measures in every canvas kit. A kit whose mark functions call measure() (MEASURES = true) does it itself; in the
+// others the film's canvas is watched: a path (or Path2D) keeps the box of its points, and what is PAINTED inside an open figure
+// (fill, stroke, fillRect, drawImage, text; never a clip) grows that figure's box. Before this, a figure in such a kit measured
+// nothing and dropped out of every check without a word (blind judge 11-11: a helicopter wrapped in figure('prop') ran off the
+// right edge and no check saw it).
+const canvasKit = () => typeof CanvasRenderingContext2D !== 'undefined' && typeof ctx !== 'undefined' && ctx instanceof CanvasRenderingContext2D;   // asked at draw time: runtime.js may make ctx after this file loads
+(function () {
+  if (typeof CanvasRenderingContext2D === 'undefined') return;
+  const P = CanvasRenderingContext2D.prototype, main = (c) => typeof ctx !== 'undefined' && c === ctx;
+  const watch = (c) => FIGS.length && !UNM && !measuring() && main(c);
+  const grow = (c, b, pad, local) => {   // b = [x0, y0, x1, y1]; local: in the context's current transform (else already screen px)
+    if (!b || b[2] < b[0]) return;
+    const m = local ? c.getTransform() : { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }, p = pad * Math.hypot(m.a, m.b);
+    for (const [x, y] of [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]]) {
+      const X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f;
+      for (const f of FIGS) { if (X - p < f.x0) f.x0 = X - p; if (X + p > f.x1) f.x1 = X + p; if (Y - p < f.y0) f.y0 = Y - p; if (Y + p > f.y1) f.y1 = Y + p; }
+    }
+  };
+  const box = (x, y, w, h) => [[x, y], [x + w, y + h]];
+  const pts = {   // path method → the local points that bound what it adds
+    moveTo: (a) => [[a[0], a[1]]], lineTo: (a) => [[a[0], a[1]]],
+    quadraticCurveTo: (a) => [[a[0], a[1]], [a[2], a[3]]], bezierCurveTo: (a) => [[a[0], a[1]], [a[2], a[3]], [a[4], a[5]]],
+    arcTo: (a) => [[a[0], a[1]], [a[2], a[3]]], arc: (a) => box(a[0] - a[2], a[1] - a[2], 2 * a[2], 2 * a[2]),
+    ellipse: (a) => { const r = Math.max(a[2], a[3]); return box(a[0] - r, a[1] - r, 2 * r, 2 * r); },
+    rect: (a) => box(a[0], a[1], a[2], a[3]), roundRect: (a) => box(a[0], a[1], a[2], a[3]),
+  };
+  // the open path's box is kept in SCREEN px (the transform can change between path calls): ctx.__pb, reset by beginPath
+  const add = (bb, c, list, local) => { const m = local ? c.getTransform() : null; for (const [x, y] of list) { const X = m ? m.a * x + m.c * y + m.e : x, Y = m ? m.b * x + m.d * y + m.f : y;
+    if (X < bb[0]) bb[0] = X; if (Y < bb[1]) bb[1] = Y; if (X > bb[2]) bb[2] = X; if (Y > bb[3]) bb[3] = Y; } };
+  const nb = () => [1e9, 1e9, -1e9, -1e9];
+  const bp = P.beginPath; P.beginPath = function (...a) { if (main(this)) this.__pb = nb(); return bp.apply(this, a); };
+  for (const k of Object.keys(pts)) {
+    const o = P[k]; if (typeof o !== 'function') continue;
+    P[k] = function (...a) { if (main(this)) try { add(this.__pb || (this.__pb = nb()), this, pts[k](a), true); } catch (e) { /* never break drawing */ } return o.apply(this, a); };
+  }
+  if (typeof Path2D !== 'undefined') {   // a Path2D keeps its LOCAL box (it is painted under the transform current at fill time)
+    const Q = Path2D.prototype;
+    for (const k of Object.keys(pts)) {
+      const o = Q[k]; if (typeof o !== 'function') continue;
+      Q[k] = function (...a) { try { add(this.__bb || (this.__bb = nb()), null, pts[k](a), false); } catch (e) { /* never break drawing */ } return o.apply(this, a); };
+    }
+  }
+  for (const k of ['fill', 'stroke']) {   // paint time: a Path2D argument or the open path
+    const o = P[k];
+    P[k] = function (...a) {
+      if (watch(this)) try { const pad = k === 'stroke' ? this.lineWidth / 2 : 0, p2 = a[0] && typeof a[0] === 'object' ? a[0] : null;
+        if (p2) grow(this, p2.__bb, pad, true); else grow(this, this.__pb, pad, false); } catch (e) { /* never break drawing */ }
+      return o.apply(this, a);
+    };
+  }
+  const rects = { fillRect: (a) => [a[0], a[1], a[0] + a[2], a[1] + a[3]], strokeRect: (a) => [a[0], a[1], a[0] + a[2], a[1] + a[3]],
+    drawImage: (a) => a.length >= 9 ? [a[5], a[6], a[5] + a[7], a[6] + a[8]] : a.length >= 5 ? [a[1], a[2], a[1] + a[3], a[2] + a[4]] : [a[1], a[2], a[1] + (a[0].width || 0), a[2] + (a[0].height || 0)] };
+  for (const k of Object.keys(rects)) {
+    const o = P[k]; if (typeof o !== 'function') continue;
+    P[k] = function (...a) { if (watch(this)) try { const r = rects[k](a); grow(this, [Math.min(r[0], r[2]), Math.min(r[1], r[3]), Math.max(r[0], r[2]), Math.max(r[1], r[3])], k === 'strokeRect' ? this.lineWidth / 2 : 0, true); } catch (e) { /* never break drawing */ } return o.apply(this, a); };
+  }
+  for (const k of ['fillText', 'strokeText']) {
+    const o = P[k]; if (typeof o !== 'function') continue;
+    P[k] = function (...a) {
+      if (watch(this)) try {
+        const mt = this.measureText(String(a[0])), w = a[3] != null ? Math.min(mt.width, a[3]) : mt.width;
+        const l = mt.actualBoundingBoxLeft ?? 0, asc = mt.actualBoundingBoxAscent ?? 0, desc = mt.actualBoundingBoxDescent ?? 0;
+        grow(this, [a[1] - l, a[2] - asc, a[1] - l + w, a[2] + desc], 0, true);
+      } catch (e) { /* never break drawing */ }
+      return o.apply(this, a);
+    };
+  }
+})();
 const QA_NOTES = [];
 function qaNote(msg) { QA_NOTES.push(msg); }   // any engine/character code can fail the frame with a one-line fix (e.g. pip: feet float)
 const vertical = () => H > W;

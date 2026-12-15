@@ -163,8 +163,8 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 17193,
-      "sha256": "cd6aba7ce1a495ffed367dab9c52d60aac8db8098eb1744d65fcedaf24e50724"
+      "bytes": 23276,
+      "sha256": "16e02e38640617007285c515db149eed15f764cc1576d811641a7c1f446f1e4b"
     },
     {
       "path": "engine/story.js",

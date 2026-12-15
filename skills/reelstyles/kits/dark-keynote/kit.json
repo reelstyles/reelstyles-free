@@ -39,8 +39,8 @@
     },
     {
       "path": "LESSONS.md",
-      "bytes": 540,
-      "sha256": "21b7d6e426b8a784d7126de8fa1978477c73da096730d8dcd379d6cdd15c575c"
+      "bytes": 747,
+      "sha256": "eed4915dd7fb94046f2c7661c874d6f63e17ed402dc8c4320ca3161cbb2186bf"
     },
     {
       "path": "LICENSES/ASSETS.md",
@@ -64,8 +64,8 @@
     },
     {
       "path": "STORY.md",
-      "bytes": 13232,
-      "sha256": "94da54acf0be349df27028c61ca8e2c7729d50d24a3e7e4bc6fbb153de07564a"
+      "bytes": 13765,
+      "sha256": "f86ff0bd17f42d31476943a8b5995424086818a0910aa31b2f593e1e9bb985e5"
     },
     {
       "path": "STYLE.md",
@@ -124,8 +124,8 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 17193,
-      "sha256": "cd6aba7ce1a495ffed367dab9c52d60aac8db8098eb1744d65fcedaf24e50724"
+      "bytes": 23276,
+      "sha256": "16e02e38640617007285c515db149eed15f764cc1576d811641a7c1f446f1e4b"
     },
     {
       "path": "engine/story.js",
@@ -134,8 +134,8 @@
     },
     {
       "path": "film.js",
-      "bytes": 8586,
-      "sha256": "70b74087f3ef4358cfc7ce23f7ec8c0c5424d8ab659343edec05e9cd89a1e54b"
+      "bytes": 8638,
+      "sha256": "edfa006ccd53b42279394ea92d41c6b5eb26b5762537a8599143012b550a1656"
     },
     {
       "path": "fonts/Inter-400.woff2",
@@ -184,8 +184,8 @@
     },
     {
       "path": "sets/places.js",
-      "bytes": 30557,
-      "sha256": "957c281bf5c744a589e61d8e82fece5351aa9436f4e338ebb666817026dc08d8"
+      "bytes": 30864,
+      "sha256": "b2728ddbfd76ebb20f338aba63a885d3f146d691dc0e2b043dfd60d1718d7290"
     },
     {
       "path": "sets/props.js",
@@ -204,8 +204,8 @@
     },
     {
       "path": "templates/story-v.js",
-      "bytes": 8586,
-      "sha256": "70b74087f3ef4358cfc7ce23f7ec8c0c5424d8ab659343edec05e9cd89a1e54b"
+      "bytes": 8638,
+      "sha256": "edfa006ccd53b42279394ea92d41c6b5eb26b5762537a8599143012b550a1656"
     },
     {
       "path": "templates/story.html",

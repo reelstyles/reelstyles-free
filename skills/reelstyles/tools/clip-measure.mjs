@@ -14,6 +14,8 @@
 // --gate: also prints "FAIL <metric> <value> (target ...)" lines, exit 1 on any. Used on whole films (a dip to black there is a real cut).
 // --clip: the --gate checks plus the 8 s site-clip checks (dur, blank, empty). 12-14 clip-refresh pilot: a plain re-cut at 1 s gave a 5 s
 //   primal-toon clip with a black frame and a whiteboard clip on almost empty paper, and --gate passed both.
+//   12-15 clip-refresh: 8 of 98 passing re-cuts were still rejected by eye on the sheets (textured empty wall/sand, dot noise, washed-out
+//   colour, a flat slab frame). Measured against 8 kept clips, no metric here separates them, so the sheet look stays the real gate.
 // --best <secs>: for a whole film, the start (s) of the cleanest window of that length: no blank or empty frame, no dead hold, a full first
 //   frame, highest median motion (if no window is that clean: one with no run over 1 frame, as --clip allows); the last 3 s (end card) of a
 //   film over 16 s are left out. Prints {"best":s,...}; exit 1 when no window passes.

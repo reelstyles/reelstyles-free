@@ -1,4 +1,4 @@
-# ReelStyles Free 2026.12.15
+# ReelStyles Free 2026.12.16
 
 10 video styles for Claude Code and other coding agents. You pick a style, give your agent a topic, and it animates the film in code and renders an MP4 on your computer.
 
@@ -51,4 +51,6 @@ Node.js 22 or newer, ffmpeg, and Chrome or Chromium (HyperFrames uses it to rend
 MIT. You can use, change and share these kits, also for commercial work. The full text is in LICENSE. Open-source parts keep their own licences; see LICENSES in each kit.
 
 ## More styles
-10 free styles, paid from $9, see current prices at https://reelstyles.com/pricing?utm_source=free-kit
+10 free styles, paid from 9, see current prices at https://reelstyles.com/pricing?utm_source=free-kit
+
+If a film came out well, a star on this repo helps other people find it.

@@ -212,6 +212,16 @@ function qaFrame() {
     const c = LAYOUT.filter((b) => b.kind === 'loose' && hit(b));
     if (c.length) out.push(`${c.length} mark(s) of something not drawn inside figure() are cut by the ${side} edge (x ${Math.round(Math.min(...c.map((b) => b.x0)))}-${Math.round(Math.max(...c.map((b) => b.x1)))}, y ${Math.round(Math.min(...c.map((b) => b.y0)))}-${Math.round(Math.max(...c.map((b) => b.y1)))}): move the object inward or pull the camera back; wrap it in figure('prop', () => ...) to check it whole, or in unmeasured(() => ...) if it may bleed (ground, sky)`);
   }
+  {   // 12-16 (from explainer-video readcheck): two labels on top of each other read as one smudge; both aspects. A box inside another
+    // (a text in its own plate, a badge on its card) is one label. layout-check drops runs under 0.75 s (cross-fades, entrances).
+    const ls = LAYOUT.filter((b) => b.kind === 'label'), area = (b) => Math.max(1, (b.x1 - b.x0) * (b.y1 - b.y0));
+    const inside = (a, b) => a.x0 >= b.x0 - 2 && a.y0 >= b.y0 - 2 && a.x1 <= b.x1 + 2 && a.y1 <= b.y1 + 2;
+    const box = (b) => `${b.name ? `"${b.name}" ` : ''}at x ${Math.round(b.x0)}-${Math.round(b.x1)} y ${Math.round(b.y0)}-${Math.round(b.y1)}`;
+    for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) {
+      const a = ls[i], b = ls[j], r = ov(a, b) / Math.min(area(a), area(b));
+      if (r > 0.32 && !inside(a, b) && !inside(b, a)) out.push(`label ${box(a)} overlaps label ${box(b)} (${Math.round(r * 100)}% of the smaller): move one, or show them one after the other`);
+    }
+  }
   if (!vertical()) {   // 16:9: whole things stay inside the frame (ground, sky and feet may bleed)
     for (const e of LAYOUT) if (WHOLE.includes(e.kind) && (e.x0 < 0 || e.x1 > W || e.y0 < 0))
       out.push(`${e.kind} ${e.name || ''} cut by the ${e.x0 < 0 ? 'left' : e.x1 > W ? 'right' : 'top'} edge (box x ${Math.round(e.x0)}-${Math.round(e.x1)}, top ${Math.round(e.y0)}): move it inward or pull the camera back`);

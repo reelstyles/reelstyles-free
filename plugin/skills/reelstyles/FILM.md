@@ -10,6 +10,8 @@ These hold in every kit. The kit's STYLE.md says how things look. This file says
 - Check `shots.md` before drawing. Give a fresh subagent (a small model is enough) only the narration and `shots.md`, and ask for every line where: a person, dress, building, tool, vehicle, sign or word does not fit the era and place; the number of people differs from the narration; the words on screen say something the narration has not said yet or contradict it (a number on screen equals the narration's once it settles); a narration line has no picture; the last shot does not show the payoff of the last line.
   Fix `shots.md` until it finds nothing. Text costs seconds; the same mistake found after the render costs a render. (12-14: in blind tests, 35 of 92 kit-film mistakes were of this kind: neon robots in a 1968 lab, a caveman cliché, a modern lamp, a missing ending.)
 - One through-line: every shot shows what the narration says at that moment.
+- An abstract idea (a number, a rate, a risk) in a story film becomes a physical thing doing something in a real place (a tank draining, a tower rising past the clouds) rather than a floating chart card. Test: hide every caption; the picture alone still shows the idea.
+  Kits whose look is the chart or diagram itself (STYLE.md says so) keep their charts. (12-16, from explainer-video.)
 - Prove every new thing before you use it. For each person, animal, prop or place the story needs that the kit does not already have, draw it alone on one still first, in the kit's line and colours, and ask a fresh subagent (only the still, no code) "what is this?".
   Redraw until it names it in one word. A fallen tree that reads as a dome, or a lamp that reads as a toy, sinks the film.
 - Pick the look of each scene for its mood: dark places (caves, night, tombs) stay dark, lit only by the story's light source, with silhouettes and glow. Do not flood them with daylight.
@@ -32,11 +34,13 @@ These hold in every kit. The kit's STYLE.md says how things look. This file says
 ## Pace
 
 - A new picture at least every 2 s: a cut to a new angle, or a big visible change (measured motion 0.04-0.2, and `dead` at most 1: never 3 seconds that look the same). A moving arm in the same frame is not a new picture.
+- Build each beat in steps: the place first, then the main shape grows, then the highlight lands on the exact spoken word with its sound cue, then hold 0.8-1.2 s so the eye takes it in before the next change. Never show the whole beat at once. (12-16, from explainer-video.)
 - Frame 0 is already a full, lit picture in motion, with at least half the detail of the rest of the film (measured `f0` 0.5 or more). No title card, no standing pose to open.
 - The last shot is the payoff, large and readable without a label, still moving until the end. No end card unless the user asks.
 
 ## Text on screen
 
+- Two labels never overlap (`engine/safe.js` fails a frame where one covers more than 32% of the other).
 - At most one caption per shot, 4 words or fewer, never the narrator's exact words, never over a face or the key object.
 - A caption box and its text appear and leave together. A box without its text is a mistake on any frame.
 - Every number on screen matches the narration once it settles.

@@ -97,7 +97,7 @@ try {
       runs.set(m, r);
     }
   }
-  const lines = [...runs.values()].flat().sort((x, y) => x[0] - y[0]).map(([a, b, msg]) => `${a.toFixed(2)}-${(b + 0.25).toFixed(2)} s: ${msg}`);
+  const lines = [...runs.values()].flat().filter(([a, b, msg]) => !/overlaps label/.test(msg) || b - a >= 0.5).sort((x, y) => x[0] - y[0]).map(([a, b, msg]) => `${a.toFixed(2)}-${(b + 0.25).toFixed(2)} s: ${msg}`);
   const fr = framing(await page.evaluate('window.__qs || {}'), dur);
   // FRAMING_WARN=1 (the runner sets it for kits listed in kits/framing-pending.txt), or tools/framing-pending in the kit (12-11: its own
   // 9:16 film fails the stricter rule and waits for a rebuild; a buyer's render must not be refused for it): framing is a warning in framing-warn.txt

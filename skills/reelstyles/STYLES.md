@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (145)
+## Not in this tier (149)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -25,7 +25,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `primal-toon` | Primal toon | Cartoon | 16:9, 9:16 |
 | `moneyfools` | Round-head toon | Cartoon | 16:9, 9:16 |
 | `nyndra` | Copper Boards | Motion graphics | 16:9, 9:16 |
-| `midlife` | Editorial serif explainer | Motion graphics | 16:9 |
+| `midlife` | Editorial serif explainer | Motion graphics | 16:9, 9:16 |
 | `anatomy` | Isometric machine cutaway | 3D & cutaway | 16:9 |
 | `scifi-toon` | Sci-fi sitcom toon | Cartoon | 16:9, 9:16 |
 | `iso-infographic` | Isometric infographic | Motion graphics | 16:9, 9:16 |
@@ -48,7 +48,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `saas-launch` | Neon Deck | Launch & product | 16:9, 9:16 |
 | `product-cinematic` | Product Cinematic | Launch & product | 16:9, 9:16 |
 | `device-demo` | Device Demo | Launch & product | 16:9, 9:16 |
-| `rubber-hose` | Rubber hose | Cartoon | 16:9 |
+| `rubber-hose` | Rubber hose | Cartoon | 16:9, 9:16 |
 | `brand-film` | Hollow Light | Launch & product | 16:9 |
 | `risograph` | Risograph | Paper & print | 16:9, 9:16 |
 | `hologram-hud` | Hologram HUD | Code art | 16:9, 9:16 |
@@ -92,7 +92,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `vaporwave` | Vaporwave dream | Retro & internet | 16:9, 9:16 |
 | `anime-sky` | Painted anime sky | Painterly | 16:9, 9:16 |
 | `origami` | Origami fold | Craft | 16:9, 9:16 |
-| `voxel-diorama` | Voxel diorama | 3D & cutaway | 16:9 |
+| `voxel-diorama` | Voxel diorama | 3D & cutaway | 16:9, 9:16 |
 | `blocky-avatar` | Blocky avatar game | 3D & cutaway | 16:9, 9:16 |
 | `globe-arcs` | Glowing globe arcs | 3D & cutaway | 16:9, 9:16 |
 | `liminal-tape` | Liminal camcorder tape | Retro & internet | 16:9, 9:16 |
@@ -166,3 +166,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `era-shift` | Era Shift | Painterly | 16:9, 9:16 |
 | `ps2-lowpoly` | PS2 low-poly | Retro & internet | 16:9, 9:16 |
 | `code-flow` | code-flow | Motion graphics | 16:9, 9:16 |
+| `neural-matrix` | neural-matrix | Motion graphics | 16:9, 9:16 |
+| `black-hole` | black-hole | 3D & cutaway | 16:9, 9:16 |
+| `agent-swarm` | Agent Swarm | 3D & cutaway | 16:9, 9:16 |
+| `cell-3d` | Cell 3D | 3D & cutaway | 16:9 |

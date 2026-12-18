@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (149)
+## Not in this tier (150)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -169,4 +169,5 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `neural-matrix` | neural-matrix | Motion graphics | 16:9, 9:16 |
 | `black-hole` | black-hole | 3D & cutaway | 16:9, 9:16 |
 | `agent-swarm` | Agent Swarm | 3D & cutaway | 16:9, 9:16 |
-| `cell-3d` | Cell 3D | 3D & cutaway | 16:9 |
+| `cell-3d` | Cell 3D | 3D & cutaway | 16:9, 9:16 |
+| `strait-map` | Strait Map | Motion graphics | 16:9 |

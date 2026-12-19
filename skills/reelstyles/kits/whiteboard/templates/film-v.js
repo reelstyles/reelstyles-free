@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: the 32 s VERTICAL (1080x1920) whiteboard Short, VS proverb format: "Save first, spend the rest".
 //  Copy it to the project root as film.js next to templates/vertical.html (as index.html). The 16:9 sample stays templates/film.js.

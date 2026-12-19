@@ -11,6 +11,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 
 ````html
 <!doctype html>
+<!-- Styled with ReelStyles (reelstyles.com) -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -43,6 +44,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 ### `templates/film-v.js`
 
 ````js
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: a 34 s 1080 x 1920 (9:16) Short, "Night Courier: a tape before dawn". Copy to film.js next to vertical.html
 //  (as index.html). Camera ~ [540, 960, 1.0-1.06], so world = screen; every set over-draws -200..1280 x -200..2120.

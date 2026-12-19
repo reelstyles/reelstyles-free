@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/story-v.js: a 35 s VERTICAL 9:16 STORY film, "The Runaway Kite", driven by one SHOT LIST (engine/story.js reads it).
 //  Copy to film.js next to templates/story.html (as index.html). To make your own film, keep the engine and REWRITE ONLY SHOTS

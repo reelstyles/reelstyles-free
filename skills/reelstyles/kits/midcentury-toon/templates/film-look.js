@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // Look-layer template (copy as film.js): every shot is a recipe from sets/recipes.js, so frame 0 is already a full, lit set.
 // One subject per shot (lit by the scene light, 30-55% of the frame height), one light, one air layer, a camera move, a grade turn.
 const DUR = 9;   // = data-duration in index.html

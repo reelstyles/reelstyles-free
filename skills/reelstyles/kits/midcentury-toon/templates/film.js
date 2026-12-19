@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film.js: a 10 s sample, "brew day in 2 steps", in 16:9. Copy it next to index.html and replace the shots.
 //  Pattern per shot: set (room + props) → product → presenter (held body, moving hands) → manual furniture (header, tag, callout).

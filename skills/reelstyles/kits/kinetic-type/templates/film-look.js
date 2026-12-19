@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // Look-layer template (copy as film.js, 16:9): every shot is a recipe from sets/recipes.js, so frame 0 is already a full, lit set.
 // One acting word block per shot standing on the floor (30-55% of the frame height), one light, 3+ props, one air layer, a camera move.
 const DUR = 8;   // = data-duration in index.html

@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: a 34 s vertical Short, "Perfect coffee in 4 steps", composed for 1080 x 1920 (Shorts / Reels / TikTok).
 //  Copy it to film.js next to vertical.html (as index.html). World = the 1080 x 1920 frame, camera ~ [540, 960, 1.0-1.06].

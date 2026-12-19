@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: the 34 s vertical Short (1080 x 1920), VS proverb format: "Small steps beat one giant leap".
 //  Copy to the project root as film.js next to templates/vertical.html (as index.html). The 16:9 sample stays templates/film.js.

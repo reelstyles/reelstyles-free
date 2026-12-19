@@ -11,6 +11,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 
 ````html
 <!doctype html>
+<!-- Styled with ReelStyles (reelstyles.com) -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -44,6 +45,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 ### `templates/film-v.js`
 
 ````js
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: the 34 s VERTICAL (1080x1920) kinetic-type Short, VS proverb format: "Slow and steady wins the race".
 //  Copy it to the project root as film.js next to templates/vertical.html (as index.html). The 16:9 sample stays templates/film.js.

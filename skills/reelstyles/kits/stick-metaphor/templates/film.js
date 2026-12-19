@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // templates/film.js: the sample Short (each beat on the default lit stage, engine/look.js: a grade per beat, a camera move) (28 s, seven beats of 4 s). Shared by index.html (16:9) and vertical.html (9:16).
 // Edit the words in A / the opts below, reorder or swap beats, keep: total = sum of beat lengths = data-duration in the html.
 const A = { left: 'HARD WAY', right: 'SMART WAY' };

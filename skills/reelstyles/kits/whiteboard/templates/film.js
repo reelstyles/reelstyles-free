@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film.js: an 11 s whiteboard demo. Copy it to the project root next to index.html and replace the content.
 //  Pattern: register everything with times (write / draw / highlight / erase / magnet / caption), set the camera keys,

@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film.js: a 10 s scored mini story, "Pip and the small spark", in 16:9. Copy it next to index.html and swap the shots.
 //  Pattern per shot: a scene recipe (lit set, grade, depth, air) → halo → cast → say() text. say() is drawn in screen space after the shot.

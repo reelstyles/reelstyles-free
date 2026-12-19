@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 /* templates/film-v.js: the worked example of a 9:16 film (1080x1920) on the look layer. Copy to the kit root as film.js next to
    templates/vertical.html (as index.html); DUR = data-duration on #dk-stage. Change the story, keep the shape:
      PICS: one picture per 2 s (keys(0, 2.0, PICS)): a PLACE, a camera move (DKL.move + DKL.aimY: wide, feet at screen y 1560),

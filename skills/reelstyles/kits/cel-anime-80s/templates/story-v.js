@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/story-v.js: a 35 s 9:16 STORY film, "Lost in the Neon", driven by ONE shot list (engine/story.js, STORY.md).
 //  Copy to the kit root as film.js next to templates/story.html (as index.html). Edit SHOTS: one object per shot.

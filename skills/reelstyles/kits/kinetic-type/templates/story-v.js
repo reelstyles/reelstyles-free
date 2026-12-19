@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/story-v.js: a 36 s VERTICAL story film from ONE shot list (STORY.md). Copy it to the project root as film.js,
 //  templates/story.html as index.html and templates/timings.js as timings.js. Change the FILM, keep the engine.

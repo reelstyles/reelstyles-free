@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 //  templates/film-look.js: a 10 s 16:9 model of the look layer (grade turn, three scenes from sets/sets.js, one light each,
 //  depth layers, snow, a live story object with track('key'), 5 cuts with push + pan). Copy as film.js next to templates/index.html (data-duration 10).
 // look-test: "Why your phone dies in the cold", 10 s, 5 shots, no voice.

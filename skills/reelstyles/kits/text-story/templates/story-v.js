@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // story-v.js: the STORY PACK demo (36 s, 1080x1920): "Ben's first text". Copy with templates/story.html as index.html + film.js.
 // The whole film is the SHOT LIST below: one line of intent per shot, the engine (engine/story.js) does camera, cuts,
 // light, acting (characters/cast.js), places (sets/places.js) and word-level subtitles. STORY.md explains every field.

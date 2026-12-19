@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 /* templates/story-v.js: a 9:16 STORY film, driven by one SHOT LIST (STORY.md). Copy to the kit root as film.js next to
    templates/story.html (as index.html); data-duration = the sum of the shot durs (35 here). Change the story, keep the shape:
      CAST    who acts (characters/people.js: child, woman, man, elder; one fixed design each)

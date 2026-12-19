@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // templates/film.js: the sample film (about 25 s): four difficulty bands, one round each.
 // Edit: band order, items, prompts. Total = sum of beat lengths = data-duration in the html.
 const TOTAL = 4;

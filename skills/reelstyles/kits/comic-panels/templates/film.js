@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  film.js: a 15 s sample page. Panels (quads on a 1920 x 1080 page), one scene function per panel, a camera path that pushes
 //  into each panel until it fills the frame, an overlay for things that break the border, then a page turn to the end card.

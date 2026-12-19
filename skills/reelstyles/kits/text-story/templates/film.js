@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // film.js: the story. Edit this file only; the engine does layout, motion, the set, the light and the card.
 //  history  messages already on screen at t=0 (no animation), { from: 'them'|'me', text, time }
 //  events   in time order. A message: { at, from, text | photo: 'door'|'window'|fn(c, w, h, t), time }

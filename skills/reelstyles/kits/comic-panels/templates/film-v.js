@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: 34 s VERTICAL 9:16 sample (1080x1920), "Brains beat brawn". Seventeen 2-second panels, each its own full-frame
 //  picture (a new set, side, pose or framing every 2 s), six sets (street, roof, sky, pop, plant, dawn). Copy to film.js next to vertical.html (as index.html).

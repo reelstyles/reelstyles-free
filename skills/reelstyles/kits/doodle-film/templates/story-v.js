@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/story-v.js: a 35 s VERTICAL (1080x1920) STORY film from ONE shot list: "Where is Dot?"
 //  Copy it as film.js next to templates/story.html (as index.html). Read STORY.md first.

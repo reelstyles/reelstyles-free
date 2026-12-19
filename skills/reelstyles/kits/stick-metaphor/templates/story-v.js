@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/story-v.js: a 35 s 9:16 STORY film, "The Lantern", driven by ONE shot list (engine/story.js, STORY.md).
 //  Copy to the kit root as film.js next to templates/story.html (as index.html). Edit the SHOTS: one line of data per shot.

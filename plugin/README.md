@@ -12,6 +12,14 @@ The starter files are Markdown pages that hold the code in fenced blocks. The sk
 
 This plugin edition holds only text and JSON files. Its starter files are for 9:16 Shorts; for 16:9 your agent lays the same shots out wide. The helper engine code of each kit and the fonts are not included. The style guides name every helper function, so your agent writes the few it needs as small plain functions.
 
+## Install
+
+In Claude Code 2.1.275 or later:
+
+```
+/plugin install reelstyles-free --marketplace reelstyles/reelstyles-free
+```
+
 ## What you need
 
 Node.js 22 or newer, ffmpeg, and Chrome or Chromium. The setup skill checks them and asks before it installs anything.

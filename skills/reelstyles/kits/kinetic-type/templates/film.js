@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // Sample film for kinetic-type: 11 s. Five beats: title slam → poster stack → flash-word ticker → slot-machine swap → logo reveal.
 // Rules this file follows: one focal point per shot, every word keeps moving after it lands, text ≥ 28 px, shots tile 0..DUR.
 const DUR = 11;

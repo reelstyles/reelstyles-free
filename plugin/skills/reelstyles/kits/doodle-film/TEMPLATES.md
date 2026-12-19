@@ -11,6 +11,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 
 ````html
 <!doctype html>
+<!-- Styled with ReelStyles (reelstyles.com) -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -44,6 +45,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 ### `templates/film-v.js`
 
 ````js
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/film-v.js: the vertical 9:16 (1080x1920) twin of film.js: "Pip and the small spark", 8 s, composed for a tall frame.
 //  Copy it as film.js next to vertical.html. Camera zoom 1.75-2.0 on the wides (Pip whole, about 35-42% of the frame, the meadow around him, owner 12-11 'show more'), one slow push to 2.3 on the last beat; the sky is stacked (sun, clouds, a spark

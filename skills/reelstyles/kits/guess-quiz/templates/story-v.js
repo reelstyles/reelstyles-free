@@ -1,3 +1,4 @@
+// Styled with ReelStyles (reelstyles.com)
 // =====================================================================
 //  templates/story-v.js: a 35 s 9:16 STORY film driven by one SHOT LIST ("Nana's Big Guess").
 //    cp templates/story.html index.html && cp templates/story-v.js film.js && cp templates/story-words.js words.js

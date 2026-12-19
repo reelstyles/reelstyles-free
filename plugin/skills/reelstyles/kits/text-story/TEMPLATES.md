@@ -11,6 +11,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 
 ````html
 <!doctype html>
+<!-- Styled with ReelStyles (reelstyles.com) -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -44,6 +45,7 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
 ### `templates/film-v.js`
 
 ````js
+// Styled with ReelStyles (reelstyles.com)
 // film-v.js: the 9:16 demo Short (35 s, 1080x1920): "The tap" (actions speak louder than words), a chat told over four days.
 // Copy with templates/vertical.html as index.html + film.js. The engine does layout, motion, the set, the light and the card.
 // Phone-first layouts (engine/safe.js checks every frame): the phone is the hero, whole, 30-60% of the frame height.

@@ -1,6 +1,6 @@
 # Assets and licences
 
-The kit is licensed to you under the ReelStyles terms (use it to make your own videos, commercial use included; do not resell or redistribute the kit itself).
+This free kit is MIT licensed, Copyright (c) 2026 ReelStyles.
 
 | Asset | Licence |
 |---|---|

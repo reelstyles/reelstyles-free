@@ -138,6 +138,8 @@ const real = p => { try { return realpathSync(p); } catch { return p; } };
 if (process.argv[1] && real(resolve(process.argv[1])) === real(fileURLToPath(import.meta.url))) {
   const [cmd, ...rest] = process.argv.slice(2);
   const repo = fwd(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+  // the copy inside the setup skill (`npx skills add`) has no pack around it: pointers from there would lead nowhere
+  if (cmd === "wire" && !existsSync(`${repo}/skills/${NAME}/SKILL.md`)) { console.log("ReelStyles is already installed as a skill here: nothing to wire."); process.exit(0); }
   if (cmd === "wire") process.exit(wire(rest, { repo }));
   if (cmd === "selftest") {   // node setup/agents.mjs selftest: every agent writes only files with the right shape
     const { mkdtempSync, rmSync } = await import("node:fs"), { tmpdir } = await import("node:os");

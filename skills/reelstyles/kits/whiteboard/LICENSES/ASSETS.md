@@ -1,6 +1,6 @@
 # Licences and assets in the Whiteboard kit
 
-The kit is licensed to you under the ReelStyles terms: use it to make your own videos, commercial use included; do not resell or redistribute the kit itself. Third-party parts keep their own licences, below.
+This free kit is MIT licensed, Copyright (c) 2026 ReelStyles. Third-party parts keep their own licences, below.
 
 | File | Origin and licence |
 |---|---|

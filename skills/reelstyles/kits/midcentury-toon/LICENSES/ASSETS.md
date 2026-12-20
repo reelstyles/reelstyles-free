@@ -1,6 +1,6 @@
 # Licences in this kit
 
-The kit is licensed to you under the ReelStyles terms: use it to make your own videos, commercial use included; do not resell or redistribute the kit itself. Parts of the engine are derived from MIT-licensed open source; their notice must stay in every copy of those files.
+This free kit is MIT licensed, Copyright (c) 2026 ReelStyles. Parts of the engine are derived from MIT-licensed open source; their notice must stay in every copy of those files.
 
 | File | Origin / licence |
 |---|---|

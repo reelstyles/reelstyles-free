@@ -38,6 +38,14 @@ These hold in every kit. The kit's STYLE.md says how things look. This file says
 - Frame 0 is already a full, lit picture in motion, with at least half the detail of the rest of the film (measured `f0` 0.5 or more). No title card, no standing pose to open.
 - The last shot is the payoff, large and readable without a label, still moving until the end. No end card unless the user asks.
 
+## Motion
+
+- Write the time of every move into `shots.md` (start and end second, what moves, where it stops). "The coin lands" is a wish; "coin drops 2.3-2.6 s, bounces once, still at 3.0 s" can be built and checked.
+- One lead move at a time: the camera arrives, then the object acts, then the word appears. Overlap them by a few frames, never start all three together.
+- Everything that lands touches something: a contact shadow, one small rebound, then rest. A thing that stops dead in the air reads as a mistake.
+- Join two shots with something in the picture when the story allows it: a round thing becomes the next round thing, the camera goes through a door, window or eye, or something passes close to the lens. At most two or three times a film, a plain cut for the rest.
+- After the render, look at the frames where a move is fastest and where it lands, not only at evenly spaced stills. That is where cut-off words, doubled objects and sliding shadows hide.
+
 ## Text on screen
 
 - Two labels never overlap (`engine/safe.js` fails a frame where one covers more than 32% of the other).

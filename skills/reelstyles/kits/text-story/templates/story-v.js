@@ -60,7 +60,7 @@ const STORY = {
     { d: 1.6, set: 'porch', grade: 'night', hero: 'lia', size: 'wide', frame: 360, move: 'truck', amt2: 80, cut: 'hard', opts: { open: 1 }, sub: 'Lia runs out.',
       cast: [{ who: 'lia', x: -260, dir: 1, do: [[0, 'run', { to: -60 }], [0.8, 'idle']], face: 'laughing' }, { who: 'ben', x: 110, dir: -1, do: [[0, 'walk', { to: 60 }], [0.8, 'wave']], face: 'happy' }] },
     { d: 1.6, set: 'porch', grade: 'warm', hero: 'lia', size: 'full', frame: 'c', move: 'push', cut: 'match', opts: { open: 1 }, sub: 'Opa!', fgSide: -1,
-      cast: [{ who: 'lia', x: 40, dir: 1, do: 'hug', face: 'laughing' }, { who: 'ben', x: 200, dir: -1, do: 'hug', face: 'sad' }] },
+      cast: [{ who: 'lia', x: 40, dir: 1, do: 'hug', face: 'laughing' }, { who: 'ben', x: 200, dir: -1, do: 'hug', face: 'happy' }] },
     { d: 1.4, set: 'porch', opts: { open: 1, flip: true }, grade: 'warm', hero: 'ana', size: 'wide', frame: 'r', move: 'pull', cut: 'flash', sub: 'Happy tears.',
       cast: [{ who: 'ana', x: 260, dir: -1, do: [[0, 'idle'], [0.3, 'wave']], face: 'sad' }, { who: 'lia', x: -170, dir: 1, do: 'hold', face: 'laughing' }, { who: 'ben', x: -30, dir: -1, do: 'hold', face: 'laughing' }] },
     // ENDING BEAT: next day, the lesson goes the other way

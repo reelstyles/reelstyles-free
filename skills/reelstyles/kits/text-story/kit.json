@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -53,18 +53,18 @@
     },
     {
       "path": "STORY.md",
-      "bytes": 9931,
-      "sha256": "e3ed0f2b12b245ed47a53581345f4d2e6101ed9da0815b6dde1b0c7af523e430"
+      "bytes": 9978,
+      "sha256": "bf8de08771bfac793ce333011b786ae014b2e60d44d547c1be5b7dd64016ab10"
     },
     {
       "path": "STYLE.md",
-      "bytes": 9054,
-      "sha256": "34d6dace7f4403ed545f1e79ada3934487dc8a4ac8cf76282014a9c5045fd40a"
+      "bytes": 9056,
+      "sha256": "6ebe641ad110edec786fae3d0f34d9b0b0ec8499de7fa2285c335ee85380e2b9"
     },
     {
       "path": "characters/cast.js",
-      "bytes": 29976,
-      "sha256": "8d766aaea27e23c32bfa1122f1cd472861030d790ede97af5234c055ec6eccec"
+      "bytes": 40631,
+      "sha256": "96235e37cc6e443ca6c60ae41dc24d315351a0678274603f3e1ae2f3635cc923"
     },
     {
       "path": "engine/chat.js",
@@ -153,8 +153,8 @@
     },
     {
       "path": "templates/story-v.js",
-      "bytes": 10388,
-      "sha256": "23da72081cc83871f27ef550e5f6791222de9cc4cbd752dd4ccbd5c92775277b"
+      "bytes": 10390,
+      "sha256": "26b915835d367e80695a169c3db26625692868bfe5b1b9383c189eda2a462634"
     },
     {
       "path": "templates/story.html",
@@ -178,8 +178,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/vcheck.sh",

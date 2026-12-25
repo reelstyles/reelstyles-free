@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -67,8 +67,8 @@
     },
     {
       "path": "STYLE.md",
-      "bytes": 8683,
-      "sha256": "5305c5a4d356709d1c6b4b32223d1d1e13a4f4dcec5bab6d296444722a7d4ac7"
+      "bytes": 8684,
+      "sha256": "3c1cecf4929a72f916474e65e2e60631389d60cc7f845bd70d1b86397c20556e"
     },
     {
       "path": "characters/icons.js",
@@ -77,8 +77,8 @@
     },
     {
       "path": "characters/presenter.js",
-      "bytes": 18416,
-      "sha256": "b6e0cb61631cbf6478e5acf0156dc7421d53e5705b3da8959e06138453f3e224"
+      "bytes": 23131,
+      "sha256": "796e210fd194f5b297a1064ac3db397f9588b6bb405af34f1866b3dca55fa311"
     },
     {
       "path": "engine/look.js",
@@ -167,8 +167,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/vcheck.sh",

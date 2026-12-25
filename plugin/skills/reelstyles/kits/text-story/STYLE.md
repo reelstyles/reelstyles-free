@@ -5,7 +5,7 @@ Write the helper you need, write out the starter files from TEMPLATES.md, render
 
 **Story films with a cast** (characters acting, 7 places, camera moves, cuts, word-level subtitles, 30-60 s): read `STORY.md` (STORY PACK: `templates/story.html` + `templates/story-v.js`).
 
-Shared rules: `../FILM.md`, `../REVIEW.md`. Renderer: `hyperframes@0.8.96`. A frame is a pure function of film time `t` (`hash()`, `mulberry32`, never `Math.random`/`Date`).
+Shared rules: `../FILM.md`, `../REVIEW.md`. Renderer: `hyperframes@0.10.46`. A frame is a pure function of film time `t` (`hash()`, `mulberry32`, never `Math.random`/`Date`).
 
 ## Look
 A story told only through a conversation. The phone is a **lit object in a real place** (a desk at night, a kitchen, a bedside table): it stands on a surface, its screen shows the live chat and throws light on the table.
@@ -69,7 +69,7 @@ Twist cards <= 2 s each (a 4 s card is the same picture on three 1-s stills: spl
 - `templates/index.html` (16:9) + `templates/film.js` (the starter, "Juno and the studio door"), or `templates/vertical.html` + `templates/film-v.js` (9:16), copied as `index.html` + `film.js` to the folder root next to `engine/`, `sets/`, `fonts/`, `tools/`.
   Load order: gsap, `engine/runtime.js`, `engine/safe.js`, `engine/look.js`, `sets/props.js`, `sets/scenes.js`, `engine/chat.js`, `film.js`.
 - `look-test/h/`: proof film "The cat" (desk, kitchen, desk close, bedside, card).
-- Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`.
+- Stills: `npx -y hyperframes@0.10.46 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`.
 - **Render**: `bash tools/render.sh out.mp4` in the foreground: lint, `tools/layout-check.mjs` (engine/safe.js rules every 0.25 s: phone whole and >= 25% of the height in 9:16, labels in x 108-918, framing; the chat column and captions never over the phone), render, then `tools/vcheck.sh` in 9:16 (holds, a new picture every 2 s, moving frame 0, layout). 9:16:
   `bash tools/vcheck.sh out.mp4` must print `vcheck: pass` (about 6 s of wall time per film second with 3 workers). `tools/holdcheck.mjs` stays for 16:9 hold checks by hand.
 - Contact sheet: `ffmpeg -i out.mp4 -vf fps=1,scale=180:320,tile=9x4 -frames:v 1 sheet.jpg`, look at it: phone big, labels readable, >= 5 places.

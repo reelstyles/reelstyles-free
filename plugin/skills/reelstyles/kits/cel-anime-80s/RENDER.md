@@ -5,7 +5,7 @@ Write the helper you need, write out the starter files from TEMPLATES.md, render
 
 ## 0. Requirements (once)
 
-Node.js >= 22, ffmpeg on the PATH. Chrome is downloaded by HyperFrames on first use. Everything runs via `npx -y hyperframes@0.8.96 <cmd>`. Internet is needed the first time (npm, Chrome, gsap from jsDelivr); afterwards nothing is uploaded.
+Node.js >= 22.19, ffmpeg on the PATH. Chrome is downloaded by HyperFrames on first use. Everything runs via `npx -y hyperframes@0.10.46 <cmd>`. Internet is needed the first time (npm, Chrome, gsap from jsDelivr); afterwards nothing is uploaded.
 
 ## 1. Set up
 
@@ -19,8 +19,8 @@ Edit `film.js`: register shots with `shot(t0, t1, draw, cam)` so they tile 0..DU
 ## 2. Look before you render
 
 ```sh
-npx -y hyperframes@0.8.96 lint .          # must be 0 errors
-npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,8 --no-end -o snapshots
+npx -y hyperframes@0.10.46 lint .          # must be 0 errors
+npx -y hyperframes@0.10.46 snapshot . --at 1,3,5,8 --no-end -o snapshots
 ```
 
 Open the PNGs and `snapshots/contact-sheet.jpg`, check against `RUBRIC.md`, and plan at least 2 rounds. (A "--describe" note about a missing description service is harmless.)
@@ -28,7 +28,7 @@ Open the PNGs and `snapshots/contact-sheet.jpg`, check against `RUBRIC.md`, and 
 ## 3. Render
 
 ```sh
-nice -n 19 npx -y hyperframes@0.8.96 render . -o out.mp4 --quality standard --workers 2
+nice -n 19 npx -y hyperframes@0.10.46 render . -o out.mp4 --quality standard --workers 2
 ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4
 ffmpeg -loglevel error -y -i out.mp4 -vf "fps=1/2,scale=480:-1,tile=4x3" -frames:v 1 sheet.jpg
 ```
@@ -56,7 +56,7 @@ Add a clip inside the root element of `index.html`: `<audio id="mix" class="clip
 
 ## Troubleshooting
 
-- Blank frames: `npx -y hyperframes@0.8.96 validate .` shows console errors.
+- Blank frames: `npx -y hyperframes@0.10.46 validate .` shows console errors.
 - Serif text: the `fonts/` folder is missing next to `index.html`.
 - Frames differ between renders: something uses `Math.random`/`Date`.
 - Too bright / pink bloom: lower the alphas in `engine/post.js` (bloom) or darken the offending plate.
@@ -67,9 +67,9 @@ Compose it for 9:16 (see the Vertical section of `STYLE.md`); never render the 1
 
 ```sh
 # index.html and film.js: the 9:16 starters from TEMPLATES.md
-npx -y hyperframes@0.8.96 lint .          # must be 0 errors
-npx -y hyperframes@0.8.96 snapshot . --at 0.5,2.8,4,5.2,6.5,7.8 --no-end -o snapshots
-nice -n 19 npx -y hyperframes@0.8.96 render . -o out.mp4 --quality standard --workers 2
+npx -y hyperframes@0.10.46 lint .          # must be 0 errors
+npx -y hyperframes@0.10.46 snapshot . --at 0.5,2.8,4,5.2,6.5,7.8 --no-end -o snapshots
+nice -n 19 npx -y hyperframes@0.10.46 render . -o out.mp4 --quality standard --workers 2
 ffprobe -v error -show_entries stream=width,height -of csv=p=0 out.mp4        # must print 1080,1920
 ffmpeg -i out.mp4 -vf "freezedetect=n=-35dB:d=0.6" -an -f null - 2>&1 | grep -E "freeze_(start|duration)"
 bash tools/vcheck.sh out.mp4                  # must print "vcheck: pass": holds, same-picture seconds, hook, layout (labels, hero size, edges) with times

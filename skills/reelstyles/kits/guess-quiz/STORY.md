@@ -19,7 +19,7 @@ Works with any coding agent (Claude Code, Codex, Cursor, others). Plain files, p
 4. **Write the voice script** from the shot list (one short line per shot, 8-16 words a sentence). Make the voice (step 6), get its word timings and turn them into `words.js`. Without a voice yet, keep `templates/story-words.js` and edit the phrases and times by hand.
 5. **Look, then render:**
    ```sh
-   npx -y hyperframes@0.8.96 snapshot . --at 0.5,3,6,9,12,15,18,21,24,27,30 -o snapshots   # look at every still
+   npx -y hyperframes@0.10.46 snapshot . --at 0.5,3,6,9,12,15,18,21,24,27,30 -o snapshots   # look at every still
    bash tools/render.sh                                                                         # lint, layout check, render, vcheck
    ```
    `tools/render.sh` stops with the time and the fix of every problem (a hero cut by an edge, a label over a face, too many close-ups). Fix `film.js` and run it again.
@@ -149,7 +149,7 @@ One-line calls for your own code: `camShot(size, { x, y, h }, { sx })` gives the
 `words.js` holds `WORDS = [{ word, start, end }]` (seconds). The film shows up to 3 words (about 14 letters) at a time in the band above the heads (y 440, 76 px, wraps never, shrinks to fit 800 px), the spoken word on the yellow plate with a pop. Make it from your voice's timings:
 
 ```sh
-npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json > timings.json   # or Whisper / ElevenLabs "with timestamps"
+npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json > timings.json   # or Whisper / ElevenLabs "with timestamps"
 node tools/words.mjs timings.json > words.js
 ```
 

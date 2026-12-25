@@ -15,7 +15,7 @@ The look stays the kit's own (`STYLE.md`): marker ink that boils, broad-marker f
    - `size`, a camera `move`, the `cut` it comes in with, and the line said (`sub`)
 3. **Check the list** before you build. Every shot names a set, an action, a feeling and a move. Wides carry the film, at most 2-3 short close-ups. Every 2 s brings a new picture. You use 4+ places, 3+ feelings, 4+ moves and 3+ cut types. No two neighbouring shots have the same set, size and move.
 4. **Build:** `cp templates/story.html index.html` and `cp templates/story-v.js film.js`, then edit the shot list. `DUR` in `film.js` must equal `data-duration` in `index.html` (and on every `<audio>` clip).
-5. **Look at stills**, then render. Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,5,9,13 -o snapshots`, then open the PNGs. Render with `bash tools/render.sh`. It runs the layout check first, then renders, then runs `tools/vcheck.sh`. Fix every line it prints, then render again.
+5. **Look at stills**, then render. Stills: `npx -y hyperframes@0.10.46 snapshot . --at 1,5,9,13 -o snapshots`, then open the PNGs. Render with `bash tools/render.sh`. It runs the layout check first, then renders, then runs `tools/vcheck.sh`. Fix every line it prints, then render again.
 6. **Sound** (below), then a last render.
 
 ## The shot list
@@ -135,7 +135,7 @@ Framing rule (owner 12-11): the main character is at most 45% of the frame heigh
 The words sit in the caption band (y 285-505, x 108-918) in one fixed place, above every head. Each word is written by the floating marker as it is spoken (full dark ink, never grey), the active word gets a highlighter swipe, and a magnet pins the note. A page holds at most 2 lines and changes at a pause, at the end of a sentence or at a cut.
 
 - **No voice yet:** each shot's `sub` is spread over the shot.
-- **With a voice:** get word timings (`npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json`, Whisper, or ElevenLabs alignment). Save them as `audio/words.js`, containing `window.WORDS = [{ "word": "Lily's", "start": 0.08, "end": 0.42 }, ...]`. Then uncomment its `<script>` line in `index.html`. Time the shots (`len`) to the voice.
+- **With a voice:** get word timings (`npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json`, Whisper, or ElevenLabs alignment). Save them as `audio/words.js`, containing `window.WORDS = [{ "word": "Lily's", "start": 0.08, "end": 0.42 }, ...]`. Then uncomment its `<script>` line in `index.html`. Time the shots (`len`) to the voice.
 
 ## Sound
 
@@ -147,7 +147,7 @@ The words sit in the caption band (y 285-505, x 108-918) in one fixed place, abo
 <audio id="sfx" class="clip" data-start="0" data-duration="35" data-track-index="2" src="audio/sfx.wav" data-volume="0.6"></audio>
 ```
 
-- **Voice:** use local Kokoro (`npx -y hyperframes@0.8.96 tts script.txt -o audio/voice.wav -v af_heart`), or an ElevenLabs file the user makes in their own account. Never ask for an API key.
+- **Voice:** use local Kokoro (`npx -y hyperframes@0.10.46 tts script.txt -o audio/voice.wav -v af_heart`), or an ElevenLabs file the user makes in their own account. Never ask for an API key.
 - **Sound effects:** use `node ../../tools/sfx.mjs cues.json audio/sfx.wav --length 35` (see `../RENDER.md` section 4). Use one cue per visible event: a `whoosh` on each whip or smash, a `pop` on each card, a `thud` on a fall, a `riser` into the payoff, a `chime` on the win. Keep it to 1 cue a second under the voice. The marker drawing has its own foley: `node tools/foley.mjs film.js audio/foley.wav` (the strokes, the pen).
 - **Music:** only tracks you hold a licence for. Keep it 18-22 LU under the voice. Mix it the way `../RENDER.md` section 4 shows.
 

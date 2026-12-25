@@ -8,7 +8,9 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 o=${1:-out.mp4}; o=${o%.mp4}; v=$(grep -ho 'hyperframes@[0-9.]*' "$(dirname "$0")/../kit.json" RENDER.md 2>/dev/null | head -1 | cut -d@ -f2)   # head -1: -m1 still printed every match on the line (11-11)
-HF=${HF:-npx -y hyperframes@${v:-0.8.96}}
+# HyperFrames 0.10 stops a page that is busy for 45 s. 3D kits need longer to build on a computer without a graphics card (claymation, 12-24).
+export PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS=${PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS:-600000} PRODUCER_PLAYER_READY_TIMEOUT_MS=${PRODUCER_PLAYER_READY_TIMEOUT_MS:-300000}
+HF=${HF:-npx -y hyperframes@${v:-0.10.46}}
 [ -f index.html ] && [ -f film.js ] || { echo "render: no index.html + film.js here (RENDER.md step 1 copies them from templates/)"; exit 1; }
 # a kit whose score is built by tools/score.sh (doodle-film) ships without the .wav in the free plugin (directory accepts no audio files, 11-13): build it once
 [ -f tools/score.sh ] && [ ! -s audio/score.wav ] && { bash tools/score.sh || { echo "render: tools/score.sh failed (it needs ffmpeg)"; exit 1; }; }

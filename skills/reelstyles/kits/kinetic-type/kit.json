@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -158,13 +158,13 @@
     },
     {
       "path": "STORY.md",
-      "bytes": 10024,
-      "sha256": "d32eacad88a38aea2418f0d5c3884df7c900ccd92a60792c36711d70fc78dbc1"
+      "bytes": 10025,
+      "sha256": "bfc618d0e2f840e6e9e7dbb429befb27bce5271efccbdba45095b661bb3d7fd5"
     },
     {
       "path": "STYLE.md",
-      "bytes": 6155,
-      "sha256": "a651dbb0301281e4aa7525547a7aeffbebb4e70404242113718d4acb04f0862b"
+      "bytes": 6156,
+      "sha256": "07488f80fceea3355a1db8a62b659b51f7aa431008499a2850e522e960cf558e"
     },
     {
       "path": "templates/film-look.js",
@@ -223,8 +223,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/timings.mjs",

@@ -26,16 +26,16 @@
 //  figOps(D, P, E, o) builds the marker ops of one pose (pure function of time): poseBox(...) measures a pose for the camera.
 // =====================================================================
 const DESIGNS = {
-  max: { name: 'Max', legU: 190, legL: 178, hipW: 34, legW: 44, shX: 70, shY: -600, armU: 130, armL: 122, sleeve: 40, fore: 15, handR: 21,
-    headR: 88, neck: 135, top: 112, bodyTop: 78, bodyMid: 86, bodyBot: 66, shirt: '#177f8c', pants: '#2c3a52', skin: '#fbf7ef', hair: '#20242b', hairStyle: 'cap', seed: 1 },
-  lily: { name: 'Lily', legU: 112, legL: 104, hipW: 24, legW: 34, shX: 48, shY: -372, armU: 92, armL: 86, sleeve: 32, fore: 13, handR: 18,
-    headR: 84, neck: 118, top: 104, bodyTop: 56, bodyMid: 62, bodyBot: 54, shirt: '#e0a63a', pants: '#2c3a52', shorts: true, skin: '#fbf7ef', hair: '#8a3d22',
+  max: { name: 'Max', legU: 190, legL: 178, hipW: 34, legW: 44, shX: 70, shY: -600, armU: 130, armL: 122, sleeve: 40, fore: 32, handR: 21,
+    headR: 88, neck: 135, top: 112, bodyTop: 78, bodyMid: 86, bodyBot: 66, shirt: '#177f8c', pants: '#2c3a52', skin: '#f0bd94', skinD: '#c98663', shoe: '#8a4b32', hairL: '#5b6780', hair: '#20242b', hairStyle: 'cap', seed: 1 },
+  lily: { name: 'Lily', legU: 112, legL: 104, hipW: 24, legW: 34, shX: 48, shY: -372, armU: 92, armL: 86, sleeve: 32, fore: 25, handR: 18,
+    headR: 84, neck: 118, top: 104, bodyTop: 56, bodyMid: 62, bodyBot: 54, shirt: '#e0a63a', pants: '#2c3a52', shorts: true, skin: '#f6c9a4', skinD: '#d08e68', shoe: '#c8553d', hairL: '#c9774a', hair: '#8a3d22',
     hairStyle: 'pigtails', blush: true, stripe: true, seed: 2 },
-  nora: { name: 'Nora', legU: 180, legL: 170, hipW: 26, legW: 26, shX: 62, shY: -566, armU: 124, armL: 116, sleeve: 34, fore: 14, handR: 19,
-    headR: 82, neck: 128, top: 100, bodyTop: 64, bodyMid: 70, bodyBot: 58, shirt: '#c8553d', dress: 150, hem: 118, pants: '#20242b', skin: '#fbf7ef', hair: '#4a2a1c',
+  nora: { name: 'Nora', legU: 180, legL: 170, hipW: 26, legW: 32, shX: 62, shY: -566, armU: 124, armL: 116, sleeve: 34, fore: 26, handR: 19,
+    headR: 82, neck: 128, top: 100, bodyTop: 64, bodyMid: 70, bodyBot: 58, shirt: '#c8553d', dress: 150, hem: 118, pants: '#4a4660', skin: '#d99c72', skinD: '#a86444', shoe: '#2c3a52', hairL: '#8c5a3e', hair: '#4a2a1c',
     hairStyle: 'pony', lashes: true, seed: 3 },
-  gus: { name: 'Gus', legU: 174, legL: 164, hipW: 32, legW: 40, shX: 68, shY: -548, armU: 122, armL: 116, sleeve: 40, fore: 15, handR: 20,
-    headR: 84, neck: 128, top: 92, bodyTop: 76, bodyMid: 84, bodyBot: 70, shirt: '#7f8f52', pants: '#5b4636', skin: '#fbf3e6', hair: '#f1eee6',
+  gus: { name: 'Gus', legU: 174, legL: 164, hipW: 32, legW: 40, shX: 68, shY: -548, armU: 122, armL: 116, sleeve: 40, fore: 32, handR: 20,
+    headR: 84, neck: 128, top: 92, bodyTop: 76, bodyMid: 84, bodyBot: 70, shirt: '#7f8f52', pants: '#5b4636', skin: '#eebf9c', skinD: '#c48a68', shoe: '#5a3a28', hairL: '#ffffff', hair: '#e9e6de',
     hairStyle: 'bald', glasses: true, moustache: true, buttons: true, lean: 0.08, head: 0.06, seed: 4 },
 };
 const WHO = { child: 'lily', kid: 'lily', woman: 'nora', mum: 'nora', man: 'max', elder: 'gus', grandpa: 'gus' };
@@ -122,6 +122,20 @@ function ik2(s0, T, a, b) {   // 2-bone arm: shoulder → elbow → hand reachin
   const f = Math.atan2(s0[0] + Math.sin(th) * d - e[0], s0[1] + Math.cos(th) * d - e[1]);
   return [Math.atan2(e[0] - s0[0], e[1] - s0[1]), f];
 }
+// a sleeve, a trouser leg or a bare arm: one ink line round it, the marker colour inside, a second darker marker pass on the shade side
+function tube(ops, pts, w0, w1, col, dark) {
+  ops.push({ pts, w: w0 + 11, col: PAL.ink }); ops.push({ pts, w: w0, col });
+  const n = pts.length - 1, a = pts[0], b = pts[n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, s = nx < 0 ? 1 : -1;
+  ops.push({ pts: pts.map((p) => [p[0] + nx * s * w0 * 0.27, p[1] + ny * s * w0 * 0.27]), w: w0 * 0.36, col: dark, soft: true });
+}
+const DARK = 'rgba(30,28,70,0.24)';
+// a mitten hand that turns with the forearm, thumb up; `grip` closes it round what it holds
+function handOps(ops, D, e, h, grip) {
+  const a = Math.atan2(h[1] - e[1], h[0] - e[0]), r = D.handR, c = Math.cos(a), s = Math.sin(a), q = (x, y) => [h[0] + (x * c - y * s) * r, h[1] + (x * s + y * c) * r], sd = c >= 0 ? -1 : 1;
+  ops.push({ pts: [q(-0.1, sd * 0.5), q(0.5, sd * 1.25), q(1.0, sd * 1.2), q(0.85, sd * 0.55)], w: 6, col: PAL.ink, fill: D.skin });
+  ops.push({ pts: (grip ? [[-0.6, -0.75], [0.6, -0.95], [1.15, -0.4], [1.15, 0.45], [0.6, 0.95], [-0.6, 0.75], [-0.6, -0.75]] : [[-0.7, -0.7], [0.6, -0.9], [1.6, -0.62], [1.95, -0.05], [1.6, 0.6], [0.6, 0.9], [-0.7, 0.7], [-0.7, -0.7]]).map(([x, y]) => q(x, y)), w: 6.5, col: PAL.ink, fill: D.skin });
+  if (!grip) for (const k of [-0.22, 0.2]) ops.push({ pts: [q(1.0, k), q(1.6, k * 1.1)], w: 3.5, col: PAL.ink });
+}
 function figOps(D, P, E, o = {}) {
   const ops = [], INK = PAL.ink, k = (D.legU + D.legL) / 368, f = D.headR / 88, t = o.t || 0;
   const hipStand = -(D.legU + D.legL - 8);
@@ -133,11 +147,11 @@ function figOps(D, P, E, o = {}) {
   const leg = (side, [h, kk]) => limb(hipP(side), h * side, D.legU, h * side - kk, D.legL);
   // shadow (flat, not rotated by a fall), legs
   ops.push({ pts: ellipsePts(P.tip ? -dHeight(D) * 0.45 * Math.min(1, Math.abs(P.tip)) : 0, 4, 150 * k * (1 + Math.abs(P.tip || 0) * 1.6), 22 * k, 20), w: 0, fill: 'rgba(32,36,43,0.32)', flat: true });
-  const shoe = (q) => ops.push({ pts: ellipsePts(q[0] + 16 * k, q[1] - 8 * k, (D.dress ? 30 : 40) * k, (D.dress ? 15 : 19) * k, 16), w: 8, col: INK, fill: INK });
+  const shoe = (q) => { const z = (D.dress ? 0.8 : 1) * k, x = q[0], y = q[1]; ops.push({ pts: [[x - 22 * z, y - 30 * z], [x + 18 * z, y - 30 * z], [x + 34 * z, y - 18 * z], [x + 58 * z, y - 10 * z], [x + 62 * z, y + 4 * z], [x - 26 * z, y + 4 * z], [x - 22 * z, y - 30 * z]], w: 8, col: INK, fill: D.shoe }); ops.push({ pts: [[x - 24 * z, y + 2 * z], [x + 60 * z, y + 2 * z]], w: 6, col: '#f3f1ea' }); ops.push({ pts: [[x - 27 * z, y + 8 * z], [x + 63 * z, y + 8 * z]], w: 6, col: INK }); };
   for (const side of [-1, 1]) {
     const L = leg(side, side < 0 ? P.ll : P.rl);
-    if (D.shorts) { ops.push({ pts: [L[1], L[2]], w: D.legW * 0.62 + 9, col: INK }); ops.push({ pts: [L[1], L[2]], w: D.legW * 0.62, col: D.skin }); ops.push({ pts: [[L[2][0], L[2][1] - 34 * k], L[2]], w: D.legW * 0.62, col: '#f3f1ea' }); ops.push({ pts: [L[0], L[1]], w: D.legW, col: D.pants }); }
-    else ops.push({ pts: L, w: D.legW, col: D.pants });
+    if (D.shorts) { ops.push({ pts: [L[1], L[2]], w: D.legW * 0.62 + 9, col: INK }); ops.push({ pts: [L[1], L[2]], w: D.legW * 0.62, col: D.skin }); ops.push({ pts: [[L[2][0], L[2][1] - 34 * k], L[2]], w: D.legW * 0.62, col: '#f3f1ea' }); tube(ops, [L[0], L[1]], D.legW, D.legW, D.pants, DARK); }
+    else tube(ops, L, D.legW, D.legW, D.pants, DARK);
     shoe(L[2]);
   }
   // back arm (behind the body), resolved FK angles or IK to a target, eased between the two specs
@@ -151,7 +165,7 @@ function figOps(D, P, E, o = {}) {
     else [u, fa] = ang(armSpec(P, key));
     return limb(s0, u, D.armU, fa, D.armL);
   };
-  const drawArm = (A) => { ops.push({ pts: [A[0], A[1]], w: D.sleeve, col: D.shirt }); ops.push({ pts: [A[1], A[2]], w: D.fore, col: INK }); ops.push({ pts: ellipsePts(A[2][0], A[2][1], D.handR, D.handR, 14), w: 7, col: INK, fill: D.skin }); };
+  const drawArm = (A) => armOps(ops, D, A, false);
   const NECK = R([0, D.shY - 18]), HC = rot(R([0, D.shY - D.neck]), NECK, (P.head || 0) * 0.6 + (D.head || 0)), hr = D.headR, hA = (P.head || 0) * 0.6 + (D.head || 0) + lean * 0.3;
   const hp = (x, y) => rot([HC[0] + x * f, HC[1] + y * f], HC, hA);
   const la = armPts(-1), ra = armPts(1);
@@ -161,13 +175,16 @@ function figOps(D, P, E, o = {}) {
   const body = D.dress ? [[-D.bodyTop, top], [D.bodyTop, top], [D.bodyMid, mid], [D.bodyBot - 4, wst - 40], [D.hem, hipStand + D.dress], [-D.hem, hipStand + D.dress], [-D.bodyBot + 4, wst - 40], [-D.bodyMid, mid], [-D.bodyTop, top]]
     : [[-D.bodyTop, top], [D.bodyTop, top], [D.bodyMid, mid], [D.bodyBot, wst], [-D.bodyBot, wst], [-D.bodyMid, mid], [-D.bodyTop, top]];
   ops.push({ pts: body.map(R), w: 10, col: INK, fill: D.shirt });
-  ops.push({ pts: [[-26 * f, top], [0, top + 40 * f], [26 * f, top]].map(R), w: 8, col: INK });
+  for (let i = 0; i < 6; i++) { const y = lerp(mid - 20, wst - 24, i / 5), w = lerp(D.bodyMid, D.bodyBot, i / 5); ops.push({ pts: [[-w + 7, y], [-w + 44 - i * 2, y - 26]].map(R), w: 7, col: DARK, soft: true }); }   // shade hatched with the same marker
+  ops.push({ pts: [[-46 * f, top + 10], [0, top + 34 * f], [48 * f, top + 8]].map(R), w: 26, col: DARK, soft: true });   // the head's shadow on the chest
+  if (D.dress) for (const q of [-0.55, 0.05, 0.6]) ops.push({ pts: [[D.bodyBot * q, wst - 10], [D.hem * q * 0.95, hipStand + D.dress - 18]].map(R), w: 5, col: 'rgba(60,14,20,0.5)' });
+  ops.push({ pts: [[-26 * f, top], [0, top + 40 * f], [26 * f, top]].map(R), w: 8, col: INK, fill: D.skinD });
   if (D.dress) ops.push({ pts: [[-D.bodyBot + 2, wst - 40], [D.bodyBot - 2, wst - 40]].map(R), w: 12, col: '#8e2f22' });
   else ops.push({ pts: [[-D.bodyBot + 2, wst - 14], [D.bodyBot - 2, wst - 14]].map(R), w: 14, col: D.pants });
   if (D.stripe) ops.push({ pts: [[-D.bodyMid + 6, mid + 34], [D.bodyMid - 6, mid + 34]].map(R), w: 12, col: '#fbf7ef' });
   if (D.buttons) { ops.push({ pts: [[8, top + 40], [10, wst - 20]].map(R), w: 5, col: INK }); for (let i = 0; i < 3; i++) { const b = R([22, top + 70 + i * 50]); ops.push({ pts: ellipsePts(b[0], b[1], 6, 6, 8), w: 3, col: INK, fill: '#e8dcc2' }); } }
   // head: neck, hair behind, face circle, hair in front, features
-  ops.push({ pts: [NECK, R([0, D.shY - 60])], w: 26 * f, col: INK });
+  ops.push({ pts: [NECK, R([0, D.shY - 60])], w: 44 * f, col: INK }); ops.push({ pts: [NECK, R([0, D.shY - 60])], w: 34 * f, col: D.skinD });
   const sw = clamp(-(o.vel || 0) / 700, -0.6, 0.6) + 0.07 * Math.sin(t * 2.3 + D.seed) + lean * 0.8;   // ponytail swing: lags the motion (follow-through)
   if (D.hairStyle === 'pony' && !o.back) {
     const B = hp(-70, -64), p1 = rot([B[0] - 40 * f, B[1] + 50 * f], B, sw * 0.6), p2 = rot([B[0] - 60 * f, B[1] + 140 * f], B, sw * 1.2), p3 = rot([B[0] - 44 * f, B[1] + 196 * f], B, sw * 1.6);
@@ -177,7 +194,10 @@ function figOps(D, P, E, o = {}) {
   if (D.hairStyle === 'pigtails') for (const [x, y, r] of [[-104, 6, 40], [86, 18, 24]]) {
     const c = hp(x, y + 6 * Math.sin(t * 2.6 + x)); ops.push({ pts: ellipsePts(c[0], c[1], r * f, r * 1.2 * f, 14), w: 8, col: INK, fill: D.hair });
   }
-  ops.push({ pts: ellipsePts(HC[0], HC[1], hr, hr * 1.02, 30), w: 10, col: INK, fill: o.back && D.hairStyle !== 'bald' ? D.hair : D.skin });
+  const skull = Array.from({ length: 33 }, (_, i) => { const a = i / 32 * TAU, y = Math.sin(a), jaw = y > 0 ? 1 - 0.2 * y ** 2.2 : 1; return hp(Math.cos(a) * 88 * jaw + (y > 0.2 ? 7 * y : 0), y * (y > 0 ? 98 : 90)); });   // cheeks and a chin, a little forward
+  if (!o.back) { const c = hp(-84, 14); ops.push({ pts: ellipsePts(c[0], c[1], 16 * f, 22 * f, 14), w: 8, col: INK, fill: D.skin }); }
+  ops.push({ pts: skull, w: 10, col: INK, fill: o.back && D.hairStyle !== 'bald' ? D.hair : D.skin });
+  if (!o.back) { ops.push({ pts: [hp(-74, 18), hp(-62, 54), hp(-34, 80)], w: 17 * f, col: 'rgba(178,88,64,0.26)', soft: true }); ops.push({ pts: [hp(-56, -30), hp(10, -30), hp(74, -34)], w: 18 * f, col: 'rgba(150,70,60,0.2)', soft: true }); }
   const cap = [hp(-90, -8), hp(-84, -58), hp(-50, -96), hp(0, -108), hp(48, -100), hp(84, -66), hp(92, -24), hp(60, -46), hp(18, -40), hp(-30, -52), hp(-62, -30), hp(-90, -8)];
   if (D.hairStyle === 'cap' || D.hairStyle === 'pigtails') ops.push({ pts: cap, w: 8, col: INK, fill: D.hair });
   if (D.hairStyle === 'cap') ops.push({ pts: [hp(10, -104), hp(30, -142), hp(46, -104)], w: 9, col: INK });
@@ -188,6 +208,7 @@ function figOps(D, P, E, o = {}) {
     ops.push({ pts: [hp(-30, -92), hp(0, -104), hp(26, -96)], w: 5, col: '#8a8a86' });
     ops.push({ pts: ellipsePts(hp(-30, -66)[0], hp(-30, -66)[1], 18 * f, 8 * f, 10), w: 0, fill: 'rgba(255,255,255,0.7)', flat2: true });
   }
+  if (D.hairStyle !== 'bald') for (const [a, b, c] of [[[-58, -62], [-34, -84], [-2, -92]], [[-34, -62], [-8, -76], [24, -80]]]) ops.push({ pts: [hp(...a), hp(...b), hp(...c)], w: 7 * f, col: D.hairL, soft: true });
   if (o.back) {   // seen from behind: no face, an ear
     const ear = hp(84, 12); ops.push({ pts: ellipsePts(ear[0], ear[1], 14 * f, 22 * f, 12), w: 6, col: INK, fill: D.skin });
     return finish(ops, P, D, HC, hr, ra, la, o);
@@ -199,17 +220,21 @@ function figOps(D, P, E, o = {}) {
     const c = eye(side);
     if (E.shut === 'hat' || (E.shut === 'arc')) ops.push({ pts: E.shut === 'hat' ? [[c[0] - 13 * f, c[1] + 5 * f], [c[0], c[1] - 9 * f], [c[0] + 13 * f, c[1] + 5 * f]] : [[c[0] - 13 * f, c[1] - 2 * f], [c[0], c[1] + 7 * f], [c[0] + 13 * f, c[1] - 2 * f]], w: 7, col: INK });
     else if (blink) ops.push({ pts: [[c[0] - 11 * f, c[1] + 2], [c[0] + 11 * f, c[1] + 2]], w: 7, col: INK });
-    else if (E.big) { ops.push({ pts: ellipsePts(c[0], c[1], 17 * f, 21 * f, 16), w: 6, col: INK, fill: '#fff' }); const pr = E.tiny ? 5 : 8; ops.push({ pts: ellipsePts(c[0] + 3 * f, c[1] + 2 * f, pr * f, (pr + 1) * f, 10), w: 4, col: INK, fill: INK }); }
-    else ops.push({ pts: ellipsePts(c[0], c[1], 8.5 * f, 12 * E.eye * f, 12), w: 4, col: INK, fill: INK });
+    else {   // white, iris, pupil and a catch light; feelings change the size, the lid and where the pupil sits
+      const rx = (E.big ? 20 : 17) * f, ry = (E.big ? 25 : 21) * f * (E.big ? 1 : clamp(E.eye, 0.8, 1)), pr = (E.tiny ? 5.5 : 10) * f, px = c[0] + 4 * f, py = c[1] + (E.tears ? 5 : 1) * f;
+      ops.push({ pts: ellipsePts(c[0], c[1], rx, ry, 18), w: 5.5, col: INK, fill: '#fffdf8' }); ops.push({ pts: ellipsePts(px, py, pr, pr * 1.15, 14), w: 0, fill: INK, flat2: true }); ops.push({ pts: ellipsePts(px + pr * 0.35, py - pr * 0.45, pr * 0.34, pr * 0.34, 8), w: 0, fill: '#fff', flat2: true });
+      if (!E.big) ops.push({ pts: [[c[0] - rx * 1.02, c[1] - ry * 0.5], [c[0], c[1] - ry * 1.02], [c[0] + rx * 1.02, c[1] - ry * 0.5]], w: 8, col: INK });
+    }
     if (D.lashes && !blink && !E.shut) ops.push({ pts: [[c[0] + side * 6 * f, c[1] - 12 * f], [c[0] + side * 16 * f, c[1] - 20 * f]], w: 4, col: INK });
-    const b = hp(fx + side * 30, -36 + (E.by || 0) + (E.brow > 0 ? 4 : 0)), ba = E.brow * side, bl = (D.hairStyle === 'bald' ? 22 : 18) * f;
+    const b = hp(fx + side * 30, -42 + (E.by || 0) + (E.brow > 0 ? 4 : 0)), ba = E.brow * side, bl = (D.hairStyle === 'bald' ? 22 : 18) * f;
     ops.push({ pts: [[b[0] - bl * Math.cos(ba), b[1] - bl * Math.sin(ba)], [b[0] + bl * Math.cos(ba), b[1] + bl * Math.sin(ba)]], w: D.hairStyle === 'bald' ? 10 : 8, col: D.hairStyle === 'bald' ? '#9a968c' : INK });
-    if (D.glasses) ops.push({ pts: ellipsePts(c[0], c[1], 22 * f, 20 * f, 16), w: 5, col: INK });
+    if (D.glasses) ops.push({ pts: ellipsePts(c[0], c[1], 27 * f, 27 * f, 18), w: 5, col: INK });
   }
-  if (D.glasses) { const a = eye(-1), b = eye(1); ops.push({ pts: [[a[0] + 22 * f, a[1]], [b[0] - 22 * f, b[1]]], w: 5, col: INK }); ops.push({ pts: [[a[0] - 22 * f, a[1]], hp(-70, -12)], w: 5, col: INK }); }
-  if (E.blush || D.blush) for (const side of [-1, 1]) { const c = hp(fx + side * 40, 24); ops.push({ pts: ellipsePts(c[0], c[1], 13 * f, 8 * f, 10), w: 0, fill: 'rgba(224,82,59,0.32)', flat2: true }); }
+  ops.push({ pts: [hp(fx + 4, 4), hp(fx + 15, 19), hp(fx + 1, 23)], w: 6, col: D.skinD === D.skin ? INK : '#8a4632' });   // nose
+  if (D.glasses) { const a = eye(-1), b = eye(1); ops.push({ pts: [[a[0] + 27 * f, a[1]], [b[0] - 27 * f, b[1]]], w: 5, col: INK }); ops.push({ pts: [[a[0] - 27 * f, a[1]], hp(-70, -12)], w: 5, col: INK }); }
+  if (true) for (const side of [-1, 1]) { const c = hp(fx + side * 44, 28); ops.push({ pts: ellipsePts(c[0], c[1], 13 * f, 8 * f, 10), w: 0, fill: E.blush || D.blush ? 'rgba(224,82,59,0.4)' : 'rgba(224,82,59,0.18)', flat2: true }); }
   // mouth: the expression, or lip-flap shapes while talking
-  const m = hp(fx, 40), sz = f;
+  const m = hp(fx, 50), sz = f;
   let mouth = E.mouth;
   if (o.talking) { const h = Math.sin(Math.floor(t * 9) * 12.9898 + D.seed * 7.1) * 43758.5453; mouth = ['tA', 'tE', 'tO', 'tM', 'tA', 'tE'][Math.floor((h - Math.floor(h)) * 6)]; }
   const MO = {
@@ -228,7 +253,7 @@ function figOps(D, P, E, o = {}) {
   ops.push((MO[mouth] || MO.flat)());
   if (mouth === 'grit') ops.push({ pts: [[m[0] - 26 * sz, m[1] + 8 * sz], [m[0] + 26 * sz, m[1] + 6 * sz]], w: 4, col: INK });
   if (mouth === 'D') ops.push({ pts: ellipsePts(m[0], m[1] + 18 * sz, 14 * sz, 7 * sz, 10), w: 0, fill: '#e8857a', flat2: true });
-  if (D.moustache) ops.push({ pts: [hp(fx - 34, 30), hp(fx - 12, 18), hp(fx, 24), hp(fx + 12, 18), hp(fx + 34, 30), hp(fx + 20, 38), hp(fx, 32), hp(fx - 20, 38), hp(fx - 34, 30)], w: 6, col: INK, fill: D.hair });
+  if (D.moustache) ops.push({ pts: [hp(fx - 38, 42), hp(fx - 14, 27), hp(fx, 32), hp(fx + 14, 27), hp(fx + 38, 42), hp(fx + 20, 47), hp(fx, 41), hp(fx - 20, 47), hp(fx - 38, 42)], w: 6, col: INK, fill: D.hair });
   // feeling marks: tears run down, a sweat drop slides, the anger mark pulses
   if (E.tears) for (const side of [-1, 1]) for (let i = 0; i < 2; i++) {
     const ph = ((t * 1.15 + side * 0.31 + i * 0.5 + D.seed * 0.13) % 1 + 1) % 1, c = hp(fx + side * 30 + side * 6, 14 + ph * 70);
@@ -240,12 +265,16 @@ function figOps(D, P, E, o = {}) {
   if (E.mark) { const pu = 1 + 0.15 * Math.sin(t * 12), c = hp(78, -96); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.6; ops.push({ pts: [[c[0] + Math.cos(a) * 8 * pu, c[1] + Math.sin(a) * 8 * pu], [c[0] + Math.cos(a + 0.4) * 24 * pu, c[1] + Math.sin(a + 0.4) * 24 * pu], [c[0] + Math.cos(a - 0.4) * 24 * pu, c[1] + Math.sin(a - 0.4) * 24 * pu]], w: 6, col: PAL.hot }); } }
   return finish(ops, P, D, HC, hr, ra, la, o);
 }
+function armOps(ops, D, A, grip) {   // adults: long sleeves; the child: short sleeves and bare forearms
+  if (D.shorts) { tube(ops, [A[1], A[2]], D.fore, D.fore, D.skin, 'rgba(150,70,50,0.28)'); tube(ops, [A[0], [lerp(A[0][0], A[1][0], 0.9), lerp(A[0][1], A[1][1], 0.9)]], D.sleeve, D.sleeve, D.shirt, DARK); }
+  else { tube(ops, A, D.fore, D.fore, D.shirt, DARK); const e = A[1], h = A[2], l = Math.hypot(h[0] - e[0], h[1] - e[1]) || 1, u = [(h[0] - e[0]) / l, (h[1] - e[1]) / l], c = [h[0] - u[0] * 14, h[1] - u[1] * 14], w = D.fore * 0.52; ops.push({ pts: [[c[0] - u[1] * w, c[1] + u[0] * w], [c[0] + u[1] * w, c[1] - u[0] * w]], w: 6, col: PAL.ink }); }
+  handOps(ops, D, A[1], A[2], grip);
+}
 function finish(ops, P, D, HC, hr, ra, la, o) {
   const INK = PAL.ink, k = (D.legU + D.legL) / 368, hand = ra[2], hd = o.hold;
   // front arm over the body, a held thing
   if (hd === 'cane') ops.push({ pts: [[hand[0] - 4, hand[1] - 24], [hand[0] + 8, hand[1]], [hand[0] + 34 * k, 0]], w: 11, col: '#6b4a2e' });
-  ops.push({ pts: [ra[0], ra[1]], w: D.sleeve, col: D.shirt }); ops.push({ pts: [ra[1], ra[2]], w: D.fore, col: INK });
-  ops.push({ pts: ellipsePts(hand[0], hand[1], D.handR, D.handR, 14), w: 7, col: INK, fill: D.skin });
+  armOps(ops, D, ra, !!hd);
   const x = hand[0], y = hand[1];
   if (hd === 'cane') ops.push({ pts: [[x - 30, y - 18], [x - 10, y - 30], [x + 10, y - 22]], w: 11, col: '#6b4a2e' });
   if (hd === 'marker') { ops.push({ pts: [[x - 8, y + 6], [x + 50, y - 60]], w: 20, col: INK }); ops.push({ pts: [[x + 6, y - 10], [x + 46, y - 56]], w: 12, col: '#fbfbf8' }); ops.push({ pts: [[x + 46, y - 56], [x + 58, y - 70]], w: 10, col: PAL.hot }); }
@@ -330,7 +359,7 @@ function drawActor(g, t, o, partner) {
   if (Lr) {   // rim light from the scene's one light, as on Max
     const m0 = g.getTransform(), hx = m0.e + m0.c * -450, hy = m0.f + m0.d * -450, dx = Lr.sx - hx, dy = Lr.sy - hy, dl = Math.hypot(dx, dy) || 1;
     g.save(); g.translate((dx / dl) * 9 / Math.abs(m0.a || 1) * st.dir, (dy / dl) * 9 / Math.abs(m0.d || 1)); g.strokeStyle = Lr.col; g.globalAlpha = 0.9;
-    r.ops.forEach((op, i) => { if (op.flat || op.flat2 || !op.w) return; g.lineWidth = op.w + 6; opPath(g, boil(op.pts, Math.floor(t * 8), i + st.D.seed * 61)); if (op.fill) { g.fillStyle = Lr.col; g.fill(); } g.stroke(); });
+    r.ops.forEach((op, i) => { if (op.flat || op.flat2 || op.soft || !op.w) return; g.lineWidth = op.w + 6; opPath(g, boil(op.pts, Math.floor(t * 8), i + st.D.seed * 61)); if (op.fill) { g.fillStyle = Lr.col; g.fill(); } g.stroke(); });
     g.restore();
   }
   paintOps(g, r.ops, t, st.D.seed);

@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -74,8 +74,8 @@
     },
     {
       "path": "characters/cast.js",
-      "bytes": 24863,
-      "sha256": "aee20e7fd784886771a974e61be8242004c91ac6ff7a0020d8a14372618e996c"
+      "bytes": 31132,
+      "sha256": "cafdfd7e807355cb2f91f4744805372f3ffb1cb70025389f55b7f3823d5c92f7"
     },
     {
       "path": "characters/hero.js",
@@ -174,8 +174,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/timings.mjs",

@@ -2,19 +2,19 @@
 
 Make a 30-60 s vertical story film with acting characters, real places, camera moves, cuts, subtitles and sound, in the Dark Keynote look. Everything is plain HTML + JavaScript run by HyperFrames, so any coding agent can follow these steps: Claude Code, Codex, Cursor, or you by hand. No tool from one vendor is needed.
 
-The look stays the kit's own: near-black navy, hairline grid floors, raised navy surfaces with a 2 px hairline, one mint accent, light from one visible source per place. The people are made of the same surfaces: navy clothes, light heads and hands, and a dark glass visor face whose eyes and mouth are drawn in light, like the app hero in `characters/cast.js`.
+The look stays the kit's own: near-black navy, hairline grid floors, raised navy surfaces with a 2 px hairline, one mint accent, light from one visible source per place. The people are lit like speakers on that stage: real faces with eyes, brows and a mouth that act, cloth with folds, hands with fingers, no ink outline, a navy shadow on the far side and a thin cool rim on the light side.
 
-What it fits: the people have light metal heads and glowing eyes, so viewers read them as robots or avatars, and every place is a navy-and-neon set. Use it for stories about software, products, a launch, a company or the future. A story about real people in a past era or a far place (a 1968 lab, a village, a war) gets another style: in a blind test the Dark Keynote cast read as "glowing robots in a neon city" in a 1968-1980 story, twice (12-14).
+What it fits: stories about software, products, a launch, a company or a talk, because every place is a dark navy set with one light. A story set in a past era or a far place (a 1968 lab, a village, a war) gets another style.
 
 ## Steps
 
 1. **Copy the story page:** `cp templates/story.html index.html && cp templates/story-v.js film.js`.
 2. **Write the story first, in five beats:** HOOK (frame 0 is already in action and the subtitles state the premise inside 2 s), BUILD (the problem grows), TURN (one moment changes it), PAYOFF (the feeling lands), END BEAT (one quiet picture that closes it). Use one hero, keep strict time order (no flashbacks) and give each place one new step of the story.
-3. **Write the voice script** (about 2.3 words per second of film) and make the voice: `npx -y hyperframes@0.8.96 tts script.txt -o audio/voice.wav -v bm_fable`, or bring your own ElevenLabs file. Get the word timings with `npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json` and save them as `audio/words.json` (`[{ "word", "start", "end" }]`, the same shape Whisper or ElevenLabs alignment gives).
+3. **Write the voice script** (about 2.3 words per second of film) and make the voice: `npx -y hyperframes@0.10.46 tts script.txt -o audio/voice.wav -v bm_fable`, or bring your own ElevenLabs file. Get the word timings with `npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json` and save them as `audio/words.json` (`[{ "word", "start", "end" }]`, the same shape Whisper or ElevenLabs alignment gives).
 4. **Write the SHOT LIST in film.js**, one line per picture, 1.6-2.4 s each (a new picture at least every 2 s). Line each shot up with the words it shows.
 5. **Check every shot before you build.** Each shot needs a `set`, at least one cast member with an `act` and an `emo`, a `size`, a `move` and a `cut`. Two neighbouring shots must differ in place, size or angle. Count the sizes: `wide`, `full` and `ots` must make up at least 70% of the film; `close` and `xclose` together at most 20%.
 6. **Set `data-duration`** on `#dk-stage` in index.html to the sum of the shot `dur`s.
-7. **Look at stills:** `npx -y hyperframes@0.8.96 snapshot . --at 1,5,9,13,17,21 --no-end -o snapshots`. Check that the people stand whole on the floor, faces read, subtitles sit in the band above the heads, and nothing is cut by the left, right or top edge.
+7. **Look at stills:** `npx -y hyperframes@0.10.46 snapshot . --at 1,5,9,13,17,21 --no-end -o snapshots`. Check that the people stand whole on the floor, faces read, subtitles sit in the band above the heads, and nothing is cut by the left, right or top edge.
 8. **Sound:** see "Sound" below. Then render with `bash tools/render.sh`. It lints, runs the layout check before rendering, renders, runs `tools/vcheck.sh`, and only names the film `out.mp4` when every check passes. If a check fails, fix the shot it names and run it again.
 
 ## A shot
@@ -40,7 +40,7 @@ What it fits: the people have light metal heads and glowing eyes, so viewers rea
 | `crowd` | 0..1 for the audience set: 1 = the crowd jumps and cheers. |
 | `cx`, `follow` | Camera centre x (default: the middle of the cast); `follow: true` makes the camera follow the cast while they travel. |
 
-## Cast (characters/people.js)
+## Cast (characters/people.js moves them, characters/figure.js draws them)
 
 `DK.person(parent, { kind, name })`. Each kind has one fixed design; change a colour in `DK.PEOPLE`, never per shot. `engine/story.js` creates the people from `CAST`, so you only list them.
 
@@ -71,15 +71,15 @@ What it fits: the people have light metal heads and glowing eyes, so viewers rea
 | `reach` | Arm forward, body leans after it |
 | `'walk>sit@1.2'` | Any sequence; every switch blends over 0.35 s |
 
-| Emotion | Face (light on the visor) | Body |
+| Emotion | Face | Body |
 |---|---|---|
-| `calm` | Tall pill eyes, small mouth | none |
-| `happy` | Arc eyes, smile (mint) | lifted head, small bounce |
-| `sad` | Drooping blue eyes, frown, tears falling | head down, shoulders in |
-| `angry` | Slit coral eyes, brows down, tight mouth | leans in, fists, tremor |
-| `surprised` | Big round white eyes, O mouth | leans back, jolt, hands up |
-| `scared` | Small trembling eyes, wobbling mouth, sweat drop | leans back, hands to the face, shakes |
-| `laughing` | Closed arc eyes, open mouth that bounces | rocks back and forth |
+| `calm` | Open eyes, level brows, small mouth | none |
+| `happy` | Smile, warm cheeks | lifted head, small bounce |
+| `sad` | Heavy lids, brows up in the middle, frown, tears | head down, shoulders in |
+| `angry` | Lids and brows down, a frown line, tight mouth | leans in, fists, tremor |
+| `surprised` | Wide eyes, brows up, O mouth | leans back, jolt, hands up |
+| `scared` | Wide eyes with small pupils, wobbling mouth, sweat drop | leans back, hands to the face, shakes |
+| `laughing` | Closed eyes, open mouth with teeth | rocks back and forth |
 
 The app hero (`DK.hero`, cast.js) still works in story films: build it in `build(S)` and draw it in `each()`.
 

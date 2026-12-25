@@ -1,12 +1,12 @@
 ---
 name: reelstyles-setup
-description: "Check this computer for ReelStyles: Node.js 22+, ffmpeg and Chrome for HyperFrames. Use when the user says set up ReelStyles or install ReelStyles, or before the first ReelStyles video if setup has not passed."
+description: "Check this computer for ReelStyles: Node.js 22.19+, ffmpeg and Chrome for HyperFrames. Use when the user says set up ReelStyles or install ReelStyles, or before the first ReelStyles video if setup has not passed."
 ---
 
 # ReelStyles setup
 
 1. **Check the system.** Find the OS (Windows, macOS, Linux). Check `node -v` (22 or newer), `ffmpeg -version` and `ffprobe -version`.
-2. **Check HyperFrames.** Run `npx -y hyperframes@0.8.96 doctor`. It reports Chrome and the other needs. The first run downloads the HyperFrames package from npm.
+2. **Check HyperFrames.** Run `npx -y hyperframes@0.10.46 doctor`. It reports Chrome and the other needs. The first run downloads the HyperFrames package from npm.
 3. **Install what is missing, only with the user's yes.**
    - List each missing tool and the exact install command for this system.
    - Say clearly when a command uses `sudo`.

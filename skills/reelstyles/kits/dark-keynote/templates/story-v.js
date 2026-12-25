@@ -29,7 +29,7 @@
     { dur: 2, set: 'home', cast: [{ who: 'theo', x: 600, to: 740, t1: 0.6, act: 'walk>sit@0.6', emo: 'angry' }], size: 'full', move: 'pull', cut: 'hard', cx: 640 },
     { dur: 2, set: 'house', cast: [{ who: 'theo', x: 540, act: 'slump', emo: 'sad' }], size: 'wide', move: 'tilt', cut: 'dip' },
     // the next morning: Mia runs in, takes his hand
-    { dur: 2, set: 'street', cast: [{ who: 'theo', x: 690, act: 'idle', emo: 'surprised', dir: -1 }, { who: 'mia', x: 330, to: 520, act: 'run', emo: 'happy', t1: 1.3 }], focus: 'theo', size: 'wide', move: 'pan', cut: 'time', card: 'Next morning', cx: 560 },
+    { dur: 2, set: 'street', cast: [{ who: 'theo', x: 760, act: 'idle', emo: 'surprised', dir: -1 }, { who: 'mia', x: 270, to: 430, act: 'run', emo: 'happy', t1: 1.3 }], focus: 'theo', size: 'wide', move: 'pan', cut: 'time', card: 'Next morning', cx: 560 },
     { dur: 2, set: 'street', cast: [{ who: 'theo', x: 380, to: 600, act: 'walk', emo: 'calm' }, { who: 'mia', hold: 'theo', act: 'walk', emo: 'happy', dir: 1, side: 1, talk: 1 }], focus: 'theo', size: 'wide', move: 'truck', follow: true, cut: 'hard' },
     { dur: 1.8, set: 'street', cast: [{ who: 'mia', x: 560, act: 'talk', emo: 'happy', dir: -1 }], size: 'close', move: 'push', cut: 'hard' },
     // backstage: his hands shake, Ana holds them
@@ -44,7 +44,7 @@
     { dur: 2, set: 'stage', cast: [{ who: 'theo', x: 470, act: 'point', emo: 'happy', talk: 1 }], size: 'wide', move: 'pan', cut: 'hard', grade: ['focus', 'win'] },
     // PAYOFF: four hundred people stand; he looks for one
     { dur: 2, set: 'seats', cast: [{ who: 'mia', x: 470, act: 'cheer', emo: 'laughing', dir: -1 }, { who: 'ana', x: 690, act: 'cheer', emo: 'happy', dir: -1, du: 0.3 }], focus: 'mia', size: 'wide', move: 'push+shake', cut: 'flash', grade: 'win', crowd: 1 },
-    { dur: 2, set: 'stage', cast: [{ who: 'theo', x: 700, act: 'idle', emo: 'surprised', dir: -1 }, { who: 'mia', x: 300, to: 520, act: 'run', emo: 'happy', t1: 1.4 }], focus: 'theo', size: 'wide', move: 'truck', cut: 'hard', grade: 'win', cx: 540 },
+    { dur: 2, set: 'stage', cast: [{ who: 'theo', x: 760, act: 'idle', emo: 'surprised', dir: -1 }, { who: 'mia', x: 250, to: 420, act: 'run', emo: 'happy', t1: 1.4 }], focus: 'theo', size: 'wide', move: 'truck', cut: 'hard', grade: 'win', cx: 540 },
     { dur: 1.8, set: 'stage', cast: [{ who: 'theo', x: 470, act: 'hugdown', emo: 'happy' }, { who: 'mia', with: 'theo', act: 'hug', emo: 'laughing', side: 1, z: 210 }], focus: 'theo', size: 'full', move: 'push', cut: 'match', grade: ['win', 'gold'] },
     // END BEAT: the two of them, small in the gold light
     { dur: 1.8, set: 'stage', cast: [{ who: 'theo', x: 470, act: 'hugdown', emo: 'happy', du: 1.8 }, { who: 'mia', with: 'theo', act: 'hug', emo: 'happy', side: 1, du: 1.8, z: 210 }], focus: 'theo', size: 'wide', move: 'pull', cut: 'hard', grade: 'gold', confetti: 1 },

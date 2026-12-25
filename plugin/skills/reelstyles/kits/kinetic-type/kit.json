@@ -6,7 +6,7 @@
   "family": "typography",
   "dim": "2d",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"

@@ -62,6 +62,9 @@ function actPose(name, at, o, dist) {
       P.hy = lerp(BONE.hip, -50, u); P.lean = lerp(18, 34, u) + st * 12;
       P.legs = [[lerp(-25, -4, u), lerp(-20, -88, u)], [lerp(30, 6, u), lerp(-10, -92, u)]];
       P.arms = [[lerp(130, -32, u), lerp(20, 8, u)], [lerp(130, 36, u), lerp(20, -8, u)]]; P.head = lerp(-10, 14, u); P.bob = 0;
+      if (name === 'fall') {   // she lands flat on hands and knees, holds the hit, then sinks back on her heels
+        const v = at - (o.at || 0), w = clamp((v - 1.15) / 0.5), k = u * (1 - w * w * (3 - 2 * w)); P.lean += 26 * k; P.arms[0][0] -= 26 * k; P.arms[1][0] += 36 * k; P.arms[1][1] -= 34 * k; P.head -= 38 * k;
+      }
       break;
     }
     case 'getup': {
@@ -110,6 +113,24 @@ function bone(x0, y0, x1, y1, w0, w1, layers, ink = 6) {   // tapered limb
   shape(poly([[x0 + nx * w0, y0 + ny * w0], [x1 + nx * w1, y1 + ny * w1], [x1 - nx * w1, y1 - ny * w1], [x0 - nx * w0, y0 - ny * w0]]), layers, ink);
   shape(ell(x1, y1, w1 * 0.98), layers, 0);
 }
+// a whole arm or leg: both bones and the joint get their ink first, then the colour goes over all of it, so no line cuts the elbow or knee.
+// A black feathered shadow runs down the side away from the light, the way a brush inker spots a sleeve.
+function limb2(p0, p1, p2, w0, w1, w2, layers, side = -1) {
+  const seg = (a, b, A, B) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], M = (A + B) / 2 * 1.08; return poly([[a[0] + nx * A, a[1] + ny * A], [m[0] + nx * M, m[1] + ny * M], [b[0] + nx * B, b[1] + ny * B], [b[0] - nx * B, b[1] - ny * B], [m[0] - nx * M, m[1] - ny * M], [a[0] - nx * A, a[1] - ny * A]]); };
+  const all = [seg(p0, p1, w0, w1), seg(p1, p2, w1, w2), ell(p1[0], p1[1], w1, w1), ell(p0[0], p0[1], w0 * 0.96, w0 * 0.96)];
+  for (const q of all) shape(q, layers, 9); for (const q of all) shape(q, layers, 0);
+  for (const [a, b, A, B] of [[p0, p1, w0, w1], [p1, p2, w1, w2]]) { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; let nx = -dy / l, ny = dx / l; if (nx * side < 0) { nx = -nx; ny = -ny; }
+    shape(poly([[a[0] + nx * A, a[1] + ny * A], [a[0] + dx * 0.5 + nx * A * 0.42, a[1] + dy * 0.5 + ny * A * 0.42], [b[0] + nx * B, b[1] + ny * B]]), [['k', 0.4]], 0, { fill: false }); }
+  const u = [p0[0] - p1[0], p0[1] - p1[1]], v = [p2[0] - p1[0], p2[1] - p1[1]], lu = Math.hypot(...u) || 1, lv = Math.hypot(...v) || 1, m = [u[0] / lu + v[0] / lv, u[1] / lu + v[1] / lv], ml = Math.hypot(...m);
+  if (ml > 0.35) for (const q of [-0.35, 0.3]) { const k = [m[0] / ml, m[1] / ml]; shape(poly([[p1[0] + k[0] * w1 * 0.95 - k[1] * w1 * q, p1[1] + k[1] * w1 * 0.95 + k[0] * w1 * q], [p1[0] - k[1] * w1 * q * 1.8, p1[1] + k[0] * w1 * q * 1.8]], false), [], 3, { fill: false }); }   // creases in the crook
+}
+// a drawn hand on the end of a forearm: palm, thumb, finger lines; open when the arm is flung out, a fist otherwise
+function handC(e, h, open, skin) {
+  const a = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI; kPush(); kTr(h[0], h[1], a);
+  if (open) { for (const [y, r, L2] of [[-8, -24, 17], [-2.6, -7, 20], [3, 7, 19], [8, 22, 15]]) { kPush(); kTr(7, y, r); shape(blob([[0, -4], [L2, -3.4], [L2 + 3, 0], [L2, 3.4], [0, 4]]), skin, 5); kPop(); } kPush(); kTr(-1, -9, -62); shape(blob([[0, -4], [13, -3.6], [15, 0], [13, 3.6], [0, 4]]), skin, 5); kPop(); shape(blob([[-9, -9], [6, -11], [12, -6], [12, 7], [5, 11], [-9, 9]]), skin, 0); shape(poly([[-8, 9.5], [4, 11.5]], false), [], 5, { fill: false }); }
+  else { shape(blob([[-8, -10], [6, -13], [16, -8], [18, 3], [12, 12], [-7, 10]]), skin, 7); for (const y of [-5, 0.5, 6]) shape(poly([[9, y], [17, y + 0.8]], false), [], 2.6, { fill: false }); shape(blob([[-3, -11], [8, -14], [13, -8], [5, -5]]), skin, 5); }
+  kPop();
+}
 // two-bone IK: shoulder (sx, sy) -> target, returns elbow + hand (elbow bends down / backwards)
 function ik2(sx, sy, tx, ty, l1, l2, bendSign = 1) {
   let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy); const mx = l1 + l2 - 0.5;
@@ -141,9 +162,9 @@ function person(o) {
   const legDraw = (i) => {
     const [a, kb] = P.legs[i], hx = (i ? 9 : -9), a1 = rad(a), a2 = rad(a + kb);
     const kx = hx + Math.sin(a1) * BONE.thigh, ky = hipY + Math.cos(a1) * BONE.thigh, ax = kx + Math.sin(a2) * BONE.shin, ay = ky + Math.cos(a2) * BONE.shin;
-    bone(hx, hipY, kx, ky, 14, 11.5, D.leg, 9); bone(kx, ky, ax, ay, 11.5, 9.5, D.leg, 9);
+    limb2([hx, hipY], [kx, ky], [ax, ay - 2], D.skirt ? 11 : 15, D.skirt ? 9 : 11.5, D.skirt ? 7.5 : 9.5, D.leg);
     if (D.sock) shape(rect(ax - 10, ay - 13, 20, 11), D.sock, 6);
-    shape(blob([[ax - 12, ay - 9], [ax + 22, ay - 6], [ax + 26, ay + 7], [ax - 13, ay + 8]]), D.shoe, 8);
+    shape(poly([[ax - 11, ay - 11], [ax + 9, ay - 11], [ax + 14, ay - 5], [ax + 27, ay - 1], [ax + 30, ay + 6], [ax - 13, ay + 6]]), D.shoe, 8); shape(rect(ax - 14, ay + 4, 45, 5), D.shoe === C_BROWN ? L.black : L.white, 4); shape(poly([[ax + 6, ay - 8], [ax + 13, ay - 3]], false), [], 3, { fill: false });
     pts.push([kx, ky], [ax - 12, ay + 8], [ax + 22, ay + 8]); feet.push([ax, ay]);
   };
   legDraw(0); legDraw(1);
@@ -161,8 +182,10 @@ function person(o) {
       const [a, e] = P.arms[i], a1 = rad(a), a2 = rad(a + e);
       el = [sx + sd * Math.sin(a1) * BONE.up, sy + Math.cos(a1) * BONE.up]; hd = [el[0] + sd * Math.sin(a2) * BONE.fore, el[1] + Math.cos(a2) * BONE.fore];
     }
-    bone(sx, sy, el[0], el[1], 12, 10.5, D.top, 9); bone(el[0], el[1], hd[0], hd[1], 10.5, 9, i ? C_SKIN : C_SKSH, 9);
-    shape(blob([[hd[0] - 13, hd[1] - 9], [hd[0] + 4, hd[1] - 15], [hd[0] + 15, hd[1] - 2], [hd[0] + 8, hd[1] + 13], [hd[0] - 10, hd[1] + 11]]), C_SKIN, 7);   // a chunky mitten fist
+    const bare = o.who === 'kid' || o.who === 'woman', SK = i ? C_SKIN : C_SKSH, mid = [lerp(sx, el[0], 0.72), lerp(sy, el[1], 0.72)];
+    if (bare) { limb2([sx, sy], el, hd, 10, 9, 7.2, SK); limb2([sx, sy], [lerp(sx, el[0], 0.4), lerp(sy, el[1], 0.4)], mid, 12.5, 12.5, 13, D.top); }   // short sleeves, bare forearms
+    else { limb2([sx, sy], el, hd, 13.5, 11.5, 9.5, D.top); const l = Math.hypot(hd[0] - el[0], hd[1] - el[1]) || 1, u = [(hd[0] - el[0]) / l, (hd[1] - el[1]) / l]; shape(poly([[hd[0] - u[0] * 8 - u[1] * 11, hd[1] - u[1] * 8 + u[0] * 11], [hd[0] - u[0] * 8 + u[1] * 11, hd[1] - u[1] * 8 - u[0] * 11], [hd[0] - u[0] * 1 + u[1] * 11, hd[1] - u[1] * 1 - u[0] * 11], [hd[0] - u[0] * 1 - u[1] * 11, hd[1] - u[1] * 1 + u[0] * 11]]), L.white, 4); }
+    handC(el, hd, Math.abs(P.arms[i][0] + P.arms[i][1]) > 70 && !(o.prop && (o.propHand === 'back') === !i), SK);
     pts.push(el, [hd[0] - 10, hd[1] - 10], [hd[0] + 10, hd[1] + 10]);
     return hd;
   };
@@ -171,10 +194,11 @@ function person(o) {
   kPush(); kTr(0, hipY, 0, 1, br); kTr(0, -hipY);
   if (D.skirt) shape(poly([[-D.hw + 2, hipY - 22], [D.hw - 2, hipY - 22], [D.hw + 16, hipY + 22], [-D.hw - 16, hipY + 22]]), D.bottom, 9);
   else shape(poly([[-D.hw, hipY - 18], [D.hw, hipY - 18], [D.hw + 2, hipY + 8], [-D.hw - 2, hipY + 8]]), D.bottom, 9);
-  shape(blob([[-D.sw, shY], [D.sw, shY], [D.hw + 2, hipY - 14], [D.hw - 2, hipY - 6], [-D.hw + 2, hipY - 6], [-D.hw - 2, hipY - 14]]), D.top, 10);
+  const wst = D.skirt || o.who === 'woman' ? D.hw * 0.74 : D.hw * 0.94, wy = lerp(shY, hipY, 0.66); shape((p) => { p.moveTo(-9, shY - 5); p.quadraticCurveTo(-D.sw * 0.8, shY - 3, -D.sw - 3, shY + 5); p.quadraticCurveTo(-D.sw, shY + 26, -wst, wy); p.lineTo(-D.hw - 2, hipY - 5); p.quadraticCurveTo(0, hipY - 1, D.hw + 2, hipY - 5); p.lineTo(wst, wy); p.quadraticCurveTo(D.sw, shY + 26, D.sw + 3, shY + 5); p.quadraticCurveTo(D.sw * 0.8, shY - 3, 9, shY - 5); p.closePath(); }, D.top, 10);
+  shape(poly([[-9, shY - 5], [1, shY + 11], [11, shY - 5]]), C_SKSH, 5); for (const [x0, x1] of [[wst * 0.9, wst * 0.3], [-wst * 0.5, -wst * 0.05]]) shape(poly([[x0, wy - 4], [x1, wy + 5]], false), [], 3, { fill: false });
   shape(blob([[-D.sw + 2, shY + 6], [-D.sw + 16, shY + 8], [-D.hw + 12, hipY - 12], [-D.hw + 2, hipY - 10]]), [['k', 0.32]], 0, { fill: false });   // halftone shade on the back side
   if (o.who === 'elder') { shape(poly([[0, shY + 4], [0, hipY - 8]], false), [], 4, { fill: false }); for (const yy of [0.3, 0.55, 0.8]) shape(ell(5, lerp(shY, hipY, yy), 3.5), L.yellow, 2); }
-  if (o.who === 'man') shape(poly([[-8, shY + 2], [0, shY + 14], [8, shY + 2]]), L.white, 4);
+  if (o.who === 'man') { shape(poly([[-13, shY - 6], [1, shY + 12], [-7, shY + 20], [-20, shY + 2]]), L.white, 5); shape(poly([[14, shY - 6], [1, shY + 12], [9, shY + 20], [21, shY + 2]]), L.white, 5); shape(poly([[1, shY + 14], [1, hipY - 8]], false), [], 3, { fill: false }); }
   if (o.who === 'kid') shape(ell(0, lerp(shY, hipY, 0.42), 9), [['m', 1]], 3);   // a heart badge, her one prop that never changes
   kPop();
   // head (late + overshoot): neck at (0, shY)
@@ -182,7 +206,7 @@ function person(o) {
   kPush(); kTr(0, hy, P.head + (emo === 'sad' ? 6 : 0), hs); kTr(0, -hy);
   shape(rect(-8, hy - 10, 16, 14), C_SKSH, 6);
   drawHair(D, hy, tt, 'back');
-  shape(blob([[-24, hy - 30], [-25, hy - 56], [0, hy - 64], [25, hy - 56], [24, hy - 30], [14, hy - 10], [-14, hy - 10]]), C_SKIN, 8);
+  const jw = o.who === 'man' ? 1 : o.who === 'elder' ? 0.85 : 0.6; shape((p) => { p.moveTo(-25, hy - 42); p.quadraticCurveTo(-25, hy - 66, 0, hy - 66); p.quadraticCurveTo(25, hy - 66, 25, hy - 44); p.quadraticCurveTo(27, hy - 28, 23 + jw, hy - 20); p.quadraticCurveTo(18 + jw * 3, hy - 7, 9, hy - 5); p.quadraticCurveTo(0, hy - 4, -9 - jw * 5, hy - 12); p.quadraticCurveTo(-24, hy - 24, -25, hy - 42); p.closePath(); }, C_SKIN, 8);
   if (!o.back) shape(blob([[-24, hy - 30], [-25, hy - 54], [-15, hy - 58], [-17, hy - 34], [-8, hy - 14], [-14, hy - 12]]), [['k', 0.3]], 0, { fill: false });   // halftone shade: back of the head
   shape(ell(-24, hy - 36, 6, 9), C_SKIN, 6);   // ear (on the facing side's back)
   if (o.back) shape(blob([[-26, hy - 30], [-26, hy - 58], [0, hy - 68], [26, hy - 58], [26, hy - 30], [12, hy - 12], [-12, hy - 12]]), D.hair === 'bald' ? C_SKSH : D.hairC, 6);   // seen from behind (over-shoulder)
@@ -242,25 +266,29 @@ function faceDraw(D, emo, tt, hy, o, P) {
   const ey = hy - 38, ex = [-2, 18], blinkN = Math.floor((tt + (D.id * 0.37)) / 3.3), bt = (tt + D.id * 0.37) - blinkN * 3.3, blink = bt < 0.12;
   const big = emo === 'surprised' || emo === 'scared' ? 1.3 : 1, look = 2 + Math.round(Math.sin(tt * 0.7 + D.id) * 1.5);
   // brows
-  const brow = { angry: [8, -8], sad: [-8, 8], surprised: [0, 0], scared: [-6, 6] }[emo] || [0, 0], by = ey - 13 - (emo === 'surprised' ? 6 : 0);
+  const brow = { angry: [8, -8], sad: [-8, 8], surprised: [0, 0], scared: [-6, 6] }[emo] || [0, 0], by = ey - 15 - (emo === 'surprised' ? 6 : 0);
   for (let i = 0; i < 2; i++) { const x = ex[i], inner = i ? -1 : 1; shape(poly([[x - 8, by + (inner > 0 ? -brow[0] * 0.5 : brow[0] * 0.5)], [x + 8, by + (inner > 0 ? brow[0] * 0.5 : -brow[0] * 0.5)]], false), [], 6, { fill: false }); }
   // eyes
   if (emo === 'laughing' || (emo === 'happy' && blink)) { for (const x of ex) shape(poly([[x - 7, ey + 2], [x, ey - 5], [x + 7, ey + 2]], false), [], 5, { fill: false }); }
   else if (blink) { for (const x of ex) shape(poly([[x - 7, ey], [x + 7, ey]], false), [], 5, { fill: false }); }
-  else { for (const x of ex) { shape(ell(x, ey, 8 * big, 9 * big), L.white, 4.5); shape(ell(x + look, ey + 1, emo === 'scared' ? 2.5 : 4.2), L.black, 0); } }
+  else for (let i = 0; i < 2; i++) { const x = ex[i], rx = (i ? 7.6 : 8.8) * big, ry = (emo === 'angry' ? 7.4 : 10.4) * big, inn = i ? -1 : 1;   // tall whites, a big spotted pupil with a glint, a thick inked upper lid
+    shape(ell(x, ey, rx, ry), L.white, 3.6); shape(ell(x + look * 0.8, ey + (emo === 'sad' ? 3 : 1), emo === 'scared' ? 2.6 : 4.8, emo === 'scared' ? 3 : 6), L.black, 0); if (emo !== 'scared') shape(ell(x + look * 0.8 + 1.7, ey - 1.6, 1.6, 1.9), L.white, 0);
+    const tl = emo === 'angry' ? 5 : emo === 'sad' ? -4 : 0; shape((p) => { p.moveTo(x - rx * 1.12, ey - ry * 0.42 - tl * inn * 0.5); p.quadraticCurveTo(x, ey - ry * 1.5, x + rx * 1.12, ey - ry * 0.42 + tl * inn * 0.5); }, [], 6, { fill: false });
+    if ((D.id === 11 || D.id === 13) && big === 1) shape(poly([[x - inn * rx * 0.9, ey - ry * 0.6], [x - inn * rx * 1.6, ey - ry * 1.05]], false), [], 3.6, { fill: false }); }
+  shape(poly([[10, ey + 3], [15.5, ey + 11.5], [9, ey + 13.5]], false), [], 3.6, { fill: false });   // nose
   // cheeks + tears + sweat
   if (emo === 'angry') for (const x of [-8, 26]) shape(ell(x, ey + 12, 7, 4), [['m', 0.6]], 0, { fill: false });
   if (emo === 'happy' || emo === 'laughing') for (const x of [-10, 28]) shape(ell(x, ey + 11, 6, 3.5), [['m', 0.45]], 0, { fill: false });
   if (emo === 'sad') for (let i = 0; i < 2; i++) {   // a stream down the cheek + a drop that falls on twos
-    const x = ex[i] + (i ? 4 : -4), d = ((tt * 1.6 + i * 0.5) % 1);
-    shape(poly([[x - 2.5, ey + 6], [x + 2.5, ey + 6], [x + 3, ey + 24], [x - 3, ey + 24]]), L.cyan, 2);
-    shape(blob([[x, ey + 24 + d * 26], [x + 5, ey + 32 + d * 26], [x, ey + 37 + d * 26], [x - 5, ey + 32 + d * 26]]), L.cyan, 2.5);
+    const sd = i ? 1 : -1, x = ex[i] + sd * 5, d = ((tt * 1.6 + i * 0.5) % 1), y1 = ey + 25;   // it wells up on the lid, runs round the cheek and ends in a bead
+    shape((p) => { p.moveTo(x - 4, ey + 7); p.quadraticCurveTo(x, ey + 10, x + 4, ey + 7); p.quadraticCurveTo(x + sd * 5 + 2, ey + 15, x + sd * 4 + 2.6, y1); p.quadraticCurveTo(x + sd * 4, y1 + 5, x + sd * 4 - 2.6, y1); p.quadraticCurveTo(x + sd * 4 - 2, ey + 15, x - 4, ey + 7); p.closePath(); }, L.cyan, 2.2);
+    const q = [x + sd * (5 + d * 4), y1 + 6 + d * 24]; shape((p) => { p.moveTo(q[0], q[1] - 7); p.quadraticCurveTo(q[0] + 6, q[1] + 2, q[0], q[1] + 5); p.quadraticCurveTo(q[0] - 6, q[1] + 2, q[0], q[1] - 7); p.closePath(); }, L.cyan, 2.2);
   }
   if (emo === 'scared') { const d = (tt * 2) % 1; shape(blob([[-26, ey - 16 + d * 8], [-21, ey - 6 + d * 8], [-26, ey - 1 + d * 8], [-31, ey - 6 + d * 8]]), L.cyan, 2.5); }
   if (o.who === 'elder') shape(blob([[-4, ey + 14], [8, ey + 10], [22, ey + 14], [20, ey + 20], [8, ey + 16], [-2, ey + 20]]), L.white, 4);   // moustache
   if (o.who === 'man') shape(blob([[-16, ey + 22], [26, ey + 22], [22, ey + 34], [-12, ey + 34]]), [['k', 0.25]], 0, { fill: false });     // stubble dots
   // mouth: talk shapes override the emotion
-  const my = ey + 22, mx = 8, talkOn = (o.talk || (o.acts ? actAt(o.acts, tt).cur[1] : o.act) === 'talk');
+  const my = ey + 23, mx = 9, talkOn = (o.talk || (o.acts ? actAt(o.acts, tt).cur[1] : o.act) === 'talk');
   if (talkOn) {
     const m = 'AEOMAOEM'[Math.floor(hash(Math.floor(tt * 10) * 1.31 + D.id) * 8)];
     if (m === 'A') shape(ell(mx, my, 8, 7), L.red, 3.5); else if (m === 'O') shape(ell(mx, my, 5, 6), L.red, 3.5);

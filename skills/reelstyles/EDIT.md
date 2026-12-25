@@ -12,8 +12,8 @@ Order: `transcribe → cut (stop 1) → look (stop 2) → graphics plan → buil
 ```bash
 mkdir -p edit && ffprobe -v error -show_entries format=duration:stream=width,height -of json INPUT.mp4 > edit/meta.json
 ffmpeg -y -i INPUT.mp4 -vn -ac 1 -ar 16000 edit/audio.wav
-npx -y hyperframes@0.8.96 models install parakeet   # once per computer, about 700 MB, no Python
-npx -y hyperframes@0.8.96 transcribe edit/audio.wav -d edit --json
+npx -y hyperframes@0.10.46 models install parakeet   # once per computer, about 700 MB, no Python
+npx -y hyperframes@0.10.46 transcribe edit/audio.wav -d edit --json
 ```
 
 `edit/transcript.json` is a flat list of words `[{text, start, end}]`. Fix misheard names and terms in `text` and keep
@@ -41,7 +41,7 @@ with ffmpeg. Wait for their go.
   one. Prefer a kit whose STYLE.md lists 16:9 when the footage is 16:9, and 9:16 for vertical footage.
 - Make the look yours, the cheap way: for the first style, build ONE graphic from the user's own words (a number, a
   list or a quote from the transcript) in 6 variants on one page: 2 palettes, 2 font pairings from the kit's STYLE.md,
-  card or no card. Take one still each with `npx -y hyperframes@0.8.96 snapshot` and show the 6 next to each other. The user
+  card or no card. Take one still each with `npx -y hyperframes@0.10.46 snapshot` and show the 6 next to each other. The user
   picks; you only generate. Write the pick to `edit/look.json` (style id, palette, fonts, card).
 
 ## 4. Graphics plan
@@ -94,7 +94,7 @@ Take stills, check them with `REVIEW.md`, render each insert (`RENDER.md`, one r
 node tools/aroll.mjs place edit/cut.mp4 edit/inserts.json edit/final.mp4
 ```
 
-Captions: if the user wants them, export `npx -y hyperframes@0.8.96 transcribe edit/words.json --to srt -o edit/final.srt`
+Captions: if the user wants them, export `npx -y hyperframes@0.10.46 transcribe edit/words.json --to srt -o edit/final.srt`
 (upload it with the video) instead of burning words over the face.
 
 Graphics-only track (offer it for client work, a second speaker or a team): the same inserts at the same times on black,

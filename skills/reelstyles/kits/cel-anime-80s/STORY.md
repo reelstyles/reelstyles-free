@@ -23,11 +23,11 @@ The demo `templates/story-v.js` ("Lost in the Neon", 35 s) uses every part below
    place around it); `close` and `ecu` are short beats (together at most 20% of the film, `ecu` at most twice); no two shots in a
    row with the same set and size; the payoff has a warm or bright light (`dawn`, `day`, or the lamp-lit `home`).
 5. **Build and look.** `data-duration` in `index.html` = the sum of the `dur` values. Look at stills
-   (`npx -y hyperframes@0.8.96 snapshot . --at 1,5,9,13 -o snapshots`), fix, repeat. `node tools/layout-check.mjs .` must print
+   (`npx -y hyperframes@0.10.46 snapshot . --at 1,5,9,13 -o snapshots`), fix, repeat. `node tools/layout-check.mjs .` must print
    nothing (edges, faces, labels, framing).
 6. **Sound** (silent is valid).
    - Voice: record it, or make it with Kokoro (free, `RENDER.md` section 5), or use your own ElevenLabs file. Word timings:
-     `npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json > words.json` (or Whisper, or the ElevenLabs alignment), write
+     `npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json > words.json` (or Whisper, or the ElevenLabs alignment), write
      them as `const WORDS = [{ word, start, end }, ...]` into `words.js`, un-comment `<script src="words.js">` in `index.html`
      and call `storyFilm(SHOT_LIST, { words: WORDS })`. Subtitles and talking mouths (`says: true`) then follow the voice; time
      each shot's `dur` to its line.
@@ -62,7 +62,7 @@ pulls back to fit a group, never crops it).
 | `man` | Goro, noodle cook: red headband, striped indigo shirt with rolled sleeves (bare forearms), tan apron with a tie and a hard violet shadow crescent | 640 |
 | `elder` | Grandma Fumi: lavender bun, gold round glasses, plum cardigan with a placket and gold buttons, long swaying skirt, cane | 540 |
 
-Every person is drawn to the STYLE.md people spec: egg face with a hard far-cheek shadow plane and the fringe's cast shadow, almond eyes (thick upper lash line + outward flick, layered iris, two highlights), hair as sharp locks with an angel-ring highlight, a shaped torso (shoulders, waist, hem, collar), tapered sleeves and trousers with a knee crease, cuffs, real hands (palm, thumb, fingers: curled at rest, open for wave / give / surprise, index out for point, fist for angry) and shoes; every piece a cel with a hard shadow crescent, a neon rim on the lit side and a coloured outline. Widths come from the design height, so each person keeps one build at any scale.
+Every person is drawn to the STYLE.md people spec: a pointed-chin face with a hard cheek shadow and the fringe's cast shadow, tall 80s eyes (a heavy upper lash with a flick, a banded iris, two highlights), big curved locks with a zigzag highlight, a shaped torso (shoulders, waist, hem, collar), tapered sleeves and trousers with a knee crease, cuffs, real hands (palm, thumb, fingers: curled at rest, open for wave / give / surprise, index out for point, fist for angry) and shoes; every piece a cel with a hard shadow crescent, a neon rim on the lit side and a coloured outline. Widths come from the design height, so each person keeps one build at any scale.
 
 The bike rider `courierRide()` and the eye close-up `courierEyes()` (`characters/courier.js`) still work for 16:9 and `film-v.js`.
 

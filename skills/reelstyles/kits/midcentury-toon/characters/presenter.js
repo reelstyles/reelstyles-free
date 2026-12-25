@@ -9,8 +9,8 @@
 // units: feet at (0,0); hair top about -560. Angles: 0 = right, π/2 = down (screen, before dir mirroring).
 const NAVY = '#3B4766', NAVYD = '#2A3350';
 const OUTFITS = {
-  june: { top: PAL.coral, topD: PAL.coralD, pants: NAVY, pantsD: NAVYD, belt: PAL.mustard, hair: PAL.hair, band: PAL.mustard, hairdo: 'bob', collar: 'roll', skin: PAL.skin },
-  walt: { top: PAL.olive, topD: '#6B7234', pants: '#5A4A3C', pantsD: '#3F3329', belt: PAL.brown, hair: '#2E2420', band: null, hairdo: 'crop', collar: 'tie', tie: PAL.coral, skin: '#E9B88F' },
+  june: { top: PAL.coral, topD: PAL.coralD, pants: NAVY, pantsD: NAVYD, belt: PAL.mustard, hair: PAL.hair, band: PAL.mustard, hairdo: 'bob', collar: 'roll', skin: PAL.skin, cut: 'dress', shoe: PAL.coralD, dots: PAL.mustard },
+  walt: { top: PAL.olive, topD: '#6B7234', pants: '#5A4A3C', pantsD: '#3F3329', belt: PAL.brown, hair: '#2E2420', band: null, hairdo: 'crop', collar: 'tie', tie: PAL.coral, skin: '#E9B88F', cut: 'suit', shoe: '#3F3329' },
 };
 const UA = 100, FA = 92;
 function armJoints(pose, which) {
@@ -82,34 +82,52 @@ function drawPresenter(ctx, pose, t = 0) {
     track('hero', -95, -570, 95, pose.kneel ? -150 : 0); if (view !== 'back') track('face', front ? -72 : -64, -570, front ? 72 : 96, -405);
   }
   if (view !== 'back') drawArm(ctx, pose, 'B', 70);
-  // legs (cigarette trousers), ankles, flats
-  const legs = pose.kneel ? [] : front ? [[[-44, -286], [-2, -286], [-8, -26], [-34, -26]], [[2, -286], [44, -286], [34, -26], [8, -26]]]
-    : [[[-40, -286], [4, -286], [-4, -26], [-30, -26]], [[-2, -286], [44, -286], [34, -26], [10, -26]]];
-  legs.forEach((L, i) => {
-    const ax = (L[2][0] + L[3][0]) / 2;
-    shape(ctx, rect(ax - 7, -30, 14, 18), { fill: O.skin, line: 0, seed: 40 + i, grain: 0 });
-    shape(ctx, L, { fill: O.pants, line: 3.8, seed: 42 + i, grain: 0.3, breaks: 0.15, shade: i === 1 && !front ? [{ pts: [[26, -290], [60, -290], [60, 0], [22, 0]], color: O.pantsD, alpha: 0.7 }] : null });
-    const fx = ax, sh = front ? ellipse(fx, -7, 17, 8, 16) : spline([[fx - 16, -12], [fx + 6, -15], [fx + 28, -6], [fx + 24, 0], [fx - 16, 0]], true, 4);
-    shape(ctx, sh, { fill: PAL.ink, line: 0, off: [0, 0], grain: 0 });
-  });
-  // sweater (turtleneck), tucked with a thin belt
-  const torso = spline([[-52, -380], [-40, -398], [40, -398], [52, -380], [44, -310], [46, -282], [-44, -282], [-46, -310]], true, 6);
-  shape(ctx, torso, { fill: O.top, line: 4.2, seed: 50, grain: 0.35, breaks: 0.2,
-    shade: view === 'back' || front ? null : [{ pts: [[22, -400], [70, -400], [70, -270], [26, -270]], color: O.topD, alpha: 0.5 }] });
-  shape(ctx, rrect(-45, -298, 91, 14, 5), { fill: O.belt, line: 2.8, seed: 51, grain: 0.2, breaks: 0.3 });
-  if (O.collar === 'tie') {
-    shape(ctx, [[-22, -400], [0, -380], [22, -400], [34, -384], [0, -362], [-34, -384]], { fill: PAL.white, line: 3.2, seed: 52, grain: 0.2, breaks: 0.1 });
-    shape(ctx, [[-8, -376], [8, -376], [14, -310], [0, -296], [-14, -310]], { fill: O.tie, line: 3, seed: 53, grain: 0.3, breaks: 0.1 });
-  } else {
-    shape(ctx, rrect(-20, -424, 42, 30, 10), { fill: O.top, line: 3.4, seed: 52, grain: 0.3, breaks: 0.2 });
-    for (let i = 0; i < 3; i++) ink(ctx, [[-16, -418 + i * 9], [18, -418 + i * 9]], 2, { seed: 53 + i, color: O.topD, taper: false });
-  }
+  if (O.cut === 'dress') drawDress(ctx, pose, O, front, view); else drawSuit(ctx, pose, O, front, view);
   drawHead(ctx, pose, view, face, t, O);
   if (view === 'back') { drawArm(ctx, pose, 'B', 70); }
   drawArm(ctx, pose, 'F', 60);
   ctx.restore();
 }
 
+// June: a swing dress, the 1955 magazine-ad silhouette. A small bodice, a pinched waist and a wide triangle of skirt on two thin
+// legs with pointed heels. The far half of every shape sits in its darker print colour (one flat second plate, never a gradient).
+function drawDress(ctx, pose, O, front, view) {
+  const hem = pose.kneel ? -168 : -128, sway = twos(TT) === undefined ? 0 : Math.sin(twos(TT) * 2.2) * 2.5;
+  if (!pose.kneel) (front ? [[-26, 0], [24, 0]] : [[-24, 0], [22, 6]]).forEach(([x, dx], i) => {
+    const a = front ? (i ? 1 : -1) * 0.4 : 1;
+    shape(ctx, spline([[x - 13, hem - 14], [x + 13, hem - 14], [x + 14, -84], [x + 7 + dx, -20], [x - 6 + dx, -20], [x - 11, -84]], true, 5), { fill: O.skin, line: 3.4, seed: 40 + i, grain: 0.1, breaks: 0.15, shade: [{ pts: [[x - 20, -200], [x - 2, -200], [x + dx - 1, 0], [x - 20, 0]], color: PAL.pink, alpha: 0.5 }] });
+    shape(ctx, front ? spline([[x - 14 + a * 6, -10], [x, -24], [x + 14 + a * 6, -10], [x + a * 12, 3]], true, 4) : [[x - 14 + dx, -26], [x + 8 + dx, -22], [x + 40 + dx, 0], [x + 14 + dx, 1], [x - 2 + dx, -8], [x - 9 + dx, 1], [x - 14 + dx, 1]], { fill: O.shoe, line: 2.6, seed: 44 + i, grain: 0.1, breaks: 0 });
+  });
+  const skirt = [[-30, -306], [32, -306], [70, -220], [104 + sway, hem - 6], [60, hem + 6], [0, hem + 1], [-52, hem + 6], [-98 + sway, hem - 4], [-66, -220]];
+  shape(ctx, skirt, { fill: O.top, line: 4.2, seed: 50, grain: 0.35, breaks: 0.15, shade: [{ pts: view === 'back' || front ? [[34, -310], [120, -310], [120, 0], [62, 0]] : [[12, -310], [130, -310], [130, 0], [44, 0]], color: O.topD, alpha: 0.6 }] });
+  // atomic print: small stars and dots that follow the flare of the skirt
+  [[-34, -252, 1], [6, -262, 0], [44, -240, 1], [-58, -200, 0], [-14, -204, 1], [32, -192, 0], [68, -190, 1], [-74, -152, 1], [-36, -156, 0], [6, -148, 1], [50, -150, 0], [86, -148, 1]].forEach(([x, y, k], i) => { if (y > hem - 10) return;
+    if (k) for (let j = 0; j < 3; j++) { const q = j / 3 * Math.PI + i; ink(ctx, [[x - Math.cos(q) * 7, y - Math.sin(q) * 7], [x + Math.cos(q) * 7, y + Math.sin(q) * 7]], 2.4, { seed: 300 + i * 3 + j, color: O.dots, taper: false }); }
+    else shape(ctx, ellipse(x, y, 4.5, 4.5, 10), { fill: PAL.paper || PAL.white, line: 0, grain: 0, seed: 340 + i }); });
+  [[-8, -300, -26, hem - 10], [22, -300, 44, hem - 10]].forEach(([x0, y0, x1, y1], i) => ink(ctx, [[x0, y0], [(x0 + x1) / 2, (y0 + y1) / 2 + 6], [x1, y1]], 2.6, { seed: 360 + i }));   // folds
+  const bodice = spline([[-46, -382], [-34, -400], [36, -400], [48, -382], [36, -336], [32, -300], [-30, -300], [-36, -336]], true, 6);
+  shape(ctx, bodice, { fill: O.top, line: 4.2, seed: 51, grain: 0.35, breaks: 0.2, shade: view === 'back' || front ? null : [{ pts: [[14, -404], [70, -404], [70, -290], [12, -290]], color: O.topD, alpha: 0.55 }] });
+  shape(ctx, rrect(-34, -314, 69, 15, 5), { fill: O.belt, line: 2.8, seed: 52, grain: 0.2, breaks: 0.2 });
+  shape(ctx, rrect(-9, -424, 22, 32, 6), { fill: O.skin, line: 3, seed: 53, grain: 0.1, breaks: 0.2 });   // neck
+  if (view !== 'back') { shape(ctx, [[-30, -402], [2, -394], [-12, -372], [-38, -386]], { fill: PAL.white, line: 3, seed: 54, grain: 0.1, breaks: 0 }); shape(ctx, [[34, -402], [2, -394], [18, -372], [42, -386]], { fill: PAL.white, line: 3, seed: 55, grain: 0.1, breaks: 0 }); [-352, -332].forEach((y, i) => shape(ctx, ellipse(3, y, 3.6, 3.6, 8), { fill: PAL.white, line: 1.8, seed: 56 + i, grain: 0 })); }
+}
+// Walt: a boxy sack suit, wide at the shoulders, on trousers that taper to small feet
+function drawSuit(ctx, pose, O, front, view) {
+  const legs = pose.kneel ? [] : front ? [[[-44, -270], [-1, -270], [-10, -18], [-30, -18]], [[1, -270], [44, -270], [30, -18], [10, -18]]] : [[[-42, -270], [4, -270], [-8, -18], [-28, -18]], [[-2, -270], [46, -270], [30, -18], [10, -18]]];
+  legs.forEach((L, i) => { const x = (L[2][0] + L[3][0]) / 2;
+    shape(ctx, front ? ellipse(x + (i ? 5 : -5), -6, 17, 9, 16) : [[x - 13, -20], [x + 8, -20], [x + 40, -3], [x + 36, 3], [x - 14, 3]], { fill: O.shoe, line: 2.6, seed: 44 + i, grain: 0.1, breaks: 0 });
+    shape(ctx, L, { fill: O.pants, line: 3.8, seed: 42 + i, grain: 0.3, breaks: 0.15, shade: i === 1 && !front ? [{ pts: [[22, -280], [60, -280], [60, 0], [20, 0]], color: O.pantsD, alpha: 0.7 }] : null });
+    ink(ctx, [[(L[0][0] + L[1][0]) / 2, -250], [x, -30]], 2.2, { seed: 46 + i, color: O.pantsD }); });
+  const coat = [[-62, -386], [-40, -402], [42, -402], [66, -386], [60, -300], [56, -236], [8, -230], [2, -240], [-52, -236], [-56, -300]];
+  shape(ctx, coat, { fill: O.top, line: 4.4, seed: 50, grain: 0.35, breaks: 0.15, shade: view === 'back' || front ? null : [{ pts: [[24, -404], [90, -404], [90, -220], [22, -220]], color: O.topD, alpha: 0.55 }] });
+  if (view === 'back') { ink(ctx, [[0, -396], [0, -236]], 2.8, { seed: 57 }); return; }
+  shape(ctx, [[-20, -404], [24, -404], [6, -318]], { fill: PAL.white, line: 3, seed: 52, grain: 0.1, breaks: 0 });
+  shape(ctx, [[-4, -398], [10, -398], [14, -350], [5, -326], [-3, -350]], { fill: O.tie, line: 2.8, seed: 53, grain: 0.2, breaks: 0 });
+  shape(ctx, [[-22, -406], [-42, -378], [-26, -368], [-32, -358], [4, -314]], { fill: O.top, line: 3.2, seed: 54, grain: 0.2, breaks: 0 }); shape(ctx, [[26, -406], [46, -378], [32, -368], [38, -358], [6, -314]], { fill: O.topD, line: 3.2, seed: 55, grain: 0.2, breaks: 0 });
+  ink(ctx, [[5, -314], [6, -236]], 3, { seed: 56 }); [-296, -272].forEach((y, i) => shape(ctx, ellipse(14, y, 4, 4, 8), { fill: PAL.ink, line: 0, seed: 58 + i, grain: 0 }));
+  shape(ctx, [[-44, -346], [-36, -360], [-30, -350], [-24, -360], [-20, -344]], { fill: PAL.white, line: 2.4, seed: 59, grain: 0, breaks: 0 }); ink(ctx, [[-48, -342], [-18, -342]], 3, { seed: 62, taper: false });   // pocket square
+  shape(ctx, rrect(-10, -424, 26, 26, 6), { fill: O.skin, line: 3, seed: 63, grain: 0.1, breaks: 0.2 });
+}
 // kneeling on one knee (facing +x): back knee on the floor, front foot flat; hips drop by 150
 function drawKneelLegs(ctx, O) {
   const leg = (P, seed, col) => { ink(ctx, P, 44, { seed, taper: false, wob: 0.05 }); const o = reg(seed, 1); ink(ctx, move(P, o[0] * 0.6, o[1] * 0.6), 35, { seed: seed + 1, taper: false, wob: 0.04, color: col }); };
@@ -151,6 +169,7 @@ function drawHead(ctx, pose, view, face, t, O) {
   if (O.band) ink(ctx, spline([[-54, -512], [-24, -552], [22, -560], [52, -536]], false, 6), 10, { color: O.band, seed: 69, taper: false });
   const E = side ? [[30, -492]] : [[6, -490], [38, -493]];
   E.forEach(([x, y], i) => eye(ctx, x + look[0], y + look[1], face, blink, i, i === 1 ? 0.78 : 1));
+  if (O.cut === 'dress') shape(ctx, ellipse(-40, -440, 5.5, 5.5, 12), { fill: PAL.white, line: 2.4, seed: 71, grain: 0, breaks: 0 });   // pearl earring
   mouth(ctx, side ? 32 : 28, -432, face);
   cheeks(ctx, side ? [[2, -458]] : [[-14, -458]]);
 }
@@ -160,9 +179,11 @@ function eye(ctx, x, y, face, blink, i, sx = 1) {
     const up = face === 'happy' || face === 'wink';
     ink(ctx, up ? [[x - 8 * sx, y + 3], [x, y - 5], [x + 8 * sx, y + 3]] : [[x - 8 * sx, y], [x + 8 * sx, y]], 4, { seed: 80 + i, taper: false });
   } else {
-    const r = face === 'wow' ? 8.5 : 6.8;
-    shape(ctx, ellipse(x, y, r * 0.8 * sx, r * 1.3, 14), { fill: PAL.ink, line: 0, grain: 0, off: [0, 0] });
-    shape(ctx, ellipse(x + 1.5, y - 3.5, 2.2, 2.6, 8), { fill: PAL.white, line: 0, grain: 0, off: [0, 0] });
+    const r = face === 'wow' ? 11.5 : 9.5, low = face === 'focus' ? 0.72 : 1;   // a white almond, a big pupil set toward the look, one heavy upper lid
+    shape(ctx, ellipse(x, y, r * 0.98 * sx, r * 1.28 * low, 18), { fill: PAL.white, line: 2.6, seed: 84 + i, grain: 0, off: [0, 0], breaks: 0 });
+    shape(ctx, ellipse(x + 2.4 * sx, y + 1, r * 0.5 * sx, r * 0.72 * low, 14), { fill: PAL.ink, line: 0, grain: 0, off: [0, 0] });
+    shape(ctx, ellipse(x + 3.8 * sx, y - 2.6, 1.9, 2.2, 8), { fill: PAL.white, line: 0, grain: 0, off: [0, 0] });
+    ink(ctx, spline([[x - r * 1.45 * sx, y - r * 0.35], [x - r * 0.6 * sx, y - r * 1.12 * low], [x + r * 0.95 * sx, y - r * 0.8 * low]], false, 5), 4.4, { seed: 87 + i, taper: true });
   }
   const by = face === 'wow' ? y - 25 : face === 'focus' ? y - 14 : y - 19, tilt = face === 'focus' ? (i ? -3 : 3) : 0;
   ink(ctx, [[x - 9 * sx, by + tilt], [x + 9 * sx, by - tilt - 2]], 3.4, { seed: 90 + i, taper: true });

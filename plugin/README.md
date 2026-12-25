@@ -22,11 +22,11 @@ In Claude Code 2.1.275 or later:
 
 ## What you need
 
-Node.js 22 or newer, ffmpeg, and Chrome or Chromium. The setup skill checks them and asks before it installs anything.
+Node.js 22.19 or newer, ffmpeg, and Chrome or Chromium. The setup skill checks them and asks before it installs anything.
 
 ## What it runs and downloads
 
-- `npx -y hyperframes@0.8.96` (pinned) from npm: lint, stills, transcription of the user's own voice recording, and the MP4 render. HyperFrames downloads Chrome the first time, and its transcribe step downloads a local speech-to-text model (Parakeet) once.
+- `npx -y hyperframes@0.10.46` (pinned) from npm: lint, stills, transcription of the user's own voice recording, and the MP4 render. HyperFrames downloads Chrome the first time, and its transcribe step downloads a local speech-to-text model (Parakeet) once.
 - The starter files load GSAP 3.12.5 from cdn.jsdelivr.net when Chrome renders the film.
 - In episode mode the agent searches the web for facts about the topic you give it.
 - ffmpeg and Node.js on your computer for sound and the helper tools. The setup skill installs a missing tool only with your yes.

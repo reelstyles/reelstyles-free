@@ -27,7 +27,7 @@ ARE a giant green Y, the BAKERY neon, an alphabet strip, book spines with letter
    - neighbouring shots differ in set, size or move (a new picture every 2 s);
    - a `sub` line (or the voice timings) for every shot that has words.
 5. **Voice and subtitles.** Make the voice (RENDER.md step 4: Kokoro, `npx hyperframes tts`, or the user's ElevenLabs file),
-   then word timings: `npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json > words.json` (or ElevenLabs alignment JSON),
+   then word timings: `npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json > words.json` (or ElevenLabs alignment JSON),
    then `node tools/timings.mjs words.json > timings.js`. Set each shot's `d` so the cuts land on the words. Without a voice,
    leave `TIMINGS = null`: each shot's `sub` is spread over the shot. Subtitles sit in the band above every head, 1-3 words a
    line, the spoken word in amber. A cast member with `talk: true` moves the mouth while its shot's words are spoken.

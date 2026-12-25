@@ -4,8 +4,8 @@ Every kit has its own `RENDER.md` with the exact files to edit; this is the shar
 
 ## 0. Requirements (once)
 
-- Node.js ≥ 22 and ffmpeg on the PATH. Chrome is downloaded by HyperFrames itself on first use.
-- HyperFrames runs through `npx`, pinned to the version this kit was tested with: `npx -y hyperframes@0.8.96 <command>`. Check the machine with `npx -y hyperframes@0.8.96 doctor`.
+- Node.js ≥ 22.19 and ffmpeg on the PATH. Chrome is downloaded by HyperFrames itself on first use.
+- HyperFrames runs through `npx`, pinned to the version this kit was tested with: `npx -y hyperframes@0.10.46 <command>`. Check the machine with `npx -y hyperframes@0.10.46 doctor`.
 - Internet on first run (npm package, Chrome, gsap from jsDelivr). After that, renders run locally; nothing is uploaded.
 
 ## 1. Set up the project
@@ -21,8 +21,8 @@ Edit the film (the kit's RENDER.md says which file) and keep the root `data-dura
 ## 2. Look before you render (stills)
 
 ```sh
-npx -y hyperframes@0.8.96 lint .                                   # must be 0 errors
-npx -y hyperframes@0.8.96 snapshot . --at 1,4,8,12 --no-end -o snapshots
+npx -y hyperframes@0.10.46 lint .                                   # must be 0 errors
+npx -y hyperframes@0.10.46 snapshot . --at 1,4,8,12 --no-end -o snapshots
 ```
 
 Open the PNGs in `snapshots/` and check them against `REVIEW.md`. Fix and repeat: plan at least 3 still rounds (blocking → acting/composition → polish). Stills are cheap, full renders are not.
@@ -30,7 +30,7 @@ Open the PNGs in `snapshots/` and check them against `REVIEW.md`. Fix and repeat
 ## 3. Render
 
 ```sh
-npx -y hyperframes@0.8.96 render . -o out.mp4 --quality looks --workers 2
+npx -y hyperframes@0.10.46 render . -o out.mp4 --quality looks --workers 2
 ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4   # check the length
 ```
 
@@ -51,9 +51,9 @@ Write the narration first, render the voice, then time the shots to it.
 ```sh
 python3 -m venv ~/.kokoro && ~/.kokoro/bin/pip install kokoro-onnx soundfile   # once (Python ≥ 3.10)
 export HYPERFRAMES_PYTHON=~/.kokoro/bin/python                                 # HyperFrames uses this python for TTS
-npx -y hyperframes@0.8.96 tts --list                                  # voices (the model downloads on first use)
-npx -y hyperframes@0.8.96 tts script.txt -o audio/voice.wav -v am_michael -s 0.95
-npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json          # word-level timestamps for cueing shots
+npx -y hyperframes@0.10.46 tts --list                                  # voices (the model downloads on first use)
+npx -y hyperframes@0.10.46 tts script.txt -o audio/voice.wav -v am_michael -s 0.95
+npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json          # word-level timestamps for cueing shots
 ```
 
 **Option B: an ElevenLabs voice.** The user makes the narration in their own ElevenLabs account (their plan's licence terms apply; free plans are non-commercial), downloads it and saves it as `audio/voice.mp3` in the film folder. Never ask for, read or store an API key: the user brings the audio file.
@@ -86,7 +86,8 @@ Then add one audio clip inside the root element of `index.html` (its `data-durat
 
 ## Troubleshooting
 
-- **Black or blank frames:** a JS error. `npx -y hyperframes@0.8.96 validate .` prints the console errors.
+- **Black or blank frames:** a JS error. `npx -y hyperframes@0.10.46 validate .` prints the console errors.
 - **Frames differ between renders, or jitter:** something uses `Math.random`, `Date` or `performance.now`. Every frame must be a pure function of the film time.
 - **Wrong font in stills:** the font did not load; keep the `fonts/` folder next to `index.html`.
+- **"kept the page busy for 45000ms":** the page takes longer to build than HyperFrames allows, mostly a 3D kit on a computer without a graphics card. `bash tools/render.sh` already sets longer limits. With a direct `render` command, set them first: `export PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS=600000 PRODUCER_PLAYER_READY_TIMEOUT_MS=300000` (PowerShell: `$env:PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS=600000; $env:PRODUCER_PLAYER_READY_TIMEOUT_MS=300000`).
 - **Render killed (out of memory):** use `--workers 1`.

@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -58,8 +58,8 @@
     },
     {
       "path": "RENDER.md",
-      "bytes": 5299,
-      "sha256": "22819380b8b0bb12c78fc3fd1b2b6c2e9b2d6dec1154ba220a218012f698ae31"
+      "bytes": 5312,
+      "sha256": "4b27a32277be37c5b15dfebbfc01a67fcde1f513a753348f192dec2da2d0e083"
     },
     {
       "path": "RUBRIC.md",
@@ -68,8 +68,8 @@
     },
     {
       "path": "STORY.md",
-      "bytes": 10699,
-      "sha256": "66cbc247c5436790a7e2650ac124a4cf19a9283c1100c9ecbf84d6f07981d23d"
+      "bytes": 10691,
+      "sha256": "36ab229bf8a822c96c224ab4c1c625f756f3534f8cfd2238114ce043e7fecc34"
     },
     {
       "path": "STYLE.md",
@@ -138,8 +138,8 @@
     },
     {
       "path": "characters/cast.js",
-      "bytes": 44166,
-      "sha256": "d7891c5f9a8cb63a8d6812f405df154f5d736ba48903e922798947b236d5b9f6"
+      "bytes": 53701,
+      "sha256": "bf47bf95a08a06ea7b37626808e9e0baddff13a916f4681bd860ef16c9031557"
     },
     {
       "path": "characters/courier.js",
@@ -243,8 +243,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/story-audio.mjs",

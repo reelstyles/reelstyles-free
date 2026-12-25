@@ -1,6 +1,6 @@
-/* characters/people.js: the dark-keynote STORY CAST. Posable people in the kit's surface language: navy raised bodies with a
-   2 px hairline and a top highlight, light heads and hands, a dark glass visor face whose eyes and mouth are drawn in light
-   (the same screen face as the app hero in cast.js), one category hue per person on collar / scarf / buttons / hood.
+/* characters/people.js: the dark-keynote STORY CAST, posable people. This file owns the motion (acts, emotions, joints, the cane,
+   what the layout guard measures); characters/figure.js draws the person from each pose. One category hue per person
+   (collar, cuffs, buttons) and one fixed outfit, face and hair.
    Classic script after engine/dk.js (+ engine/dk-v.js + engine/safe.js in 9:16). Pure function of t: call draw() every frame.
      var kid = DK.person(parent, { kind: 'child' | 'woman' | 'man' | 'elder', name, seed })
      kid.draw({ x, y, s, dir, act, u, emo, talk, role, v, seatH, hold })
@@ -20,10 +20,10 @@
    bigger part), walk / run cycles bob and swing opposite arms; the body squashes on landings. */
 (function () {
   var PEOPLE = (DK.PEOPLE = {
-    man:   { leg: [178, 168], torso: 250, tw: 186, hw: 150, hh: 162, limb: 52, arm: [148, 136], tone: '#7CA8FF', hair: 'short', cloth: ['#2E3A58', '#1C2436'], pants: '#161C2B' },
-    woman: { leg: [170, 160], torso: 230, tw: 160, hw: 142, hh: 156, limb: 44, arm: [138, 126], tone: '#B58CFF', hair: 'long', dress: true, cloth: ['#3A3460', '#211D3A'], pants: '#1A1830' },
-    elder: { leg: [156, 148], torso: 222, tw: 176, hw: 142, hh: 154, limb: 46, arm: [132, 124], tone: '#FFB454', hair: 'white', stoop: 9, cane: true, glasses: true, cloth: ['#3D3A3F', '#24222A'], pants: '#1B1D26' },
-    child: { leg: [104, 98], torso: 156, tw: 128, hw: 140, hh: 150, limb: 38, arm: [92, 84], tone: '#5ED6A8', hair: 'puffs', pack: true, cloth: ['#24504A', '#173430'], pants: '#162030' },
+    man:   { leg: [178, 168], torso: 250, tw: 186, hw: 150, hh: 162, limb: 52, arm: [148, 136], tone: '#7CA8FF', role: 'man', hair: 'short', hairC: '#2A1E22', skin: '#B9805C', eye: '#4A2E1C', wear: '#4A62A0', legs: '#39415C', shoe: '#8A5A3C', shirt: '#E6ECF8', jacket: true, beard: true, cloth: ['#2E3A58', '#1C2436'], pants: '#161C2B' },
+    woman: { leg: [170, 160], torso: 230, tw: 160, hw: 142, hh: 156, limb: 44, arm: [138, 126], tone: '#B58CFF', role: 'woman', hair: 'long', hairC: '#4A2C36', hairHi: '#D08AA0', skin: '#D9A07E', eye: '#3C5A48', wear: '#7A5BC0', legs: '#3B355C', shoe: '#B58CFF', dress: true, cloth: ['#3A3460', '#211D3A'], pants: '#1A1830' },
+    elder: { leg: [156, 148], torso: 222, tw: 176, hw: 142, hh: 154, limb: 46, arm: [132, 124], tone: '#FFB454', role: 'elder', hair: 'white', hairC: '#E2E7F2', hairHi: '#FFFFFF', skin: '#E3B08E', eye: '#4C78A8', wear: '#7C5A48', legs: '#4C5068', shoe: '#6E4630', shirt: '#F0E4D0', jacket: true, tache: true, stoop: 9, cane: true, glasses: true, cloth: ['#3D3A3F', '#24222A'], pants: '#1B1D26' },
+    child: { leg: [104, 98], torso: 156, tw: 128, hw: 140, hh: 150, limb: 38, arm: [92, 84], tone: '#5ED6A8', role: 'child', hair: 'puffs', hairC: '#3A2430', hairHi: '#B07A8C', skin: '#C88C66', eye: '#5A3420', wear: '#2E9C86', legs: '#46588C', shoe: '#F2F5FA', pack: true, cloth: ['#24504A', '#173430'], pants: '#162030' },
   });
   var R = Math.PI / 180, cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var io = function (k) { k = cl(k, 0, 1); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
@@ -32,7 +32,6 @@
   var px = function (v) { return v.toFixed(1) + 'px'; };
   var SURF = function (c) { return 'linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%),linear-gradient(180deg,' + c[0] + ',' + c[1] + ')'; };
   var EDGE = '2px solid rgba(255,255,255,.22)', SKIN = 'linear-gradient(180deg,#D5DCE8,#98A3B8)';
-  var EYE = { calm: 'var(--accent)', happy: 'var(--accent)', laughing: 'var(--accent)', sad: '#8DB6FF', angry: '#FF5C6C', surprised: '#F2F5FA', scared: '#BFD3FF' };
 
   function base() { return { dx: 0, dy: 0, rot: 0, lean: 0, head: 0, sh: [4, -4], el: [10, 10], hip: [0, 0], kn: [0, 0], sq: 1, point: 0 }; }
   function idle(p, u) {
@@ -80,7 +79,7 @@
         p.sh[1] = k; p.el[1] = 6 + 20 * (1 - spr(u - 0.15)); p.lean += 5 * spr(u - 0.15); p.head -= 4; p.point = 1; return p;
       case 'wave':
         idle(p, u); k = spr(u - 0.08) - 0.08 * io(u / 0.08);
-        p.sh[1] = 150 * k; p.el[1] = 30 + (u > 0.3 ? 30 * Math.sin(2 * Math.PI * 2.1 * (u - 0.3)) : 0); p.lean -= 2; p.head -= 4; return p;
+        p.sh[1] = 168 * k; p.el[1] = 24 + (u > 0.3 ? 30 * Math.sin(2 * Math.PI * 2.1 * (u - 0.3)) : 0); p.lean -= 2; p.head -= 4; return p;
       case 'hug':
         idle(p, u); k = spr(u); p.sh = [lerp(60, 72, k), lerp(60, 78, k)]; p.el = [lerp(10, 78, k), lerp(10, 84, k)]; p.lean += 10 * k; p.head += 10 * k; p.dx = 6 * Math.sin(u * 2); return p;
       case 'hugdown': { var hq = act('hug', u, D, o); hq.hip = [80, -10]; hq.kn = [80, 100]; hq.dy = D.leg[1] * 0.98; return hq; }   // kneel to hug a child
@@ -155,58 +154,19 @@
     if (D.hair === 'long') hairB = el(head, { left: px(-D.hw * 0.62), top: px(-D.hh * 0.96), width: px(D.hw * 1.24), height: px(D.hh * 1.55), borderRadius: px(D.hw * 0.6) + ' ' + px(D.hw * 0.6) + ' 30px 30px', background: SURF(['#4A3D6E', '#2A2244']), border: '2px solid rgba(181,140,255,.45)', transformOrigin: '50% 10%' }, true);
     el(head, { left: px(-lb * 0.35), top: '-14px', width: px(lb * 0.7), height: '24px', background: '#7C879C' });   // neck
     var skull = el(head, { left: px(-D.hw / 2), top: px(-D.hh), width: px(D.hw), height: px(D.hh), borderRadius: '46% 46% 40% 40%', background: SKIN, border: '2px solid rgba(255,255,255,.45)', boxShadow: 'inset 0 -10px 0 rgba(0,0,0,.12)' }, true);
-    var hair = { short: [['-4%', '-8%', '108%', '40%', '50% 50% 18% 18%', SURF(['#3A4566', '#1E2536'])]],
-      long: [['-6%', '-8%', '112%', '36%', '50% 50% 30% 20%', SURF(['#4A3D6E', '#2A2244'])]],
-      white: [['-8%', '6%', '24%', '34%', '50%', 'linear-gradient(#F2F5FA,#C9D1E0)'], ['84%', '6%', '24%', '34%', '50%', 'linear-gradient(#F2F5FA,#C9D1E0)'], ['26%', '-6%', '22%', '16%', '50%', 'linear-gradient(#F2F5FA,#C9D1E0)']],
-      puffs: [['-14%', '-14%', '40%', '40%', '50%', SURF(['#3A4566', '#1E2536'])], ['74%', '-14%', '40%', '40%', '50%', SURF(['#3A4566', '#1E2536'])], ['4%', '-6%', '92%', '28%', '50% 50% 20% 20%', SURF(['#3A4566', '#1E2536'])]] }[D.hair];
-    hair.forEach(function (h) { el(skull, { left: h[0], top: h[1], width: h[2], height: h[3], borderRadius: h[4], background: h[5], border: '2px solid rgba(255,255,255,.2)' }); });
-    var vis = el(skull, { left: '19%', top: '30%', width: '74%', height: '56%', borderRadius: '34%', background: '#090D15', border: '2px solid rgba(255,255,255,.1)', overflow: 'hidden', boxShadow: 'inset 0 0 20px rgba(0,0,0,.9)' });
-    var vw = D.hw * 0.74, vh = D.hh * 0.56;
-    if (D.glasses) [0.34, 0.7].forEach(function (x) { el(skull, { left: px(D.hw * 0.19 + vw * x - vw * 0.15), top: px(D.hh * 0.3 + vh * 0.2), width: px(vw * 0.3), height: px(vh * 0.44), borderRadius: '30%', border: '4px solid rgba(255,196,107,.85)', zIndex: 3 }); });
-    var eyes = [0, 1].map(function () { return el(vis, { transformOrigin: '50% 50%' }); }), brows = [0, 1].map(function () { return el(vis, { height: px(vh * 0.07), borderRadius: '6px', transformOrigin: '50% 50%' }); });
-    var mouth = el(vis, { transformOrigin: '50% 50%' }), tears = [0, 1].map(function () { return el(vis, { width: px(vw * 0.08), height: px(vh * 0.16), borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: '#9CC2FF', boxShadow: '0 0 10px #9CC2FF' }); });
-    var sweat = el(skull, { right: '-6%', top: '10%', width: px(D.hw * 0.1), height: px(D.hh * 0.14), borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: '#BFD3FF', boxShadow: '0 0 10px #BFD3FF', display: 'none' });
     var armF = limb(torso, -D.tw * 0.26, D.arm[0], D.arm[1], 3, cloth); armF.a.style.top = px(shY - lb / 2);
     var finger = el(armF.end, { left: px(lb * 0.36), top: px(lb * 0.7), width: px(lb * 0.36), height: px(lb * 0.9), borderRadius: px(lb * 0.2), background: SKIN, border: '2px solid rgba(255,255,255,.4)' });
     var stool = el(root, { left: px(-D.tw * 0.45), width: px(D.tw * 0.9), borderRadius: '16px', background: 'linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 30%),linear-gradient(180deg,#2C3550,#151B29)', border: '2px solid rgba(255,255,255,.22)', display: 'none', zIndex: 0 });   // a seat when the place has none
     root.insertBefore(stool, flip);
+    // the drawn person (characters/figure.js) sits over the joint boxes; those stay in the page, invisible, so the layout guard still measures the real pose
+    var FX = 0, FY = Math.round(Math.max(D.arm[0] + D.arm[1] + lb * 2 + L + D.torso, H * 1.16)) + 130, RES = 0, cv = document.createElement('canvas'), g2 = cv.getContext('2d');
+    Object.assign(cv.style, { position: 'absolute', top: -FY + 'px', height: FY + 130 + 'px', maxWidth: 'none' }); flip.appendChild(cv); body.style.visibility = 'hidden';
+    function fit(wide, res) {   // the canvas is as big as the pose and the camera need, no bigger: a render paints it on every frame
+      if (wide === FX && res === RES) return;
+      FX = wide; RES = res; cv.width = FX * 2 * RES; cv.height = (FY + 130) * RES; cv.style.left = -FX + 'px'; cv.style.width = FX * 2 + 'px';
+    }
     var cane = D.cane ? el(root, { width: '16px', borderRadius: '8px', background: 'linear-gradient(90deg,#C9873A,#7A4E1E)', border: '2px solid rgba(255,196,107,.5)', zIndex: 5 }, true) : null;
 
-    function face(e, t, talk) {
-      var col = EYE[e] || EYE.calm, cx = [vw * 0.34, vw * 0.7], blink = ((t + seed * 1.7) % 2.7) < 0.12;
-      eyes.forEach(function (E, j) {
-        var S = E.style, w = vw * 0.14, h = vh * 0.36, y = vh * 0.24, r = '40px', rot = 0, shape = 'fill', bl = blink;
-        if (e === 'happy' || e === 'laughing') { w = vw * 0.22; h = vh * 0.2; y = vh * 0.3; shape = 'arc'; bl = false; if (e === 'laughing') { h = vh * 0.16; y = vh * 0.26; } }
-        else if (e === 'sad') { h = vh * 0.26; y = vh * 0.32; rot = j ? -14 : 14; }
-        else if (e === 'angry') { w = vw * 0.18; h = vh * 0.14; y = vh * 0.34; r = '8px'; rot = j ? -14 : 14; }
-        else if (e === 'surprised') { w = h = vh * 0.38; y = vh * 0.2; r = '50%'; }
-        else if (e === 'scared') { w = h = vh * 0.2; y = vh * 0.3; r = '50%'; }
-        S.width = px(w); S.height = px(h); S.left = px(cx[j] - w / 2); S.top = px(y);
-        if (shape === 'arc') { S.background = 'none'; S.border = px(vh * 0.08) + ' solid ' + col; S.borderBottom = 'none'; S.borderRadius = px(w) + ' ' + px(w) + ' 0 0'; S.boxShadow = 'none'; }
-        else { S.background = col; S.border = 'none'; S.borderRadius = r; S.boxShadow = '0 0 16px ' + col; }
-        S.transform = 'rotate(' + rot + 'deg)' + (bl ? ' scaleY(0.12)' : '') + (e === 'scared' ? ' translateX(' + px(Math.sin(t * 40) * 1.5) + ')' : '');
-      });
-      var bA = { angry: [22, -22], sad: [-16, 16], scared: [-14, 14], surprised: [0, 0], happy: [-6, 6], laughing: [-8, 8] }[e] || [0, 0];
-      var bY = e === 'surprised' ? vh * 0.03 : e === 'angry' ? vh * 0.2 : vh * 0.1;
-      brows.forEach(function (B, j) { var S = B.style, w = vw * 0.22; S.width = px(w); S.left = px(cx[j] - w / 2); S.top = px(bY); S.background = col; S.opacity = e === 'calm' ? 0.55 : 1; S.transform = 'rotate(' + bA[j] + 'deg)'; });
-      var M = mouth.style, mx = vw * 0.53, my = vh * 0.72; M.border = 'none'; M.background = 'none'; M.boxShadow = '0 0 14px ' + col; M.transform = 'none';
-      var open = typeof talk === 'number' ? talk : talk ? Math.abs(Math.sin(t * 11)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 3.3))) : -1;
-      var set = function (w, h, y) { M.width = px(w); M.height = px(h); M.left = px(mx - w / 2); M.top = px(y - h / 2); };
-      if (open >= 0 && e !== 'laughing') { set(vw * (e === 'happy' ? 0.3 : 0.22), vh * (0.06 + 0.24 * open), my); M.background = col; M.borderRadius = '50%'; }
-      else if (e === 'happy') { set(vw * 0.36, vh * 0.2, my - vh * 0.06); M.border = px(vh * 0.07) + ' solid ' + col; M.borderTop = 'none'; M.borderRadius = '0 0 ' + px(vw) + ' ' + px(vw); }
-      else if (e === 'laughing') { set(vw * 0.38, vh * (0.2 + 0.06 * Math.abs(Math.sin(t * 13))), my - vh * 0.02); M.background = col; M.borderRadius = '6px 6px ' + px(vw * 0.2) + ' ' + px(vw * 0.2); }
-      else if (e === 'sad') { set(vw * 0.3, vh * 0.14, my + vh * 0.02); M.border = px(vh * 0.06) + ' solid ' + col; M.borderBottom = 'none'; M.borderRadius = px(vw) + ' ' + px(vw) + ' 0 0'; }
-      else if (e === 'angry') { set(vw * 0.32, vh * 0.08, my); M.background = col; M.borderRadius = '4px'; }
-      else if (e === 'surprised') { set(vh * 0.2, vh * 0.24, my); M.border = px(vh * 0.06) + ' solid ' + col; M.borderRadius = '50%'; }
-      else if (e === 'scared') { set(vw * 0.3, vh * 0.07, my); M.background = col; M.borderRadius = '4px'; M.transform = 'skewY(' + (Math.sin(t * 30) * 8).toFixed(1) + 'deg)'; }
-      else { set(vw * 0.2, vh * 0.06, my); M.background = col; M.borderRadius = '6px'; }
-      tears.forEach(function (T, j) {
-        var on = e === 'sad', f = ((t * 0.9 + j * 0.47 + seed) % 1);
-        T.style.display = on ? 'block' : 'none'; if (!on) return;
-        T.style.left = px(cx[j] - vw * 0.04 + (j ? 6 : -6)); T.style.top = px(vh * 0.44 + f * vh * 0.56); T.style.opacity = (f < 0.1 ? f * 10 : 1 - Math.max(0, f - 0.75) * 4).toFixed(2);
-      });
-      sweat.style.display = e === 'scared' ? 'block' : 'none'; if (e === 'scared') sweat.style.transform = 'translateY(' + px(((t * 0.8) % 1) * D.hh * 0.3) + ')';
-    }
     var rot2 = function (x, y, d) { var c = Math.cos(d * R), s = Math.sin(d * R); return [x * c - y * s, x * s + y * c]; };
     function hand(p, j) {   // forward kinematics: hand centre in body px (feet at 0,0)
       var e = rot2(0, D.arm[1] + lb * 0.45, -p.el[j]), a = rot2(e[0], e[1] + D.arm[0], -p.sh[j]), t = rot2(sx[j] + a[0], shY + a[1], p.lean);
@@ -244,11 +204,13 @@
       stool.style.display = sitting ? 'block' : 'none';
       if (sitting) { stool.style.top = px(-sh0); stool.style.height = px(sh0); stool.style.transform = 'translateX(' + px(-D.leg[0] * 0.15 * dir) + ')'; }
       if (cane) {
-        cane.style.display = caneOn ? 'block' : 'none';
+        cane.style.display = caneOn ? 'block' : 'none'; cane.style.visibility = 'hidden';
         if (caneOn) { var hp = hand(p, 1), b2 = rot2(hp[0], hp[1], p.rot), hx = (b2[0] + p.dx) * dir, hy = b2[1] + p.dy;
           cane.style.left = px(hx - 8); cane.style.top = px(hy - 10); cane.style.height = px(Math.max(40, -hy + 10)); }
       }
-      face(e, u + (q.t || 0), p.talk ? (q.talk == null ? 1 : q.talk) : q.talk);
+      fit(Math.round(H * (Math.abs(p.rot) > 12 ? 1.2 : 0.62)), s > 1.05 ? 1.5 : s > 0.7 ? 1.25 : 1);
+      g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, cv.width, cv.height); g2.setTransform(RES, 0, 0, RES, FX * RES, FY * RES);
+      DK.figure(g2, D, p, { t: u + (q.t || 0) + seed * 1.7, emo: e, talk: p.talk ? (q.talk == null ? 1 : q.talk) : q.talk, cane: caneOn, light: (q.light || 1) * dir });
       me.pose = p;
       me.role = q.role || null;
     };

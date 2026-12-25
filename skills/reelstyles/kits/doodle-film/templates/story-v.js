@@ -58,7 +58,7 @@ const SHOTLIST = [
   { len: 1.8, set: 'night', time: 'night', size: 'wide', move: 'still', cut: 'hard', sub: 'Nana came with her lantern.',
     cast: [{ who: 'nana', x: -300, to: -140, act: 'walk', ex: 'content', hold: 'lantern' }, { who: 'pip', x: 110, act: 'sit+cry', ex: [[0, 'sad'], [1.2, 'surprised']], dir: -1 }] },
   { len: 1.8, set: 'night', time: 'night', mood: 'warm', size: 'medium', move: 'push', cut: 'hard', sub: '"Don\'t cry, little one."', mark: ['heart', 0, -170],
-    cast: [{ who: 'pip', x: -40, act: 'hug', ex: [[0, 'sad'], [0.9, 'content']], partner: 1, dir: 1 }, { who: 'nana', x: 85, act: 'hug', ex: 'content', talk: [0.1, 1.3], partner: 0, dir: -1 }] },
+    cast: [{ who: 'pip', x: -78, act: 'hug', ex: [[0, 'sad'], [0.9, 'content']], partner: 1, dir: 1 }, { who: 'nana', x: 88, act: 'hug', ex: 'content', talk: [0.1, 1.3], partner: 0, dir: -1 }] },
   { len: 1.8, set: 'night', time: 'night', size: 'ots', move: 'push', cut: 'hard', sub: '"Listen... a tiny bell!"', mark: ['music', -170, -120],
     cast: [{ who: 'nana', x: 175, act: 'point', ex: 'happy', talk: [0.05, 1.4], dir: -1, hold: 'lantern' }, { who: 'pip', x: -150, act: 'idle', dir: 1 }] },
   { len: 1.8, set: 'night', time: 'night', size: 'wide', move: 'truck', cut: 'hard', sub: 'They followed it, hand in hand.',

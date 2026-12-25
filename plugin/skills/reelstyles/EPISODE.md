@@ -34,13 +34,13 @@ Order: `fit → say what's coming → facts → script → stop 1 (board) → vo
 
 Copy the kit into the project (`kits/<id>/`, never edit it in place), read `FILM.md` and its `read_first` files, then write the shot plan:
 one row per line of the script (start, seconds, what the picture shows, the kit template or helper that makes it, 1-5
-words on screen), written as `shots.md` and checked against the script as `FILM.md` "Story first" says before you draw. Build the first beat and take one still per beat with `npx -y hyperframes@0.8.96 snapshot`. Show the
+words on screen), written as `shots.md` and checked against the script as `FILM.md` "Story first" says before you draw. Build the first beat and take one still per beat with `npx -y hyperframes@0.10.46 snapshot`. Show the
 user the stills and the plan and wait for their go. Times are estimates until the voice exists; say so.
 
 ## 5. Voice
 
 Ask the user to record `script.txt` in their own voice and save it as `audio/voice.wav` (`RENDER.md` step 4). Get word timings with
-`npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json`. If they don't want to record, make the film without narration:
+`npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json`. If they don't want to record, make the film without narration:
 words on screen carry the script. Never imitate a real person's voice.
 
 ## 6. Build

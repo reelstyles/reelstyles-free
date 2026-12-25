@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -64,8 +64,8 @@
     },
     {
       "path": "STORY.md",
-      "bytes": 13765,
-      "sha256": "f86ff0bd17f42d31476943a8b5995424086818a0910aa31b2f593e1e9bb985e5"
+      "bytes": 13615,
+      "sha256": "f56c8a66e0fcd9e5a53732d9e6853c68423c153e0cc18dc224a620d761a81c56"
     },
     {
       "path": "STYLE.md",
@@ -88,9 +88,14 @@
       "sha256": "f894f7e9d4da27297dcbfa022b9848e2b31d4dc6240cd532bef9829d4b7b8fb4"
     },
     {
+      "path": "characters/figure.js",
+      "bytes": 27891,
+      "sha256": "5c95a06e70d0c96b36ca9b907012f60552286d4a1be62a98c78337e4fefcff43"
+    },
+    {
       "path": "characters/people.js",
-      "bytes": 27976,
-      "sha256": "ffa27b6ddaa730e959df2de2be8b6e03e780afebcac66635995d4e42c189a2f8"
+      "bytes": 23403,
+      "sha256": "7a1e773944654ef5d0f2ec0dae4a40190fa2a0b8f8cc74f84332768cea155bc7"
     },
     {
       "path": "engine/dk-v.css",
@@ -135,7 +140,7 @@
     {
       "path": "film.js",
       "bytes": 8638,
-      "sha256": "edfa006ccd53b42279394ea92d41c6b5eb26b5762537a8599143012b550a1656"
+      "sha256": "7cf13cceb4d1cc3929124e7e77e8997089ec90fe1f60e61b613a6ae6d15a147c"
     },
     {
       "path": "fonts/Inter-400.woff2",
@@ -179,8 +184,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 2229,
-      "sha256": "e7867450725138bb33090768dbd638c824921da3fc6b28cf81560ee7f3c08291"
+      "bytes": 2306,
+      "sha256": "1114b49c2a9cee8b6a2bac9692804dd700d8909bda3649761c8ab30886f7e87c"
     },
     {
       "path": "sets/places.js",
@@ -205,12 +210,12 @@
     {
       "path": "templates/story-v.js",
       "bytes": 8638,
-      "sha256": "edfa006ccd53b42279394ea92d41c6b5eb26b5762537a8599143012b550a1656"
+      "sha256": "7cf13cceb4d1cc3929124e7e77e8997089ec90fe1f60e61b613a6ae6d15a147c"
     },
     {
       "path": "templates/story.html",
-      "bytes": 2096,
-      "sha256": "9e658c1a8e64a2bb783f7f5f34361b3c4eb88ad6f75ada4fa5220b2d46334c01"
+      "bytes": 2173,
+      "sha256": "668e99bbfaf953f89f498ed1dec21c528d18947d067e2f6efbcbb3fe4505d190"
     },
     {
       "path": "templates/vertical.html",
@@ -229,8 +234,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/vcheck.sh",

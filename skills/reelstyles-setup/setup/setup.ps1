@@ -5,7 +5,7 @@
 #   ... setup.ps1 test                                                             5 s smoke render, prints the mp4 path and the render time
 # Only winget (or your fnm / nvm-windows) installs anything. No telemetry: HyperFrames' own is switched off below.
 $ErrorActionPreference = 'Continue'   # 'Stop' turns any native stderr line into an error in PowerShell 5.1
-$HF = 'hyperframes@0.8.96'; $NODE_MIN = 22; $DISK_MIN_GB = 2
+$HF = 'hyperframes@0.10.46'; $NODE_MIN = '22.19'; $DISK_MIN_GB = 2
 $env:HYPERFRAMES_NO_TELEMETRY = '1'; $env:DO_NOT_TRACK = '1'; $env:HYPERFRAMES_NO_UPDATE_CHECK = '1'; $env:HYPERFRAMES_NO_FEEDBACK = '1'
 $REPO = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path -replace '\\', '/'
 $Cmd = $args[0]; $Rest = @($args | Select-Object -Skip 1)
@@ -18,7 +18,7 @@ function Ok($m) { Write-Host "  ok      $m" -ForegroundColor Green }
 function Bad($m) { Write-Host "  MISSING $m" -ForegroundColor Red }
 function Note($m) { Write-Host "  --      $m" -ForegroundColor Yellow }
 function Hf { & npx.cmd -y $HF @args }   # npx.cmd, not npm's npx.ps1 shim: splatting through that shim lost the arguments ("No command specified", 11-14)
-function NodeOk { if (-not (Has node)) { return $false }; [int](& node -p "process.versions.node.split('.')[0]") -ge $NODE_MIN }
+function NodeOk { if (-not (Has node)) { return $false }; [version](& node -p 'process.versions.node') -ge [version]$NODE_MIN }
 function ChromeOk {
   if (-not (NodeOk)) { return $false }
   $j = (Hf doctor --json 2>$null) -join "`n"
@@ -52,8 +52,8 @@ function Check {
 function CmdFor($t) {
   switch ($t) {
     'node' {
-      if (Has fnm) { return "fnm install $NODE_MIN; fnm use $NODE_MIN" }
-      if (Has nvm) { return "nvm install $NODE_MIN; nvm use $NODE_MIN" }   # nvm-windows
+      if (Has fnm) { return "fnm install 22; fnm default 22; fnm use 22" }
+      if (Has nvm) { return "nvm install 22; nvm use 22" }   # nvm-windows
       if (Has winget) { return 'winget install -e --id OpenJS.NodeJS.LTS' }
     }
     'ffmpeg' { if (Has winget) { return 'winget install -e --id Gyan.FFmpeg' } }

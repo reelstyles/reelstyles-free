@@ -8,7 +8,7 @@
 #   bash setup/setup.sh test                       5 s smoke render, prints the mp4 path and the render time
 # Only official package managers (Homebrew, apt, dnf, winget) and the official nvm installer. No telemetry: HyperFrames' own is switched off below.
 set -euo pipefail
-HF="hyperframes@0.8.96"; NODE_MIN=22; NVM_VER="v0.40.8"; DISK_MIN_GB=2
+HF="hyperframes@0.10.46"; NODE_MIN=22.19; NVM_VER="v0.40.8"; DISK_MIN_GB=2
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_NO_UPDATE_CHECK=1 HYPERFRAMES_NO_FEEDBACK=1
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 winpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }   # Git Bash: /c/x -> C:/x for agents
@@ -32,11 +32,14 @@ pm() {   # the platform's package manager
 }
 SUDO=""; [ "$(id -u 2>/dev/null || echo 1)" != 0 ] && command -v sudo >/dev/null && SUDO="sudo "
 
-node_ok() { command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge $NODE_MIN ]; }
+node_ok() { command -v node >/dev/null && node -e 'const [a,b]=process.versions.node.split(".").map(Number),[c,d]=process.argv[1].split(".").map(Number);process.exit(a>c||a===c&&b>=d?0:1)' "$NODE_MIN" 2>/dev/null; }
 load_nvm() { [ -s "$HOME/.nvm/nvm.sh" ] && { set +u; . "$HOME/.nvm/nvm.sh"; set -u; } || true; }
 chrome_ok() {   # HyperFrames' own Chrome check (it downloads its headless Chrome on `browser ensure`)
   node_ok || return 1
   hf doctor --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(s.slice(s.indexOf("{"))).checks.find(c=>c.name==="Chrome");process.exit(c&&c.ok?0:1)})' 2>/dev/null
+}
+cache_ok() {   # HyperFrames does not run a Chrome from a cache folder that other accounts can write to (Linux with a group-writable ~/.cache)
+  [ "$(os)" = windows ] || [ -n "${HYPERFRAMES_CACHE_DIR:-}" ] || [ ! -d "$HOME/.cache" ] || [ -z "$(find "$HOME/.cache" -maxdepth 0 \( -perm -020 -o -perm -002 \) 2>/dev/null)" ]
 }
 disk_gb() { df -Pk "$HOME" 2>/dev/null | awk 'NR==2{print int($4/1048576)}'; }
 
@@ -48,6 +51,7 @@ check() {
   if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then ok "ffmpeg $(ffmpeg -version | awk 'NR==1{print $3}')"; else bad "ffmpeg + ffprobe"; fail=1; fi
   if command -v git >/dev/null; then ok "git $(git --version | awk '{print $3}')"; else note "git not found (only needed to clone/update the repo; the zip works without it)"; fi
   local gb; gb="$(disk_gb)"; if [ "${gb:-0}" -ge $DISK_MIN_GB ]; then ok "disk: ${gb} GB free"; else bad "disk: ${gb:-?} GB free, need ${DISK_MIN_GB} GB"; fail=1; fi
+  cache_ok || { bad "$HOME/.cache can be changed by other accounts, so HyperFrames will not run Chrome from it (run: chmod go-w \"$HOME/.cache\")"; fail=1; }
   if ! node_ok; then bad "Chrome for HyperFrames (check again after Node is installed)"; fail=1
   elif chrome_ok; then ok "Chrome for HyperFrames ($HF)"
   else bad "Chrome for HyperFrames (run: bash setup/setup.sh install chrome)"; fail=1; fi
@@ -63,13 +67,13 @@ t64() {   # Ubuntu 24.04+ renamed some libraries to <name>t64 (libasound2 became
 cmd_for() {   # prints the exact shell command that installs $1 here, or nothing
   local p; p="$(pm)"
   case "$1:$p" in
-    node:*) if command -v fnm >/dev/null; then echo "fnm install $NODE_MIN && fnm use $NODE_MIN"
-            elif [ -s "$HOME/.nvm/nvm.sh" ]; then echo ". ~/.nvm/nvm.sh && nvm install $NODE_MIN"
+    node:*) if command -v fnm >/dev/null; then echo "fnm install ${NODE_MIN%%.*} && fnm default ${NODE_MIN%%.*}"
+            elif [ -s "$HOME/.nvm/nvm.sh" ]; then echo ". ~/.nvm/nvm.sh && nvm install ${NODE_MIN%%.*} && nvm alias default ${NODE_MIN%%.*}"
             elif [ "$p" = brew ]; then echo "brew install node"
             elif [ "$p" = winget ]; then echo "winget install -e --id OpenJS.NodeJS.LTS"
             else   # Linux / WSL: nvm's official installer, shipped as setup/nvm-install.sh (distro Node packages are often older than $NODE_MIN), no sudo
               local pre=""; command -v curl >/dev/null || case "$p" in apt-get) pre="$(apt curl ca-certificates) && ";; dnf) pre="${SUDO}dnf install -y curl && ";; esac
-              echo "${pre}bash \"$REPO/setup/nvm-install.sh\" && . ~/.nvm/nvm.sh && nvm install $NODE_MIN"
+              echo "${pre}bash \"$REPO/setup/nvm-install.sh\" && . ~/.nvm/nvm.sh && nvm install ${NODE_MIN%%.*} && nvm alias default ${NODE_MIN%%.*}"
             fi ;;
     ffmpeg:brew) echo "brew install ffmpeg" ;;
     ffmpeg:apt-get) apt ffmpeg ;;
@@ -79,6 +83,7 @@ cmd_for() {   # prints the exact shell command that installs $1 here, or nothing
     git:apt-get) apt git ;;
     git:dnf) echo "${SUDO}dnf install -y git" ;;
     git:winget) echo "winget install -e --id Git.Git" ;;
+    cache:*) echo "chmod go-w \"$HOME/.cache\"" ;;
     chrome:*)   # HyperFrames downloads its own headless Chrome; on Linux it needs a few system libraries
       local libs=""
       case "$p" in
@@ -93,6 +98,7 @@ missing() {   # tools that are not there yet
   node_ok || echo node
   { command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; } || echo ffmpeg
   command -v git >/dev/null || echo git
+  cache_ok || echo cache
   chrome_ok || echo chrome
 }
 install() {

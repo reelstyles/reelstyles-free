@@ -1,6 +1,6 @@
 ---
 name: reelstyles-setup
-description: "Set up ReelStyles on this computer for the user's AI agent. Checks and installs Node.js 22+, ffmpeg, Chrome for HyperFrames (and Git Bash on Windows), connects ReelStyles to the user's agents (Claude Code, Codex, OpenCode, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, Roo Code), then renders a 5 s test film. Use when the user says \"set up ReelStyles\", \"install ReelStyles\", or before the first ReelStyles video if setup has not passed."
+description: "Set up ReelStyles on this computer for the user's AI agent. Checks and installs Node.js 22.19+, ffmpeg, Chrome for HyperFrames (and Git Bash on Windows), connects ReelStyles to the user's agents (Claude Code, Codex, OpenCode, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, Roo Code), then renders a 5 s test film. Use when the user says \"set up ReelStyles\", \"install ReelStyles\", or before the first ReelStyles video if setup has not passed."
 ---
 
 # ReelStyles setup
@@ -10,7 +10,7 @@ The scripts live in `setup/` next to this file. Call the folder of this file `<h
 - Windows PowerShell: `powershell -ExecutionPolicy Bypass -File <here>\setup\setup.ps1`
 
 1. **Detect the system.** Find the OS (Windows, macOS, Linux, WSL) and the shell your terminal tool uses, and pick the matching script. On Windows use `setup.ps1` unless your shell is already bash (Git Bash or WSL).
-2. **Check.** Run `SETUP check`. It lists Node.js 22+, ffmpeg + ffprobe, git (on Windows: Git Bash, which every kit's `tools/render.sh` needs), free disk and Chrome for HyperFrames, and exits non-zero if anything required is missing. If it prints READY, go to step 4.
+2. **Check.** Run `SETUP check`. It lists Node.js 22.19+, ffmpeg + ffprobe, git (on Windows: Git Bash, which every kit's `tools/render.sh` needs), free disk and Chrome for HyperFrames, and exits non-zero if anything required is missing. If it prints READY, go to step 4.
 3. **Install what is missing, with the user's OK.**
    - Run `SETUP install --dry-run`. It prints, per missing tool, the exact command it would run (winget, Homebrew, apt or dnf; Node through fnm, nvm or the official nvm installer when the system Node is old).
    - Show the user every command and ask which ones to run. **Never install anything the user has not agreed to**, and say clearly when a command uses `sudo`.
@@ -24,6 +24,7 @@ The scripts live in `setup/` next to this file. Call the folder of this file `<h
 6. **Report plainly.** Tell the user, in a few short lines: what was already there, what you installed, which files you added (or "none"), the test film's path and how long it took. End with: "ReelStyles is ready: ask me for a video in any style from STYLES.md" (`skills/reelstyles/STYLES.md`). If the user also asked for a film, go on with `skills/reelstyles/SKILL.md`.
 
 Notes
+- Linux: if the check says `~/.cache` can be changed by other accounts, run the `chmod go-w` line it prints. HyperFrames does not start a Chrome from a shared cache folder.
 - Nothing here sends data anywhere: HyperFrames telemetry is switched off by the scripts. The first run downloads the HyperFrames npm package and, if no Chrome is installed, its headless Chrome.
 - The scripts are safe to run again; they skip what is already done.
 - On Windows, when your terminal is PowerShell or cmd, run the kits' render script with the full Git Bash path that `setup.ps1 check` prints (a plain `bash` there can be WSL, a different system), for example `& 'C:\Program Files\Git\bin\bash.exe' tools/render.sh`.

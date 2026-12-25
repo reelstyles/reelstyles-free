@@ -74,7 +74,7 @@ Tools also usable alone: `word()`, `echo()`, `stack()`, `small()`, `brackets()`,
 - 16:9: copy `templates/index.html` to the kit root as `index.html` and `templates/film-look.js` (sets, start here) or `templates/film.js` (the plain stage sample) as `film.js`. `DUR` = `data-duration`; end with `mountFilm(DUR)`.
 - Load order: `engine/runtime.js` → `engine/kinetic.js` → `engine/look.js` → `characters/cast.js` → `sets/recipes.js` → `film.js`.
 - 9:16: `cp templates/vertical.html index.html && cp templates/film-v.js film.js`. It loads `engine/safe.js` (layout guard) and the `Hero` block; render checks run `tools/vcheck.sh`.
-- Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`. Render: `bash tools/render.sh out.mp4` in the foreground (lint, layout check, render, checks). Then `node tools/dead-holds.mjs out.mp4` must print `OK`.
+- Stills: `npx -y hyperframes@0.10.46 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`. Render: `bash tools/render.sh out.mp4` in the foreground (lint, layout check, render, checks). Then `node tools/dead-holds.mjs out.mp4` must print `OK`.
 - Sound: RENDER.md step 4. One `<audio>` clip in `#root`.
 - 9:16 story film: follow `STORY.md`.
 - Kit lessons from real builds: `LESSONS.md`.

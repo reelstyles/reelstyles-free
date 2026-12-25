@@ -23,7 +23,7 @@ import { spawnSync } from "node:child_process";
 export const NAME = "reelstyles";
 export const AGENT_IDS = ["claude", "codex", "opencode", "cursor", "roo", "cline", "gemini", "copilot", "windsurf"];
 export const DESC = "Make an animated video in a ReelStyles style (whiteboard, cut-paper, cartoon, collage, 3D and more), animated in code and rendered with HyperFrames. Use for any video, film, Short, explainer or animation request.";
-export const SETUP_DESC = "Set up ReelStyles on this computer: checks and installs Node.js 22+, ffmpeg and Chrome for HyperFrames, connects the agent and renders a 5 s test film. Use when the user says \"set up ReelStyles\" or \"install ReelStyles\", or before the first ReelStyles video if setup has not passed.";
+export const SETUP_DESC = "Set up ReelStyles on this computer: checks and installs Node.js 22.19+, ffmpeg and Chrome for HyperFrames, connects the agent and renders a 5 s test film. Use when the user says \"set up ReelStyles\" or \"install ReelStyles\", or before the first ReelStyles video if setup has not passed.";
 
 // text of the pointers; `skill` and `setup` are paths to the two real SKILL.md files, `where` names the pack folder
 const point = (skill, setup, where) => `When the user asks for a video, an animation, a Short/Reel/TikTok or a film in a ReelStyles style, read \`${skill}\` and follow it step by step (its styles, formats and render steps sit next to it). If the user says "set up ReelStyles", or ReelStyles setup has not passed on this machine yet (\`bash setup/setup.sh check\`, on Windows \`setup\\setup.ps1 check\`, both run in ${where}), follow \`${setup}\` first.`;

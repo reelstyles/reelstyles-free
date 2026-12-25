@@ -7,7 +7,7 @@
   "dim": "2d",
   "tier": "pro",
   "status": "ready",
-  "renderer": "hyperframes@0.8.96",
+  "renderer": "hyperframes@0.10.46",
   "aspect": [
     "16:9",
     "9:16"
@@ -84,8 +84,8 @@
     },
     {
       "path": "characters/actors.js",
-      "bytes": 34513,
-      "sha256": "f4ae23f9dc67bd6b1d3800cf16502187a146aada794451f43b4e4cb9cd38289e"
+      "bytes": 41769,
+      "sha256": "cbb7937de42643def5e6d7c86a21a007ba310686ad45dd2cf6e9c3d8c8d774cc"
     },
     {
       "path": "characters/pip.js",
@@ -169,8 +169,8 @@
     },
     {
       "path": "tools/render.sh",
-      "bytes": 2961,
-      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+      "bytes": 3276,
+      "sha256": "8340be991d4a3d0abf164d5f207fc6a10a1763d399543427ca18806d4f38f94d"
     },
     {
       "path": "tools/score.sh",
@@ -195,7 +195,7 @@
     {
       "path": "templates/story-v.js",
       "bytes": 8959,
-      "sha256": "cacaf83ed37c69805dac74bd2ad3c72f170db02b1940341fe84da9926521b7a3"
+      "sha256": "0c6f1571130c270694245cf210cf5e6a813a35b9182cca82b69ef543503928f4"
     },
     {
       "path": "templates/story.html",

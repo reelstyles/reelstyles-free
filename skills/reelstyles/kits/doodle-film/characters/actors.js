@@ -22,10 +22,10 @@
 // =====================================================================
 const DESIGNS = {
   //       height  legs/torso of height  head r  skin              top (cloth)   hatch         hair                          extras
-  pip:  { h: 300, legF: 0.22, torsoF: 0.28, headR: 64, skin: PAL.blush, top: PAL.coral, hc: PAL.coral, hair: 'tuft', hairC: PAL.ink, scarf: PAL.mustard, legC: PAL.ink, seed: 100 },
-  june: { h: 405, legF: 0.40, torsoF: 0.27, headR: 52, skin: '#EDBFA2', top: PAL.teal, hc: PAL.mint, hair: 'bob', hairC: '#7A4B3A', dress: PAL.teal, legC: PAL.ink, seed: 200 },
-  otto: { h: 430, legF: 0.40, torsoF: 0.29, headR: 55, skin: '#C98E68', top: PAL.mustard, hc: PAL.coral, hair: 'short', hairC: PAL.ink, beard: true, apron: PAL.white, legC: '#45507A', seed: 300 },
-  nana: { h: 365, legF: 0.36, torsoF: 0.29, headR: 53, skin: PAL.blush, top: PAL.lilac, hc: PAL.night, hair: 'bun', hairC: '#D9D9E4', dress: PAL.lilac, glasses: true, shawl: PAL.coral, legC: PAL.ink, seed: 400 },
+  pip:  { h: 300, legF: 0.22, torsoF: 0.28, headR: 64, skin: PAL.blush, top: PAL.coral, hc: PAL.coral, hair: 'tuft', hairC: PAL.ink, scarf: PAL.mustard, legC: '#3F4B78', shoe: PAL.coral, sleeve: PAL.coral, armW: 19, legW: 23, seed: 100 },
+  june: { h: 405, legF: 0.40, torsoF: 0.27, headR: 52, skin: '#EDBFA2', top: PAL.teal, hc: PAL.mint, hair: 'bob', hairC: '#7A4B3A', dress: '#2F5F7A', legC: '#3A3550', shoe: '#8C3B3B', sleeve: PAL.teal, armW: 19, legW: 18, collar: PAL.white, seed: 200 },
+  otto: { h: 430, legF: 0.40, torsoF: 0.29, headR: 55, skin: '#C98E68', top: PAL.mustard, hc: PAL.coral, hair: 'short', hairC: PAL.ink, beard: true, apron: PAL.white, legC: '#45507A', shoe: '#6B4A35', sleeve: PAL.mustard, rolled: true, armW: 23, legW: 27, seed: 300 },
+  nana: { h: 365, legF: 0.36, torsoF: 0.29, headR: 53, skin: PAL.blush, top: PAL.lilac, hc: PAL.night, hair: 'bun', hairC: '#D9D9E4', dress: PAL.lilac, glasses: true, shawl: PAL.coral, legC: '#5A5070', shoe: '#5B3A4A', sleeve: PAL.lilac, armW: 20, legW: 19, seed: 400 },
   dot:  { h: 190, cat: true, seed: 500 },
 };
 const ACTOR_AT = {};
@@ -121,6 +121,7 @@ function face(D, R, hy, ex, t, o) {
   if (E.cheek) [xs[0] - 6, xs[1] + 8].forEach((x, i) => ink(ellP(x, ey + R * 0.4, R * 0.17, R * 0.1, 12), { c: PAL.coral, w: 7, seed: k + 58 + i, a: 0.45 * E.cheek, dbl: false }));
   if (E.flush) fillLoose(ellP(R * 0.06, hy + R * 0.12, R * 0.78, R * 0.42, 18), { c: PAL.coral, hatch: false, off: [0, 0], a: 0.28, seed: k + 3, base: false });
   if (E.vein) { const vx = -R * 0.62, vy = hy - R * 0.62, p = 1 + 0.15 * Math.sin(t * 14); [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b], i) => ink(splineP([[vx + a * 6 * p, vy + b * 16 * p], [vx + a * 6 * p, vy + b * 6 * p], [vx + a * 16 * p, vy + b * 6 * p]]), { c: PAL.coral, w: 6, seed: k + 90 + i, dbl: false })); }
+  ink(splineP([[R * 0.13, hy + R * 0.02], [R * 0.25, hy + R * 0.17], [R * 0.1, hy + R * 0.21]]), { w: 4, seed: k + 69, dbl: false, amp: 0.8 });   // nose, on the side the face looks to
   // mouth: talking cycles 4 shapes from noise (closed · A · O · E), else the expression's mouth
   const mx = R * 0.1, my = hy + R * 0.5, mw = R * 0.32;
   let m = E.mouth; if (o.talk) { const q = Math.floor(nz(t * 9 + k) * 4.4 + Math.sin(t * 23) * 0.4); m = ['flat', 'tA', 'tO', 'tE', 'tA'][clamp(q, 0, 4)]; }
@@ -135,7 +136,7 @@ function face(D, R, hy, ex, t, o) {
   else if (m === 'wavy') ink([[mx - mw, my + 4], [mx - mw * 0.5, my - 4], [mx, my + 4], [mx + mw * 0.5, my - 4], [mx + mw, my + 4]], { w: 5, seed: k + 78, dbl: false, amp: 1 });
   else if (m === 'laugh') fillM(splineP([[mx - mw, my - 6], [mx + mw, my - 6], [mx + mw * 0.6, my + mw * 0.7], [mx - mw * 0.6, my + mw * 0.7], [mx - mw, my - 6]], 4));
   if (E.tears) xs.forEach((x, i) => {   // tears: a wet streak and drops that run down and fall
-    ink([[x + 2, ey + e], [x + 4, ey + R * 0.55]], { c: '#5FA8E0', w: 7, seed: k + 80 + i, dbl: false, a: 0.85 });
+    ink(splineP([[x + 2, ey + e], [x + (i ? 8 : -4), ey + R * 0.3], [x + (i ? 6 : -2), ey + R * 0.5]]), { c: '#8CCBF2', w: 5, seed: k + 80 + i, dbl: false, a: 0.7 }); ink(splineP([[x - e * 0.7, ey + e * 0.75], [x, ey + e * 1.12], [x + e * 0.7, ey + e * 0.75]]), { c: '#5FA8E0', w: 5, seed: k + 84 + i, dbl: false });
     for (let j = 0; j < 2; j++) { const v = ((t * 1.3 + j * 0.5 + i * 0.27) % 1), dy = ey + R * 0.4 + v * R * 1.1; fillLoose(splineP([[x + 4, dy - 14], [x + 12, dy + 2], [x + 4, dy + 10], [x - 4, dy + 2], [x + 4, dy - 14]], 3), { c: '#7CC0F0', hatch: false, off: [0, 0], a: 1 - v * 0.6, seed: j }); }
   });
   if (E.sweat) { const v = (t * 0.8) % 1; fillLoose(splineP([[R * 0.85, hy - R * 0.5 + v * 30], [R * 0.95, hy - R * 0.25 + v * 30], [R * 0.85, hy - R * 0.15 + v * 30], [R * 0.75, hy - R * 0.25 + v * 30], [R * 0.85, hy - R * 0.5 + v * 30]], 3), { c: '#9AD3F5', hatch: false, off: [0, 0], a: 1, seed: 5 }); }
@@ -165,10 +166,35 @@ function heldProp(kind, face, t, push = 0) {   // push: extra forward offset so 
 }
 
 // ---- the body
-function limb(p0, a, b, L1, L2, w, c, seed) {   // two-segment limb: angle a from straight down (+ forward), bend b at the middle joint
+// a limb with a width: the ink line, the cloth inside it, one side in shade, and short marks where the cloth bends.
+// `skinFrom` 0..1 = bare skin from there on (rolled sleeves). Same joints as a single stroke, so every act keeps its timing.
+function limb(p0, a, b, L1, L2, w, c, seed, o = {}) {   // angle a from straight down (+ forward), bend b at the middle joint
   const j = [p0[0] + Math.sin(a) * L1, p0[1] + Math.cos(a) * L1], e = [j[0] + Math.sin(a + b) * L2, j[1] + Math.cos(a + b) * L2];
-  ink(splineP([p0, [(p0[0] + j[0]) / 2, (p0[1] + j[1]) / 2], j, [(j[0] + e[0]) / 2, (j[1] + e[1]) / 2], e], 3), { w, seed, dbl: false, c });
+  const q = splineP([p0, [(p0[0] + j[0]) / 2, (p0[1] + j[1]) / 2], j, [(j[0] + e[0]) / 2, (j[1] + e[1]) / 2], e], 5), amp = 1.5, st = (pts, col, wd, al = 1) => ink(pts, { c: col, w: wd, seed, dbl: false, amp, a: al });
+  st(q, PAL.ink, w + 9); st(q, c, w);
+  if (o.skinFrom) { const cutAt = Math.floor(q.length * o.skinFrom), sk = q.slice(cutAt); st(sk, o.skin, w - 3); const m = q[cutAt], n = q[cutAt + 1], l = Math.hypot(n[0] - m[0], n[1] - m[1]) || 1, nx = -(n[1] - m[1]) / l, ny = (n[0] - m[0]) / l;
+    ink([[m[0] - nx * (w / 2 + 3), m[1] - ny * (w / 2 + 3)], [m[0] + nx * (w / 2 + 3), m[1] + ny * (w / 2 + 3)]], { w: 5, seed: seed + 5, dbl: false, amp: 1 }); }
+  // shade on the side away from the light: a thinner darker band, moved back off the middle line
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.translate(-w * 0.27, w * 0.08); st(q, '#B9A6B4', w * 0.42, 0.6); ctx.restore();
+  if (Math.abs(b) > 0.35) { const s2 = b > 0 ? 1 : -1; [0, 1].forEach((k) => ink([[j[0] + Math.cos(a + b / 2) * s2 * w * 0.45, j[1] - Math.sin(a + b / 2) * s2 * w * 0.45 + k * 6 - 3], [j[0] + Math.cos(a + b / 2) * s2 * w * 0.05, j[1] - Math.sin(a + b / 2) * s2 * w * 0.05 + k * 9 - 5]], { w: 3, seed: seed + 7 + k, dbl: false, amp: 1, a: 0.75 })); }
   return [j, e];
+}
+// a mitten hand with a thumb, turned with the forearm (ang = direction of the forearm); grip closes it round a prop
+function handD(D, p, ang, seed, o = {}) {
+  const r = D.headR * 0.2 + 2;
+  ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(-ang);
+  shape(o.grip ? ellP(0, r * 0.5, r * 1.05, r * 0.95, 14) : splineP([[-r * 0.8, -r * 0.3], [-r * 0.95, r * 0.7], [-r * 0.3, r * 1.75], [r * 0.5, r * 1.6], [r * 0.85, r * 0.6], [r * 0.75, -r * 0.3], [-r * 0.8, -r * 0.3]], 4), { c: D.skin, hatch: false, off: [0, 0], a: 1, seed, w: 4.5, amp: 1 });
+  if (o.point) shape(splineP([[-r * 0.35, r * 1.1], [-r * 0.3, r * 2.7], [r * 0.25, r * 2.75], [r * 0.4, r * 1.1]], 4), { c: D.skin, hatch: false, off: [0, 0], a: 1, seed: seed + 1, w: 4.5, amp: 1 });
+  ink(splineP([[r * 0.55, r * 0.1], [r * 1.35, r * 0.55], [r * 1.2, r * 1.15], [r * 0.6, r * 0.95]], 4), { w: 4.5, seed: seed + 2, dbl: false, amp: 0.8 });
+  if (!o.grip && !o.point) [-0.25, 0.2].forEach((k, i) => ink([[r * k, r * 0.95], [r * k, r * 1.5]], { w: 2.6, seed: seed + 3 + i, dbl: false, amp: 0.6, a: 0.75 }));
+  ctx.restore();
+}
+function shoeD(D, p, ang, seed) {   // heel, toe and a pale sole; the foot follows the shin when it is off the ground
+  ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(clamp(ang, -0.9, 0.9)); const w = D.legW;
+  shape(splineP([[-w * 0.68, -w * 0.45], [-w * 0.75, w * 0.22], [w * 1.55, w * 0.24], [w * 1.5, -w * 0.12], [w * 0.62, -w * 0.5], [-w * 0.68, -w * 0.45]], 5), { c: D.shoe || PAL.ink, hatch: false, off: [0, 0], a: 1, seed, w: 5, amp: 1 });
+  ink([[-w * 0.7, w * 0.24], [w * 1.5, w * 0.26]], { w: 5, c: PAL.white, seed: seed + 1, dbl: false, amp: 0.8 }); ink([[-w * 0.78, w * 0.44], [w * 1.58, w * 0.44]], { w: 4, seed: seed + 2, dbl: false, amp: 0.8 });
+  ink([[w * 0.35, -w * 0.4], [w * 0.65, -w * 0.05]], { w: 3, c: PAL.white, seed: seed + 3, dbl: false, amp: 0.6 });
+  ctx.restore();
 }
 function legEnds(D, P) {   // feet y for the ground lock, from the hip at y 0
   const L = D.h * D.legF / 2;
@@ -207,20 +233,22 @@ function bodyDraw(a, t, D) {
   ctx.restore();
   // legs
   for (let i = 0; i < 2; i++) {
-    const hp = [hip[0] + (i ? 1 : -1) * R * 0.25, hip[1]], [, ft] = limb(hp, P.th[i], -P.kn[i], L, L, D.legF > 0.3 ? 12 : 9, D.legC || PAL.ink, D.seed + 11 + i);
-    shape(ellP(ft[0] + 12, ft[1] - 3, 16, 9, 14), { c: PAL.ink, hatch: false, off: [0, 0], seed: D.seed + 13 + i, w: 5 });
+    const hp = [hip[0] + (i ? 1 : -1) * R * 0.27, hip[1]], [, ft] = limb([hp[0], hp[1] - 4], P.th[i], -P.kn[i], L, L - D.legW * 0.42 + 4, D.legW, D.legC, D.seed + 11 + i * 6);
+    shoeD(D, ft, P.air || P.seat ? 0 : -(P.th[i] - P.kn[i]) * 0.55, D.seed + 13 + i * 6);
   }
   ctx.save(); ctx.translate(hip[0], hip[1]); ctx.rotate(P.lean);
-  const hand = (p, i) => { ink(ellP(p[0], p[1], 9, 9, 12), { w: 5, seed: D.seed + 33 + i, dbl: false }); };
-  const armBack = () => { const [, h] = limb(shL, aL, eL, A, A, 9, PAL.ink, D.seed + 31); hand(h, 0); return h; };
+  const hand = (p, i, ang) => handD(D, p, ang, D.seed + 33 + i * 5, { grip: i === 1 && !!a.hold && !P.finger, point: i === 1 && P.finger }), AO = { skinFrom: D.rolled ? 0.55 : 0, skin: D.skin };
+  const armBack = () => { const [, h] = limb(shL, aL, eL, A, A, D.armW, D.sleeve, D.seed + 31, AO); hand(h, 0, aL + eL); return h; };
   const hL = which === 0 ? null : armBack();
   // skirt / dress (trails the legs), torso bean, apron, shawl
   if (D.dress) { const sk = lag * 20; shape(splineP([[-sw * 0.9, -T * 0.45], [sw * 0.9, -T * 0.45], [sw * 1.25 + sk, L * 0.9], [-sw * 1.2 + sk, L * 0.95], [-sw * 0.9, -T * 0.45]], 4), { c: D.dress, seed: D.seed + 20, hc: D.hc, w: 6 }); }
   const bw = sw * 1.15, body = splineP([[-bw * 0.85, -T], [bw * 0.85, -T - 2], [bw * 1.1, -T * 0.5], [bw * 0.8, 0], [-bw * 0.8, 0], [-bw * 1.1, -T * 0.5], [-bw * 0.85, -T]], 6);
   shape(body, { c: D.top, seed: D.seed + 21, hc: D.hc, w: 6 });
-  if (D.apron) shape(splineP([[-bw * 0.5, -T * 0.62], [bw * 0.55, -T * 0.62], [bw * 0.75, L * 0.6], [-bw * 0.7, L * 0.6], [-bw * 0.5, -T * 0.62]], 3), { c: D.apron, seed: D.seed + 22, hatch: false, w: 5 });
-  else if (!D.dress) ink([[-bw, -T * 0.45], [bw, -T * 0.45]], { c: PAL.white, w: 6, seed: D.seed + 23, a: 0.8, dbl: false });
+  bodyShade(body, bw, T, D);
+  if (D.apron) shape(splineP([[-bw * 0.5, -T * 0.62], [bw * 0.55, -T * 0.62], [bw * 0.75, L * 0.6], [-bw * 0.7, L * 0.6], [-bw * 0.5, -T * 0.62]], 3), { c: D.apron, seed: D.seed + 22, hatch: false, w: 5 }), [-0.42, 0.46].forEach((k, i) => ink([[bw * k, -T * 0.62], [bw * k * 0.8, -T + 4]], { w: 5, c: PAL.white, seed: D.seed + 25 + i, dbl: false })), ink([[-bw * 0.28, -T * 0.05], [-bw * 0.26, T * 0.16], [bw * 0.36, T * 0.16], [bw * 0.36, -T * 0.05], [-bw * 0.28, -T * 0.05]], { w: 3.5, seed: D.seed + 27, dbl: false }), ink([[-bw * 1.02, -T * 0.3], [bw * 1.02, -T * 0.3]], { w: 4, seed: D.seed + 28, dbl: false });
+  else if (!D.dress) [0.66, 0.38, 0.12].forEach((k, i) => ink(splineP([[-bw * (1.0 - i * 0.05), -T * k], [0, -T * k + 7], [bw * (1.0 - i * 0.05), -T * k]]), { c: PAL.white, w: 7, seed: D.seed + 23 + i, a: 0.85, dbl: false }));
   if (D.shawl) shape(splineP([[-bw * 0.95, -T + 4], [bw * 0.95, -T + 2], [bw * 0.4, -T * 0.55], [0, -T * 0.42], [-bw * 0.5, -T * 0.6], [-bw * 0.95, -T + 4]], 4), { c: D.shawl, seed: D.seed + 24, hc: PAL.mustard, w: 5 });
+  if (D.collar) { [-1, 1].forEach((sd, i) => shape([[0, -T + 14], [sd * bw * 0.62, -T - 3], [sd * bw * 0.5, -T + 24], [0, -T + 14]], { c: D.collar, seed: D.seed + 26 + i, hatch: false, off: [0, 0], w: 4 })); [0.38, 0.62].forEach((k, i) => ink(ellP(2, -T * k, 3, 3, 8), { w: 4, c: PAL.white, seed: D.seed + 29 + i, dbl: false })); }
   if (D.scarf) { const fl = Math.sin(t * 5) * 8 + lag * 40, tail = splineP([[-R * 0.4, -T - 8], [-R * 0.95, -T + fl * 0.4], [-R * 1.45, -T + 18 + fl], [-R * 1.9, -T + 8 + fl * 0.5]], 6);
     ink(tail, { c: D.scarf, w: 16, seed: D.seed + 41, dbl: false }); ink(tail, { w: 3.5, seed: D.seed + 42, dbl: false, a: 0.8 }); shape(rectP(-R * 0.62, -T - 18, R * 1.25, 24), { c: D.scarf, seed: D.seed + 43, hc: PAL.coral, w: 5 }); }
   // head (tilts on the neck; hair trails the motion)
@@ -232,25 +260,40 @@ function bodyDraw(a, t, D) {
   if (D.hair === 'bob' && !a.back) shape(splineP([[-R * 1.12, hy + R * 0.7 + hs * 0.3], [-R * 1.15, hy - R * 0.4], [0, hy - R * 1.2], [R * 1.1, hy - R * 0.4], [R * 1.05 + hs * 0.2, hy + R * (D.hair === 'bob' ? 0.55 : 0.2)], [-R * 1.12, hy + R * 0.7 + hs * 0.3]], 5), { c: D.hairC, seed: D.seed + 50, hatch: true, hc: PAL.ink, w: 5 });
   if (D.hair === 'bun') shape(ellP(-R * 0.55 + hs * 0.2, hy - R * 0.95, R * 0.42, R * 0.38, 18), { c: D.hairC, seed: D.seed + 49, hatch: true, hc: PAL.faint, w: 5 });
   if (!a.back) {
-    shape(ellP(0, hy, R, R * 0.95, 34), { c: D.skin, seed: D.seed + 51, w: 6, off: [5, 4], hatch: false });
+    if (D.hair !== 'bob') { shape(ellP(-R * 0.9, hy + R * 0.1, R * 0.2, R * 0.25, 14), { c: D.skin, seed: D.seed + 57, w: 5, off: [0, 0], hatch: false }); }
+    const skull = splineP([[-R * 0.98, hy - R * 0.1], [-R * 0.72, hy - R * 0.72], [0, hy - R * 0.98], [R * 0.74, hy - R * 0.7], [R * 0.97, hy - R * 0.05], [R * 0.9, hy + R * 0.42], [R * 0.48, hy + R * 0.86], [0, hy + R * 0.95], [-R * 0.58, hy + R * 0.8], [-R * 0.92, hy + R * 0.38], [-R * 0.98, hy - R * 0.1]], 5);   // cheeks and a chin, never a ball
+    shape(skull, { c: D.skin, seed: D.seed + 51, w: 6, off: [3, 3], hatch: false });
+    headShade(skull, R, hy, D);
+    if (D.hair !== 'bob') ink(splineP([[-R * 0.98, hy + R * 0.02], [-R * 0.86, hy + R * 0.1], [-R * 0.94, hy + R * 0.2]]), { w: 3, seed: D.seed + 58, dbl: false, amp: 0.8 });
     if (D.hair === 'tuft') for (let k = 0; k < 3; k++) ink(splineP([[-6 + k * 14, hy - R * 0.92], [-12 + k * 20 + Math.sin(t * 4 + k) * 4 + hs, hy - R * 1.37 - k * 2], [-2 + k * 22 + hs * 1.4, hy - R * 1.5 + (k === 1 ? -8 : 0)]]), { w: 6, seed: D.seed + 55 + k, dbl: false });
     if (D.hair === 'short') shape(splineP([[-R * 1.02, hy - R * 0.05], [-R * 0.9, hy - R * 0.75], [0, hy - R * 1.05], [R * 0.85, hy - R * 0.7], [R * 0.7, hy - R * 0.45], [0, hy - R * 0.6], [-R * 0.6, hy - R * 0.35], [-R * 1.02, hy - R * 0.05]], 4), { c: D.hairC, seed: D.seed + 52, hatch: false, w: 5 });
     if (D.hair === 'bob') shape(splineP([[-R * 1.0, hy - R * 0.15], [-R * 0.7, hy - R * 0.9], [R * 0.2, hy - R * 1.02], [R * 0.95, hy - R * 0.5], [R * 0.6, hy - R * 0.55], [-R * 0.2, hy - R * 0.5], [-R * 1.0, hy - R * 0.15]], 4), { c: D.hairC, seed: D.seed + 53, hatch: false, w: 5 });
     if (D.hair === 'bun') shape(splineP([[-R * 1.0, hy - R * 0.1], [-R * 0.75, hy - R * 0.85], [R * 0.25, hy - R * 1.0], [R * 0.95, hy - R * 0.45], [R * 0.3, hy - R * 0.6], [-R * 0.5, hy - R * 0.5], [-R * 1.0, hy - R * 0.1]], 4), { c: D.hairC, seed: D.seed + 54, hatch: false, w: 5 });
-    if (D.beard) shape(splineP([[-R * 0.85, hy + R * 0.15], [-R * 0.55, hy + R * 0.85], [R * 0.1, hy + R * 1.05], [R * 0.8, hy + R * 0.7], [R * 0.95, hy + R * 0.15], [R * 0.45, hy + R * 0.72], [-R * 0.3, hy + R * 0.75], [-R * 0.85, hy + R * 0.15]], 4), { c: '#5A3A2A', seed: D.seed + 56, hatch: true, hc: PAL.ink, w: 5 });
+    if (D.beard) {   // a short full beard that follows the jaw, with a moustache: the mouth and the cheeks stay clear
+      shape(splineP([[-R * 0.94, hy + R * 0.12], [-R * 0.8, hy + R * 0.7], [-R * 0.3, hy + R * 1.06], [R * 0.3, hy + R * 1.08], [R * 0.78, hy + R * 0.74], [R * 0.95, hy + R * 0.14], [R * 0.74, hy + R * 0.34], [R * 0.52, hy + R * 0.76], [R * 0.1, hy + R * 0.86], [-R * 0.32, hy + R * 0.76], [-R * 0.62, hy + R * 0.36], [-R * 0.94, hy + R * 0.12]], 4), { c: '#7A4E36', seed: D.seed + 56, hatch: true, hc: PAL.ink, w: 5, off: [0, 0], gap: 14 });
+    }
     face(D, R, hy, ex, t, { talk: talking, look: a.look });
+    if (D.beard) ink(splineP([[-R * 0.24, hy + R * 0.4], [-R * 0.04, hy + R * 0.29], [R * 0.12, hy + R * 0.32], [R * 0.28, hy + R * 0.29], [R * 0.48, hy + R * 0.38]]), { c: '#7A4E36', w: 11, seed: D.seed + 59, dbl: false, amp: 1 });
     if (D.glasses) { [-R * 0.3, R * 0.42].forEach((gx, i) => ink(ellP(gx, hy - R * 0.05, R * 0.27, R * 0.25, 16), { w: 4, seed: D.seed + 66 + i, dbl: false })); ink([[-R * 0.03, hy - R * 0.08], [R * 0.15, hy - R * 0.08]], { w: 4, seed: D.seed + 68, dbl: false }); }
   } else backHead(D, R, hy, hs, t);   // 12-11 art director: a back view keeps the real head (skin, ears, hair strands), never a black dome
   ctx.restore();
   // front arm last (over the body: hugs, pointing, hands to the face)
-  const armFront = () => { const [, h] = limb(shR, aR, eR, A, A, 9, PAL.ink, D.seed + 32); hand(h, 1);
-    if (P.finger) ink([[h[0], h[1]], [h[0] + Math.sin(aR + eR) * 26, h[1] + Math.cos(aR + eR) * 26]], { w: 7, seed: D.seed + 35, dbl: false });
-    return h; };
-  const hR = armFront(), hL2 = hL || (which === 0 ? (() => { const [, h] = limb(shL, aR, eR, A, A, 9, PAL.ink, D.seed + 31); hand(h, 0); return h; })() : null);
+  const armFront = () => { const [, h] = limb(shR, aR, eR, A, A, D.armW, D.sleeve, D.seed + 32, AO); hand(h, 1, aR + eR); return h; };
+  const hR = armFront(), hL2 = hL || (which === 0 ? (() => { const [, h] = limb(shL, aR, eR, A, A, D.armW, D.sleeve, D.seed + 31, AO); hand(h, 0, aR + eR); return h; })() : null);
   ACTOR_AT[name].hand = _toW(hR[0], hR[1]); ACTOR_AT[name].handL = hL2 ? _toW(hL2[0], hL2[1]) : ACTOR_AT[name].hand;
   if (a.hold) { ctx.save(); ctx.translate(hR[0], hR[1]); ctx.rotate(-P.lean); heldProp(a.hold, dir, t, typeof a.hold === 'string' && a.hold.startsWith('sign:') ? Math.max(0, R + 14 - (hR[0] - 24)) : 0); ctx.restore(); }   // a low hand (walk) pushes the sheet past the face (12-13: LOST CAT covered Pip's face at dusk)
   ctx.restore(); ctx.restore();
   ACTOR_AT[name].feet = [x, y];
+}
+// light from the front, shade behind: one soft marker band inside the outline, so the round forms read as round
+function headShade(skull, R, hy, D) {
+  ctx.save(); ctx.beginPath(); skull.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.clip(); ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = 'rgba(196,120,112,0.3)'; ctx.beginPath(); ctx.ellipse(0, hy, R * 1.1, R * 1.1, 0, 0, TAU); ctx.ellipse(R * 0.3, hy - R * 0.14, R * 1.0, R * 1.02, 0, 0, TAU, true); ctx.fill('evenodd'); ctx.restore();
+}
+function bodyShade(body, bw, T, D) {
+  ctx.save(); ctx.beginPath(); body.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.clip(); ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = 'rgba(120,88,130,0.32)'; ctx.beginPath(); ctx.moveTo(-bw * 1.4, -T * 1.1); ctx.quadraticCurveTo(-bw * 0.35, -T * 0.5, -bw * 0.5, T * 0.1); ctx.lineTo(-bw * 1.4, T * 0.1); ctx.fill();
+  ctx.fillStyle = 'rgba(80,60,100,0.3)'; ctx.beginPath(); ctx.ellipse(0, -T, bw * 1.1, T * 0.17, 0, 0, TAU); ctx.fill(); ctx.restore();   // the head's own shadow on the chest
 }
 // back view of a head (over-the-shoulder listeners): the same skin, the same hair design seen from behind, hatched like the front,
 // so the character reads as the same person in every shot. Only the face is hidden.
@@ -259,18 +302,18 @@ function backHead(D, R, hy, hs, t) {
   shape(ellP(0, hy, R, R * 0.95, 34), { c: D.skin, seed: D.seed + 51, w: 6, off: [5, 4], hatch: true, hc: PAL.coral });
   if (D.hair === 'tuft') {
     for (let k = 0; k < 3; k++) ink(splineP([[-6 + k * 14, hy - R * 0.92], [-12 + k * 20 + Math.sin(t * 4 + k) * 4 + hs, hy - R * 1.37 - k * 2], [-2 + k * 22 + hs * 1.4, hy - R * 1.5 + (k === 1 ? -8 : 0)]]), { w: 6, seed: D.seed + 55 + k, dbl: false });
-    ink(splineP([[-R * 0.25, hy - R * 0.55], [0, hy - R * 0.3], [R * 0.2, hy - R * 0.5]]), { w: 4, seed: D.seed + 75, dbl: false, a: 0.7 });   // crown whorl
+    ink(splineP([[-R * 0.08, hy - R * 0.62], [R * 0.12, hy - R * 0.7], [R * 0.16, hy - R * 0.52], [-R * 0.02, hy - R * 0.46], [-R * 0.18, hy - R * 0.6]]), { w: 3.5, seed: D.seed + 75, dbl: false, a: 0.6 });   // crown whorl
   } else if (D.hair === 'short') {
-    // short hair from behind: a cap over the crown only (the skin of the neck and the ears stay visible below a ragged hairline),
-    // dark brown marker with light strands, so it reads as hair on a head, never a flat black dome
-    shape(splineP([[-R * 0.98, hy - R * 0.12], [-R * 0.92, hy - R * 0.72], [0, hy - R * 1.03], [R * 0.92, hy - R * 0.72], [R * 0.98, hy - R * 0.12], [R * 0.55, hy - R * 0.02], [R * 0.25, hy - R * 0.16], [-R * 0.1, hy - R * 0.02], [-R * 0.45, hy - R * 0.16], [-R * 0.98, hy - R * 0.12]], 4), { c: D.hairC === PAL.ink ? '#4A3328' : D.hairC, seed: D.seed + 52, hatch: true, hc: PAL.faint, w: 5 });
-    ink(splineP([[-R * 0.3, hy + R * 0.55], [0, hy + R * 0.62], [R * 0.3, hy + R * 0.55]]), { w: 3.5, seed: D.seed + 74, dbl: false, a: 0.55 });   // nape crease
+    // short hair from behind: it covers the skull and ends in a tapered nape between the ears; strands run out from the crown.
+    // No line on the neck: a crease there read as a mouth and turned the back view into a face.
+    const hc = D.hairC === PAL.ink ? '#4A3328' : D.hairC;
+    shape(splineP([[-R * 0.97, hy + R * 0.02], [-R * 0.93, hy - R * 0.66], [0, hy - R * 1.04], [R * 0.93, hy - R * 0.66], [R * 0.97, hy + R * 0.02], [R * 0.74, hy + R * 0.42], [R * 0.34, hy + R * 0.7], [0, hy + R * 0.64], [-R * 0.34, hy + R * 0.7], [-R * 0.74, hy + R * 0.42], [-R * 0.97, hy + R * 0.02]], 5), { c: hc, seed: D.seed + 52, hatch: false, w: 5, off: [1, 1], a: 0.95 });
+    for (let k = 0; k < 9; k++) { const q = lerp(-2.5, 2.5, k / 8), dx = Math.sin(q), dy = -Math.cos(q); ink(splineP([[dx * R * 0.18, hy - R * 0.42 + dy * R * 0.14], [dx * R * 0.5, hy - R * 0.36 + dy * R * 0.38], [dx * R * 0.8, hy - R * 0.2 + dy * R * 0.66]]), { c: '#C9A48C', w: 3, seed: D.seed + 76 + k, dbl: false, a: 0.6, amp: 1.4 }); }
   } else if (D.hair === 'bob' || D.hair === 'bun') {
     if (D.hair === 'bun') shape(ellP(hs * 0.2, hy - R * 0.95, R * 0.42, R * 0.36, 18), { c: D.hairC, seed: D.seed + 49, hatch: true, hc: PAL.pencil, w: 5 });
     shape(splineP([[-R * 1.1, hy + R * 0.6 + hs * 0.3], [-R * 1.08, hy - R * 0.5], [0, hy - R * 1.08], [R * 1.08, hy - R * 0.5], [R * 1.08 + hs * 0.2, hy + R * (D.hair === 'bob' ? 0.6 : 0.15)], [0, hy + R * (D.hair === 'bob' ? 0.72 : 0.3)], [-R * 1.1, hy + R * 0.6 + hs * 0.3]], 5), { c: D.hairC, seed: D.seed + 53, hatch: true, hc: PAL.faint, w: 5 });
   }
-  const strandEnd = D.hair === 'short' ? -0.1 : 0.25;
-  for (let k = 0; k < 4; k++) if (D.hair !== 'tuft') ink(splineP([[-R * 0.5 + k * R * 0.33, hy - R * 0.85], [-R * 0.55 + k * R * 0.36, hy - R * 0.45], [-R * 0.6 + k * R * 0.4, hy + R * strandEnd]]), { c: D.hairC === PAL.ink ? PAL.faint : PAL.pencil, w: 3, seed: D.seed + 76 + k, dbl: false, a: 0.6 });   // hair strands
+  for (let k = 0; k < 4; k++) if (D.hair === 'bob' || D.hair === 'bun') ink(splineP([[-R * 0.5 + k * R * 0.33, hy - R * 0.85], [-R * 0.55 + k * R * 0.36, hy - R * 0.45], [-R * 0.6 + k * R * 0.4, hy + R * 0.25]]), { c: D.hairC === PAL.ink ? PAL.faint : PAL.pencil, w: 3, seed: D.seed + 76 + k, dbl: false, a: 0.6 });   // hair strands
 }
 // the cat as an actor: sit · walk · run · jump (an arc with squash and stretch) · sleep (curled, breathing, a z rising)
 function catDraw(a, t, D) {

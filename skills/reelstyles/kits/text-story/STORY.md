@@ -4,8 +4,8 @@ Use this when you want **animated characters, emotional story, camera moves and 
 It works with any coding agent (Claude Code, Codex, Cursor, a person with an editor): plain files, plain steps, no special tools.
 
 **This style has no people by nature** (it is a chat). In story mode the chat contacts step out of the phone: soft-lit
-"avatar people" with round heads and ears, a shaped shirt (shoulders wider than the waist, a collar, a soft top light and
-a fine weave), thick rounded limbs, mitten hands with a thumb, a thick dark ink edge and a warm rim toward the key light,
+people with three-quarter heads (a jaw, eyes with lids and a coloured iris, brows, a nose, hair with strands), a shaped shirt
+(a collar, a soft top light, a fine weave), tapered sleeves with cuffs, hands with fingers, laced shoes, a dark ink edge and a thin warm rim toward the key light,
 each one dressed in its chat-avatar colour. The chat stays in every shot, so the film still reads as a chat story:
 - the **frosted glass slab** (`chat`): the place blurred and darkened through glass, bokeh, the contact header
   (avatar, name, online / typing…) and the bubbles popping in, above the heads under the subtitle band;
@@ -29,9 +29,9 @@ The chat films (`templates/film.js`, `templates/film-v.js`) are unchanged.
    shots (`close`, `ecu`, `insert`) in the film; wide shots carry it (see Framing).
 4. **Build**: `cp templates/story.html index.html; cp templates/story-v.js film.js`, then edit the shots. Keep
    `data-duration` in `index.html` equal to the sum of the shot `d` values (`STORY.dur`).
-5. **Look at stills**: `npx -y hyperframes@0.8.96 snapshot . --at 1,4,8,12,16,20 --no-end -o snapshots`, open the PNGs.
+5. **Look at stills**: `npx -y hyperframes@0.10.46 snapshot . --at 1,4,8,12,16,20 --no-end -o snapshots`, open the PNGs.
 6. **Sound** (`../RENDER.md` section 4): make the voice from the `sub` lines (Kokoro locally, or your own ElevenLabs file),
-   get word timings (`npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json`, or ElevenLabs alignment) and paste
+   get word timings (`npx -y hyperframes@0.10.46 transcribe audio/voice.wav --json`, or ElevenLabs alignment) and paste
    them as `words: [{ word, start, end }, ...]` into `STORY` (the subtitles then follow the voice, the active word in
    saffron). Paste these lines into `index.html` where the SOUND comment is (one per file you have in `audio/`; a missing file fails the lint):
    ```html

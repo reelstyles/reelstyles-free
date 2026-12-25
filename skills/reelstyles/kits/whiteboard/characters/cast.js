@@ -43,7 +43,7 @@ function mixPose(a, b, k) {
 const blend = (a, b, u0, u1) => (u) => mixPose(a, b, EZ.io(seg(u, u0, u1)));
 
 // ---- marker primitives (local px); every op = { pts, w, col, fill } so the pen can draw him on in order
-const HERO_COL = { shirt: '#177f8c', pants: '#2c3a52', skin: '#fbf7ef', hair: '#20242b', shadow: 'rgba(32,36,43,0.32)' };
+const HERO_COL = { shirt: '#177f8c', pants: '#2c3a52', skin: '#f0bd94', hair: '#20242b', shadow: 'rgba(32,36,43,0.32)' };
 function boil(pts, B, n) {   // re-jittered 8x a second: the hand-drawn boil of a live marker line
   return pts.map(([x, y], i) => { const r = Math.sin(i * 127.1 + n * 311.7 + B * 74.7) * 43758.5453, q = Math.sin(i * 269.5 + n * 183.3 + B * 12.9) * 24634.6345; return [x + (r - Math.floor(r) - 0.5) * 3.2, y + (q - Math.floor(q) - 0.5) * 3.2]; });
 }

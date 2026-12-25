@@ -4,7 +4,7 @@ Review like a strict viewer who paid for a studio film. Do it twice: on stills b
 
 ## Make the pictures
 
-- Stills: `npx -y hyperframes@0.8.96 snapshot . --at <one time per shot> --no-end -o snapshots`
+- Stills: `npx -y hyperframes@0.10.46 snapshot . --at <one time per shot> --no-end -o snapshots`
 - After the render: `ffmpeg -loglevel error -y -i out.mp4 -vf "fps=1,scale=360:-1,tile=8x5" -frames:v 1 sheet.jpg`
 
 Open every picture and look at it. Do not judge from the code.

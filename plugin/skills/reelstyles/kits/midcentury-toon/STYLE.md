@@ -67,7 +67,7 @@ Iris through the step's numbered medallion (`transition(tc, 'iris', {at, label})
 - 16:9: copy `templates/index.html` to `index.html` and `templates/film-look.js` (every look tool, start here) or `templates/film.js` (classic how-to) as `film.js`. 9:16: `templates/vertical.html` + `templates/film-v.js`. `data-duration` = `DUR`; end with `mountFilm(DUR)`.
 - Load order: gsap → `engine/runtime.js` → (`engine/safe.js` in 9:16) → `engine/toon.js` → `engine/manual.js` → `engine/look.js` → `characters/icons.js` → `characters/presenter.js` → `characters/poses.js` → `sets/sets.js` → `sets/recipes.js` → `sets/vertical.js` → `film.js`.
 - 9:16 building blocks: `sets/vertical.js` (`vRoom`, `vLand`, `vHero`, `vCard`, `vSteam`, `vFinish`, framing numbers in `VF`) and `characters/poses.js` (`POSE.idle/walk/point/pointUp/reach/pour/sip/cheer/slump/shrug/wave`, used through `act(name, u)`).
-- Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`. Render: `bash tools/render.sh out.mp4` (lint, render, checks), foreground.
+- Stills: `npx -y hyperframes@0.10.46 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`. Render: `bash tools/render.sh out.mp4` (lint, render, checks), foreground.
 - Check: `bash tools/vcheck.sh out.mp4` must print `vcheck: pass`; contact sheet `ffmpeg -i out.mp4 -vf fps=1,scale=180:320,tile=9x4 -frames:v 1 sheet.jpg`.
 - Sound (optional): cool jazz, foley, one `<audio>` clip in `#root`.
 
